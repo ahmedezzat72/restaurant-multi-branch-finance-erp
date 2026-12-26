@@ -6,8 +6,7 @@
 
 **SAMPLE — بيانات تجريبية خيالية بالكامل.** الفروع أسماء عامة (فرع أ / ب / ج)، ولا توجد أسماء شركات أو أرقام حقيقية. نموذج Portfolio/تعليمي من تصميم محاسب، ونموذج الويب التفاعلي بُني بمساعدة الذكاء الاصطناعي.
 
-- 🌐 **العرض الحي (PLACEHOLDER — لم يُنشر بعد):** https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/
-  > هذا الرابط Placeholder مخطط للنشر على GitHub Pages، وهو **غير منشور حاليًا**. افتح `index.html` محليًا لتجربة النموذج الآن.
+- 🌐 **العرض الحي:** https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/
 - 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (7 شيتات عربية RTL، بدون ماكرو أو روابط خارجية)
 - 👤 **المؤلف:** Ahmed Ezzat Ahmed — محاسب تقارير مالية وP&L وتسوية إيرادات وأنظمة Excel — Cairo & Remote
 - 🔗 **المعرض:** https://ahmedezzat72.github.io/ · **GitHub:** https://github.com/ahmedezzat72
@@ -37,7 +36,7 @@
 
 ## المعاينة واللقطات
 
-الصورة أعلاه (`preview.svg`) **رسم توضيحي مُولّد من قيم SAMPLE** (مبيعات 425,000 ج.م، تحصيل 424,590 ج.م، صافي تقديري 104,494.75 ج.م، Prime Cost ‏63.84%) — **ليست لقطة شاشة من متصفح**. لقطات حقيقية من المتصفح تُضاف عند النشر.
+الصورة أعلاه (`preview.svg`) **رسم توضيحي مُولّد من قيم SAMPLE** (مبيعات 425,000 ج.م، تحصيل 424,590 ج.م، صافي تقديري 104,494.75 ج.م، Prime Cost ‏63.84%) — **ليست لقطة شاشة من متصفح**. 
 
 <details>
 <summary>أرقام SAMPLE الأساسية (ديسمبر 2026، 18 صف تسوية + 12 مصروف)</summary>
@@ -122,7 +121,7 @@ python3 tests/run_tests.py           # الاختبارات
 
 Modules: dashboard KPIs and CSS/SVG charts; daily sales vs collections reconciliation (cash/card/payment gateway/delivery); editable gateway/delivery commission assumptions; cash-difference log with next-day follow-up status; expenses; monthly P&L per branch plus combined; prime cost (food + labor) %; branch comparison; and a zero-difference checks panel (every check must read 0.00). Filters (branch/month/search) update KPIs, charts and tables together; daily and expense rows support add/edit/delete; CSV export/import, print styles, `localStorage` persistence, reset-to-SAMPLE and clear are included.
 
-Live demo link above is a **placeholder, not yet published** — open `index.html` locally. The preview image is an illustration generated from SAMPLE values, not a browser screenshot. This is not a restaurant operating/POS system, not a replacement for a full accounting system or tax office, and commission rates are editable display assumptions, not confirmed provider prices.
+Live demo: https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/ (or open `index.html` locally). The preview image is an illustration generated from SAMPLE values, not a browser screenshot. This is not a restaurant operating/POS system, not a replacement for a full accounting system or tax office, and commission rates are editable display assumptions, not confirmed provider prices.
 
 © Ahmed Ezzat Ahmed — portfolio SAMPLE; contact the author for commercial use.
 Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
