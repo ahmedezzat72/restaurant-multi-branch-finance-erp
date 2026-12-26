@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171310">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>نظام مالية المطاعم متعددة الفروع — SAMPLE | Ahmed Ezzat Ahmed</title>
+<meta name="description" content="نظام تجريبي SAMPLE لتسوية المبيعات والتحصيل اليومية، العمولات، فروق النقدية، وP&L لكل فرع — من تصميم محاسب.">
+<style>
+:root{--bg:#171310;--panel:#221b15;--panel2:#2a2119;--cream:#f6ead9;--muted:#d8c3a5;--copper:#c47b3a;--amber:#e0a458;--line:#4a3826;--green:#9ed6a5;--red:#f0a08a;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#3a2817 0,var(--bg) 55%);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
+a{color:var(--amber)}button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+header.hero{border:1px solid var(--line);border-radius:22px;padding:28px;background:linear-gradient(135deg,#2b2015,#1d1712);box-shadow:0 18px 45px rgba(0,0,0,.35)}
+.eyebrow{color:var(--amber);font-weight:700;letter-spacing:.4px}
+h1{margin:.25rem 0;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.3}
+h2{font-size:1.35rem;margin:0 0 12px}h3{margin:0 0 8px}
+.lead{color:var(--muted);max-width:880px;margin:6px 0 0}
+.badge{display:inline-block;background:var(--copper);color:#fff8ec;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);margin-top:14px;font-size:.95rem}
+.toolbar,.filters,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
+.field label{font-weight:700;color:var(--muted);font-size:.92rem}
+input,select,textarea{background:#14100d;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.btn{background:var(--copper);color:#fff8ec;border:1px solid var(--copper);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:800}
+.btn:hover{background:#a9662e}.btn.ghost{background:transparent;color:var(--amber)}
+.btn.danger{background:transparent;color:var(--red);border-color:#7a4636}
+.btn.small{padding:5px 10px;font-size:.88rem}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+nav.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
+nav.tabs button[aria-selected="true"]{background:var(--copper);color:#fff8ec;border-color:var(--copper)}
+section.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+[hidden]{display:none!important}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.kpi{background:linear-gradient(160deg,var(--panel2),#1e1712);border:1px solid var(--line);border-top:4px solid var(--copper);border-radius:14px;padding:16px;min-width:0}
+.kpi .label{color:var(--muted);font-weight:700}.kpi .value{font-family:Georgia,"Times New Roman",serif;font-size:1.75rem;font-weight:800;overflow-wrap:anywhere}
+.kpi .sub{color:var(--muted);font-size:.9rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:760px;background:#1c1611}
+th,td{padding:10px 12px;border-bottom:1px solid #372a1e;text-align:right;white-space:nowrap}
+th{background:#2e2318;color:var(--amber)}
+td.num,th.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:800;background:#2a2016}
+.pos{color:var(--green);font-weight:800}.neg{color:var(--red);font-weight:800}.zero{color:var(--green);font-weight:800}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;border:1px solid var(--line)}
+.chip.ok{color:var(--green)}.chip.warn{color:var(--amber)}.chip.bad{color:var(--red)}
+form.crud{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;background:#1c1611;border:1px dashed var(--line);border-radius:12px;padding:16px}
+form.crud .actions{grid-column:1/-1;margin:0}
+.note{color:var(--muted);font-size:.94rem}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.check{border:1px solid var(--line);border-radius:12px;padding:14px;background:#1c1611}
+.check .val{font-size:1.5rem;font-family:Georgia,serif}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.92rem}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+footer{color:var(--muted);text-align:center;padding:24px 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:640px){.wrap{padding:12px 10px 36px}header.hero,section.panel{padding:16px}.kpi .value{font-size:1.4rem}}
+@media print{body{background:#fff;color:#111}nav.tabs,.toolbar,.filters,form.crud,.no-print{display:none!important}
+header.hero,section.panel,.kpi{background:#fff;color:#111;border-color:#bbb;box-shadow:none}
+table{background:#fff}th{background:#eee;color:#111}td,th{border-color:#ccc}.lead,.meta,.note,.kpi .label,.kpi .sub{color:#333}
+section.panel{break-inside:avoid}section[hidden]{display:none!important}}
+
+/* Responsive QA 2026-12-26: phone / tablet / iPad / laptop / desktop */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{min-height:100vh;min-height:100dvh;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%;height:auto}
+svg{display:block}
+.wrap,.hero-in,.toolbar-in{width:100%;max-width:min(1280px,100%);margin-inline:auto}
+.wrap{padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
+h1{font-size:clamp(1.55rem,4.5vw,2.7rem);line-height:1.25;overflow-wrap:break-word}
+h2,h3,p,li,label,td,th,.kpi,.card,.panel,.box{overflow-wrap:break-word}
+.kpis,.charts,.grid,.grid2,.fields,.costs,.insights,.filters{min-width:0}
+.kpis>* ,.charts>* ,.grid>* ,.grid2>* ,.fields>* ,.costs>* ,.insights>* ,.filters>*{min-width:0}
+.kpi .value,.kpi .v,.kpi .amount,.amount{font-size:clamp(1.15rem,3.2vw,1.8rem);overflow-wrap:anywhere}
+button,a,input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,.btn,a.btn,.tabs button{min-height:44px}
+button,.btn{white-space:normal;line-height:1.35}
+input,select,textarea{max-width:100%;min-height:44px}
+nav.tabs,.tabs{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+nav.tabs>* ,.tabs>*{flex:0 0 auto}
+.toolbar,.filters,.actions,.form-actions{max-width:100%}
+.toolbar>* ,.filters>* ,.actions>* ,.form-actions>*{min-width:0}
+.table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable}
+table{max-width:none}
+th,td{overflow-wrap:break-word}
+.bar-row,.alloc-row{min-width:0}
+.bar-row>* ,.alloc-row>*{min-width:0}
+.payslip{max-width:100%}
+@media (pointer:coarse),(max-width:900px){input,select,textarea{font-size:max(16px,1rem)!important}button,.btn,.tabs button{min-height:44px}}
+@media (max-width:1024px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.charts,.insights{grid-template-columns:1fr!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.costs{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{display:flex;flex-wrap:wrap}.toolbar>*{flex:1 1 180px}.toolbar button,.toolbar .btn{flex:0 1 auto}}
+@media (max-width:640px){.wrap{padding-inline:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}.hero-in,.toolbar-in{padding-inline:max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.grid,.grid2,.fields,.costs,.filters{grid-template-columns:1fr!important}.grid .wide{grid-column:span 1!important}.toolbar>* ,.filters>* ,.actions>* ,.form-actions>*{flex:1 1 100%}.toolbar button,.toolbar .btn,.actions button,.actions .btn,.form-actions button{flex:1 1 calc(50% - 6px)}nav.tabs,.tabs{flex-wrap:nowrap!important;position:sticky;top:env(safe-area-inset-top);z-index:20}.bar-row{grid-template-columns:minmax(72px,1fr) minmax(60px,1.2fr) minmax(64px,auto)!important;gap:7px}.alloc-row{grid-template-columns:minmax(0,1fr) auto!important}.alloc-track{grid-column:1/-1}.doc{flex-wrap:wrap}.doc select{width:100%!important}header.hero,section.panel,.panel,.card{max-width:100%}}
+@media (max-width:390px){.kpis{grid-template-columns:1fr!important}.toolbar button,.toolbar .btn,.actions button,.actions .btn,.form-actions button{flex-basis:100%}h1{font-size:clamp(1.35rem,8vw,1.8rem)}.bar-row{grid-template-columns:minmax(64px,1fr) minmax(48px,1fr) minmax(58px,auto)!important;font-size:.82rem}}
+@media (orientation:landscape) and (max-height:500px){nav.tabs,.tabs{position:static}header.hero{padding-block:18px}}
+@media print{@page{size:A4 landscape;margin:10mm}html,body{overflow:visible!important}.wrap,.hero-in{max-width:none!important;padding-inline:0!important}.table-wrap{overflow:visible!important}table{min-width:0!important;width:100%!important;font-size:9.5pt}th,td{padding:4px!important}nav.tabs,.tabs,.toolbar,.filters,.actions,.form-actions,.no-print{display:none!important}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.card,.panel,.kpi,.box{break-inside:avoid;box-shadow:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <span class="badge">SAMPLE — بيانات تجريبية خيالية</span>
+  <p class="eyebrow">BranchLedger · Restaurant Multi-Branch Finance</p>
+  <h1>نظام مالية المطاعم متعددة الفروع</h1>
+  <p class="lead">تسوية المبيعات والتحصيل اليومية (نقدي / بطاقات / بوابة دفع / توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وP&amp;L شهري لكل فرع ومجمّع مع Prime Cost ومقارنة فروع — وفحوصات صفرية تثبت أن الأرقام مترابطة.</p>
+  <div class="meta">
+    <span>تصميم محاسب: <strong>Ahmed Ezzat Ahmed</strong> — تقارير مالية وP&amp;L وتسوية إيرادات وأنظمة Excel</span>
+    <span>نموذج ويب تفاعلي للعرض (Portfolio / Learning Sample) بُني بمساعدة الذكاء الاصطناعي</span>
+    <span>الفروع أسماء عامة: فرع أ / ب / ج — لا توجد أسماء شركات أو أرقام حقيقية</span>
+    <span>Cairo &amp; Remote</span>
+  </div>
+</header>
+
+<div class="filters" role="search" aria-label="عوامل التصفية">
+  <div class="field"><label for="fBranch">الفرع</label>
+    <select id="fBranch"><option value="">كل الفروع</option><option>فرع أ</option><option>فرع ب</option><option>فرع ج</option></select></div>
+  <div class="field"><label for="fMonth">الشهر</label><input id="fMonth" type="month" value="2026-12"></div>
+  <div class="field"><label for="fSearch">بحث (فرع / ملاحظة / تصنيف / تاريخ)</label><input id="fSearch" type="search" placeholder="مثال: فرع أ أو صيانة"></div>
+  <button class="btn ghost" id="btnPrint" type="button">طباعة</button>
+</div>
+<div class="toolbar no-print" aria-label="إجراءات البيانات">
+  <button class="btn" id="btnExport" type="button">تصدير CSV (التسوية اليومية)</button>
+  <label class="btn ghost" for="fileImport" style="cursor:pointer">استيراد CSV</label>
+  <input class="sr" id="fileImport" type="file" accept=".csv,text/csv">
+  <button class="btn ghost" id="btnReset" type="button">إعادة تعيين إلى SAMPLE</button>
+  <button class="btn danger" id="btnClear" type="button">مسح كل البيانات</button>
+  <span class="note" id="stateNote" role="status"></span>
+</div>
+
+<nav class="tabs" role="tablist" aria-label="وحدات النظام" id="tabs"></nav>
+<main id="main"></main>
+
+<footer>
+  <p>© Ahmed Ezzat Ahmed — نموذج Portfolio ببيانات SAMPLE خيالية. ليس نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي أو مكتب ضرائب. العمولات افتراضات قابلة للتعديل وليست أسعارًا مؤكدة لأي جهة.</p>
+  <p><a href="https://ahmedezzat72.github.io/">المعرض الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* CORE START */
+const BRANCHES=["فرع أ","فرع ب","فرع ج"];
+const CATEGORIES=["تكلفة طعام ومشروبات","أجور ورواتب","إيجار (حصة الفترة)","مرافق","صيانة","تسويق","مصروفات أخرى"];
+const FOLLOW_STATUSES=["مطابقة — لا يوجد فرق","قيد المتابعة — اليوم التالي","تمت التسوية في اليوم التالي"];
+const SEED={
+ "daily": [
+  {
+   "id": "D01",
+   "date": "2026-12-01",
+   "branch": "فرع أ",
+   "sales": 31500,
+   "cash": 10710,
+   "card": 9760,
+   "gateway": 4720,
+   "delivery": 6310,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D02",
+   "date": "2026-12-01",
+   "branch": "فرع ب",
+   "sales": 21400,
+   "cash": 8130,
+   "card": 5990,
+   "gateway": 3000,
+   "delivery": 4280,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D03",
+   "date": "2026-12-01",
+   "branch": "فرع ج",
+   "sales": 14200,
+   "cash": 5820,
+   "card": 3690,
+   "gateway": 1850,
+   "delivery": 2765,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D04",
+   "date": "2026-12-02",
+   "branch": "فرع أ",
+   "sales": 32800,
+   "cash": 11480,
+   "card": 9840,
+   "gateway": 4920,
+   "delivery": 6380,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D05",
+   "date": "2026-12-02",
+   "branch": "فرع ب",
+   "sales": 20850,
+   "cash": 8130,
+   "card": 5630,
+   "gateway": 2920,
+   "delivery": 4170,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D06",
+   "date": "2026-12-02",
+   "branch": "فرع ج",
+   "sales": 13850,
+   "cash": 5820,
+   "card": 3460,
+   "gateway": 1800,
+   "delivery": 2770,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D07",
+   "date": "2026-12-03",
+   "branch": "فرع أ",
+   "sales": 30150,
+   "cash": 9950,
+   "card": 9650,
+   "gateway": 4520,
+   "delivery": 6030,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D08",
+   "date": "2026-12-03",
+   "branch": "فرع ب",
+   "sales": 22600,
+   "cash": 8360,
+   "card": 6550,
+   "gateway": 3160,
+   "delivery": 4435,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D09",
+   "date": "2026-12-03",
+   "branch": "فرع ج",
+   "sales": 15100,
+   "cash": 6040,
+   "card": 4080,
+   "gateway": 1960,
+   "delivery": 3020,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D10",
+   "date": "2026-12-04",
+   "branch": "فرع أ",
+   "sales": 34200,
+   "cash": 11800,
+   "card": 10430,
+   "gateway": 5130,
+   "delivery": 6840,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D11",
+   "date": "2026-12-04",
+   "branch": "فرع ب",
+   "sales": 21900,
+   "cash": 8430,
+   "card": 6020,
+   "gateway": 3070,
+   "delivery": 4380,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D12",
+   "date": "2026-12-04",
+   "branch": "فرع ج",
+   "sales": 14650,
+   "cash": 6080,
+   "card": 3740,
+   "gateway": 1900,
+   "delivery": 2990,
+   "followStatus": "قيد المتابعة — اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D13",
+   "date": "2026-12-05",
+   "branch": "فرع أ",
+   "sales": 36900,
+   "cash": 12360,
+   "card": 11620,
+   "gateway": 5540,
+   "delivery": 7500,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D14",
+   "date": "2026-12-05",
+   "branch": "فرع ب",
+   "sales": 24150,
+   "cash": 9060,
+   "card": 6880,
+   "gateway": 3380,
+   "delivery": 4830,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D15",
+   "date": "2026-12-05",
+   "branch": "فرع ج",
+   "sales": 16300,
+   "cash": 6600,
+   "card": 4320,
+   "gateway": 2120,
+   "delivery": 3260,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D16",
+   "date": "2026-12-06",
+   "branch": "فرع أ",
+   "sales": 35400,
+   "cash": 12390,
+   "card": 10620,
+   "gateway": 5310,
+   "delivery": 7080,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D17",
+   "date": "2026-12-06",
+   "branch": "فرع ب",
+   "sales": 23300,
+   "cash": 9090,
+   "card": 6290,
+   "gateway": 3260,
+   "delivery": 4420,
+   "followStatus": "قيد المتابعة — اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D18",
+   "date": "2026-12-06",
+   "branch": "فرع ج",
+   "sales": 15750,
+   "cash": 6620,
+   "card": 3940,
+   "gateway": 2050,
+   "delivery": 3140,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  }
+ ],
+ "expenses": [
+  {
+   "id": "E01",
+   "date": "2026-12-06",
+   "branch": "فرع أ",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 71900,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E02",
+   "date": "2026-12-06",
+   "branch": "فرع ب",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 48300,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E03",
+   "date": "2026-12-06",
+   "branch": "فرع ج",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 32400,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E04",
+   "date": "2026-12-06",
+   "branch": "فرع أ",
+   "category": "أجور ورواتب",
+   "amount": 55900,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E05",
+   "date": "2026-12-06",
+   "branch": "فرع ب",
+   "category": "أجور ورواتب",
+   "amount": 37600,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E06",
+   "date": "2026-12-06",
+   "branch": "فرع ج",
+   "category": "أجور ورواتب",
+   "amount": 25200,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E07",
+   "date": "2026-12-01",
+   "branch": "فرع أ",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 12000,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E08",
+   "date": "2026-12-01",
+   "branch": "فرع ب",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 9000,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E09",
+   "date": "2026-12-01",
+   "branch": "فرع ج",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 6500,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E10",
+   "date": "2026-12-05",
+   "branch": "فرع أ",
+   "category": "مرافق",
+   "amount": 3800,
+   "note": "مرافق تجريبية SAMPLE"
+  },
+  {
+   "id": "E11",
+   "date": "2026-12-04",
+   "branch": "فرع ب",
+   "category": "صيانة",
+   "amount": 2100,
+   "note": "صيانة تجريبية SAMPLE"
+  },
+  {
+   "id": "E12",
+   "date": "2026-12-03",
+   "branch": "فرع ج",
+   "category": "تسويق",
+   "amount": 1600,
+   "note": "تسويق تجريبي SAMPLE"
+  }
+ ],
+ "settings": {
+  "gatewayPct": 2.5,
+  "deliveryPct": 15
+ }
+};
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
+const round2=v=>Math.round(num(v)*100)/100;
+function collectionsOf(r){return round2(num(r.cash)+num(r.card)+num(r.gateway)+num(r.delivery));}
+function differenceOf(r){return round2(num(r.sales)-collectionsOf(r));} // موجب=نقص تحصيل، سالب=زيادة
+function filterRows(rows,f){
+  f=f||{};const q=String(f.search||"").trim();
+  return (rows||[]).filter(r=>{
+    if(f.branch&&r.branch!==f.branch)return false;
+    if(f.month&&String(r.date||"").slice(0,7)!==f.month)return false;
+    if(q){const hay=[r.date,r.branch,r.category,r.note,r.followStatus].join(" ");
+      if(!hay.includes(q))return false;}
+    return true;});
+}
+function sumBy(rows,key){return round2((rows||[]).reduce((a,r)=>a+num(r[key]),0));}
+function commissionsOf(daily,settings){
+  const g=sumBy(daily,"gateway"),d=sumBy(daily,"delivery");
+  const gatewayCommission=round2(g*num(settings&&settings.gatewayPct)/100);
+  const deliveryCommission=round2(d*num(settings&&settings.deliveryPct)/100);
+  return{gatewayBase:g,deliveryBase:d,gatewayCommission,deliveryCommission,
+    total:round2(gatewayCommission+deliveryCommission)};
+}
+function pnlFor(branch,daily,expenses,settings){
+  const d=branch?daily.filter(r=>r.branch===branch):daily.slice();
+  const e=branch?expenses.filter(r=>r.branch===branch):expenses.slice();
+  const revenue=sumBy(d,"sales"),collections=round2(d.reduce((a,r)=>a+collectionsOf(r),0));
+  const difference=round2(revenue-collections);
+  const food=sumBy(e.filter(x=>x.category==="تكلفة طعام ومشروبات"),"amount");
+  const labor=sumBy(e.filter(x=>x.category==="أجور ورواتب"),"amount");
+  const totalExpenses=sumBy(e,"amount");
+  const otherOpex=round2(totalExpenses-food-labor);
+  const comm=commissionsOf(d,settings);
+  const primeCost=round2(food+labor);
+  const net=round2(revenue-food-labor-comm.total-otherOpex);
+  return{branch:branch||"الإجمالي المجمّع",revenue,collections,difference,food,labor,
+    commissions:comm.total,otherOpex,totalExpenses,primeCost,
+    primeCostPct:revenue?round2(primeCost/revenue*100):0,
+    net,netMarginPct:revenue?round2(net/revenue*100):0};
+}
+function zeroChecks(daily,expenses,settings){
+  const total=pnlFor("",daily,expenses,settings);
+  const perBranch=BRANCHES.map(b=>pnlFor(b,daily,expenses,settings));
+  const rowCheck=round2(daily.reduce((a,r)=>a+num(r.sales)-collectionsOf(r)-differenceOf(r),0));
+  const branchCheck=round2(perBranch.reduce((a,p)=>a+p.revenue,0)-total.revenue);
+  const pnlCheck=round2(total.net-(total.revenue-total.food-total.labor-total.commissions-total.otherOpex));
+  const mixCheck=round2((sumBy(daily,"cash")+sumBy(daily,"card")+sumBy(daily,"gateway")+sumBy(daily,"delivery"))-total.collections);
+  const expCheck=round2((total.food+total.labor+total.otherOpex)-total.totalExpenses);
+  return[
+    {label:"المبيعات − التحصيل − الفرق (كل صف)",value:rowCheck},
+    {label:"مجموع إيرادات الفروع − الإيراد الإجمالي",value:branchCheck},
+    {label:"صافي P&L − إعادة حسابه من مكوناته",value:pnlCheck},
+    {label:"مجموع وسائل التحصيل − إجمالي التحصيل",value:mixCheck},
+    {label:"(طعام + أجور + مصروفات أخرى) − إجمالي المصروفات",value:expCheck}];
+}
+function toCSV(daily){
+  const head="date,branch,sales,cash,card,gateway,delivery,follow_status,note";
+  const esc=v=>{const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  return [head].concat(daily.map(r=>[r.date,r.branch,r.sales,r.cash,r.card,r.gateway,r.delivery,r.followStatus,r.note].map(esc).join(","))).join("\n");
+}
+function parseCSV(text){
+  const lines=String(text||"").replace(/^\uFEFF/,"").trim().split(/\r?\n/).filter(Boolean);
+  if(lines.length<2)return[];
+  const split=line=>{const out=[];let cur="",q=false;
+    for(let i=0;i<line.length;i++){const c=line[i];
+      if(q){if(c==='"'&&line[i+1]==='"'){cur+='"';i++;}else if(c==='"')q=false;else cur+=c;}
+      else if(c==='"')q=true;else if(c===","){out.push(cur);cur="";}else cur+=c;}
+    out.push(cur);return out.map(s=>s.trim());};
+  const head=split(lines[0]).map(h=>h.toLowerCase());
+  const idx=n=>head.indexOf(n);
+  return lines.slice(1).map((line,i)=>{const c=split(line);
+    const get=n=>idx(n)>=0?c[idx(n)]:"";
+    return{id:"IMP"+(i+1),date:get("date"),branch:get("branch")||"فرع أ",
+      sales:num(get("sales")),cash:num(get("cash")),card:num(get("card")),
+      gateway:num(get("gateway")),delivery:num(get("delivery")),
+      followStatus:get("follow_status")||FOLLOW_STATUSES[1],note:get("note")||"مستورد CSV"};})
+    .filter(r=>r.date&&r.sales>=0);
+}
+if(typeof module!=="undefined"&&module.exports){
+  module.exports={BRANCHES,CATEGORIES,FOLLOW_STATUSES,SEED,collectionsOf,differenceOf,
+    filterRows,sumBy,commissionsOf,pnlFor,zeroChecks,toCSV,parseCSV,round2};
+}
+/* CORE END */
+
+/* ---------- UI (browser only) ---------- */
+const LS_KEY="branchledger-restaurant-finance-sample-v1";
+let state=loadState();
+let activeTab="dashboard";
+const TABS=[["dashboard","لوحة المؤشرات"],["daily","التسوية اليومية"],["commissions","العمولات"],
+["differences","فروق النقدية"],["expenses","المصروفات"],["pnl","P&L الفروع"],
+["compare","مقارنة الفروع"],["checks","الفحوصات الصفرية"]];
+function cloneSeed(){return JSON.parse(JSON.stringify(SEED));}
+function loadState(){
+  try{const raw=localStorage.getItem(LS_KEY);
+    if(raw){const s=JSON.parse(raw);
+      if(s&&Array.isArray(s.daily)&&Array.isArray(s.expenses)&&s.settings)return s;}}catch(e){}
+  return cloneSeed();
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
+  document.getElementById("stateNote").textContent="محفوظ محليًا في متصفحك (localStorage) — لا يُرسل لأي خادم.";}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=v=>num(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmt0=v=>num(v).toLocaleString("en-US",{maximumFractionDigits:0});
+function filters(){return{branch:$("fBranch").value,month:$("fMonth").value,search:$("fSearch").value};}
+function view(){const f=filters();
+  return{daily:filterRows(state.daily,f),expenses:filterRows(state.expenses,f),f};}
+function kpi(label,value,sub){return `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub||""}</div></div>`;}
+function checksHTML(daily,expenses){
+  return `<div class="checks">${zeroChecks(daily,expenses,state.settings).map(c=>{
+    const ok=Math.abs(c.value)<0.005;
+    return `<div class="check"><div>${esc(c.label)}</div><div class="val ${ok?"zero":"neg"}">${fmt(c.value)} ${ok?"✓":"⚠"}</div>
+    <div class="note">${ok?"صفر — مترابط":"يوجد فرق يحتاج مراجعة"}</div></div>`;}).join("")}</div>`;
+}
+function branchBars(daily){
+  const vals=BRANCHES.map(b=>({b,v:sumBy(daily.filter(r=>r.branch===b),"sales")}));
+  const mx=Math.max(1,...vals.map(x=>x.v));const colors=["#c47b3a","#e0a458","#8a5a34"];
+  const bars=vals.map((x,i)=>{const h=150*x.v/mx,y=185-h,cx=90+i*150;
+    return `<rect x="${cx-42}" y="${y}" width="84" height="${h}" rx="9" fill="${colors[i]}"/>
+    <text x="${cx}" y="${y-10}" fill="#f6ead9" font-size="16" font-weight="700" text-anchor="middle">${fmt0(x.v)}</text>
+    <text x="${cx}" y="212" fill="#d8c3a5" font-size="16" text-anchor="middle">${esc(x.b)}</text>`;}).join("");
+  return `<svg class="chart" viewBox="0 0 480 230" role="img" aria-label="رسم أعمدة مبيعات الفروع">${bars}</svg>`;
+}
+function collectionsDonut(daily){
+  const parts=[["نقدي","cash","#c47b3a"],["بطاقات","card","#e0a458"],["بوابة دفع","gateway","#9ed6a5"],["توصيل","delivery","#7fb3c8"]]
+    .map(([label,key,color])=>({label,color,v:sumBy(daily,key)}));
+  const total=parts.reduce((a,p)=>a+p.v,0)||1;let offset=25;const C=2*Math.PI*70;
+  const segs=parts.map(p=>{const frac=p.v/total;
+    const s=`<circle cx="110" cy="110" r="70" fill="none" stroke="${p.color}" stroke-width="34"
+      stroke-dasharray="${(frac*C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-offset/100*C).toFixed(1)}"
+      transform="rotate(-90 110 110)"><title>${esc(p.label)}: ${fmt(p.v)}</title></circle>`;
+    offset+=frac*100;return s;}).join("");
+  const legend=parts.map(p=>`<span><span class="sw" style="background:${p.color}"></span>${esc(p.label)} ${fmt0(p.v)} (${(p.v/total*100).toFixed(1)}%)</span>`).join("");
+  return `<svg class="chart" viewBox="0 0 220 220" role="img" aria-label="رسم دائري لمزيج وسائل التحصيل" style="max-width:260px;margin:auto">${segs}
+    <text x="110" y="106" fill="#f6ead9" font-size="17" font-weight="800" text-anchor="middle">${fmt0(total)}</text>
+    <text x="110" y="130" fill="#d8c3a5" font-size="13" text-anchor="middle">إجمالي التحصيل ج.م</text></svg>
+    <div class="legend">${legend}</div>`;
+}
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(([id,label])=>
+    `<button type="button" role="tab" data-tab="${id}" aria-selected="${activeTab===id}">${label}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;render();}));
+}
+function dailyTable(rows,withActions){
+  if(!rows.length)return `<p class="note">لا توجد صفوف مطابقة للتصفية الحالية.</p>`;
+  const body=rows.map(r=>{const coll=collectionsOf(r),diff=differenceOf(r);
+    const chip=diff===0?`<span class="chip ok">مطابقة</span>`
+      :`<span class="chip ${r.followStatus.includes("تمت")?"warn":"bad"}">${esc(r.followStatus)}</span>`;
+    return `<tr><td>${esc(r.date)}</td><td>${esc(r.branch)}</td>
+    <td class="num">${fmt(r.sales)}</td><td class="num">${fmt(r.cash)}</td><td class="num">${fmt(r.card)}</td>
+    <td class="num">${fmt(r.gateway)}</td><td class="num">${fmt(r.delivery)}</td>
+    <td class="num"><strong>${fmt(coll)}</strong></td>
+    <td class="num ${diff===0?"zero":diff>0?"neg":"pos"}">${fmt(diff)}</td>
+    <td>${chip}</td><td>${esc(r.note)}</td>
+    ${withActions?`<td><button class="btn small ghost" data-edit-daily="${esc(r.id)}" type="button">تعديل</button>
+    <button class="btn small danger" data-del-daily="${esc(r.id)}" type="button">حذف</button></td>`:""}</tr>`;}).join("");
+  const t=pnlFor("",rows,[],state.settings);
+  return `<div class="tablebox"><table aria-label="جدول التسوية اليومية"><thead><tr>
+    <th>التاريخ</th><th>الفرع</th><th class="num">المبيعات</th><th class="num">نقدي</th><th class="num">بطاقات</th>
+    <th class="num">بوابة دفع</th><th class="num">توصيل</th><th class="num">إجمالي التحصيل</th><th class="num">الفرق</th>
+    <th>حالة المتابعة</th><th>ملاحظة</th>${withActions?"<th>إجراءات</th>":""}</tr></thead>
+    <tbody>${body}<tr class="total"><td colspan="2">الإجمالي (${rows.length} صف)</td>
+    <td class="num">${fmt(t.revenue)}</td><td class="num">${fmt(sumBy(rows,"cash"))}</td>
+    <td class="num">${fmt(sumBy(rows,"card"))}</td><td class="num">${fmt(sumBy(rows,"gateway"))}</td>
+    <td class="num">${fmt(sumBy(rows,"delivery"))}</td><td class="num">${fmt(t.collections)}</td>
+    <td class="num">${fmt(t.difference)}</td><td colspan="${withActions?3:2}">الفرق = المبيعات − التحصيل</td></tr>
+    </tbody></table></div>`;
+}
+function expenseTable(rows,withActions){
+  if(!rows.length)return `<p class="note">لا توجد مصروفات مطابقة للتصفية الحالية.</p>`;
+  const body=rows.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.branch)}</td><td>${esc(r.category)}</td>
+    <td class="num">${fmt(r.amount)}</td><td>${esc(r.note)}</td>
+    ${withActions?`<td><button class="btn small ghost" data-edit-exp="${esc(r.id)}" type="button">تعديل</button>
+    <button class="btn small danger" data-del-exp="${esc(r.id)}" type="button">حذف</button></td>`:""}</tr>`).join("");
+  return `<div class="tablebox"><table aria-label="جدول المصروفات"><thead><tr><th>التاريخ</th><th>الفرع</th>
+    <th>التصنيف</th><th class="num">المبلغ ج.م</th><th>ملاحظة</th>${withActions?"<th>إجراءات</th>":""}</tr></thead>
+    <tbody>${body}<tr class="total"><td colspan="3">الإجمالي (${rows.length} صف)</td>
+    <td class="num">${fmt(sumBy(rows,"amount"))}</td><td colspan="${withActions?2:1}"></td></tr></tbody></table></div>`;
+}
+function pnlTable(daily,expenses){
+  const rows=BRANCHES.map(b=>pnlFor(b,daily,expenses,state.settings));
+  const total=pnlFor("",daily,expenses,state.settings);
+  const line=(label,key,pct)=>`<tr${label.startsWith("صافي")?' class="total"':""}><td>${label}</td>
+    ${rows.map(p=>`<td class="num">${fmt(p[key])}${pct?` <span class="note">(${fmt(p[pct])}%)</span>`:""}</td>`).join("")}
+    <td class="num"><strong>${fmt(total[key])}${pct?` (${fmt(total[pct])}%)`:""}</strong></td></tr>`;
+  return `<div class="tablebox"><table aria-label="قائمة الدخل لكل فرع"><thead><tr><th>البند (ج.م)</th>
+    ${BRANCHES.map(b=>`<th class="num">${esc(b)}</th>`).join("")}<th class="num">الإجمالي المجمّع</th></tr></thead><tbody>
+    ${line("الإيراد (المبيعات)","revenue")}
+    ${line("تكلفة الطعام والمشروبات","food")}
+    ${line("الأجور والرواتب","labor")}
+    ${line("Prime Cost (طعام + أجور)","primeCost","primeCostPct")}
+    ${line("عمولات بوابة الدفع والتوصيل","commissions")}
+    ${line("مصروفات تشغيل أخرى","otherOpex")}
+    ${line("صافي الربح التقديري","net","netMarginPct")}
+    </tbody></table></div>
+    <p class="note">P&amp;L لفترة البيانات المُصفّاة حاليًا (الشهر المختار). Prime Cost % = (الطعام + الأجور) ÷ الإيراد. النسب بين القوسين من إيراد كل فرع.</p>`;
+}
+function dailyForm(){
+  return `<form class="crud" id="dailyForm" aria-label="إضافة أو تعديل صف تسوية يومية">
+    <input type="hidden" id="dId">
+    <div class="field"><label for="dDate">التاريخ</label><input id="dDate" type="date" required value="2026-12-07"></div>
+    <div class="field"><label for="dBranch">الفرع</label><select id="dBranch">${BRANCHES.map(b=>`<option>${b}</option>`).join("")}</select></div>
+    ${[["dSales","المبيعات ج.م"],["dCash","نقدي"],["dCard","بطاقات"],["dGateway","بوابة دفع"],["dDelivery","توصيل"]]
+      .map(([id,l])=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" type="number" min="0" step="0.01" required value="0"></div>`).join("")}
+    <div class="field"><label for="dStatus">حالة متابعة الفرق</label><select id="dStatus">${FOLLOW_STATUSES.map(s=>`<option>${s}</option>`).join("")}</select></div>
+    <div class="field"><label for="dNote">ملاحظة</label><input id="dNote" type="text" placeholder="SAMPLE"></div>
+    <div class="actions"><button class="btn" type="submit">حفظ الصف</button>
+    <button class="btn ghost" type="button" id="dReset">تفريغ النموذج</button></div></form>`;
+}
+function expenseForm(){
+  return `<form class="crud" id="expForm" aria-label="إضافة أو تعديل مصروف">
+    <input type="hidden" id="eId">
+    <div class="field"><label for="eDate">التاريخ</label><input id="eDate" type="date" required value="2026-12-07"></div>
+    <div class="field"><label for="eBranch">الفرع</label><select id="eBranch">${BRANCHES.map(b=>`<option>${b}</option>`).join("")}</select></div>
+    <div class="field"><label for="eCategory">التصنيف</label><select id="eCategory">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select></div>
+    <div class="field"><label for="eAmount">المبلغ ج.م</label><input id="eAmount" type="number" min="0" step="0.01" required value="0"></div>
+    <div class="field"><label for="eNote">ملاحظة</label><input id="eNote" type="text" placeholder="SAMPLE"></div>
+    <div class="actions"><button class="btn" type="submit">حفظ المصروف</button>
+    <button class="btn ghost" type="button" id="eReset">تفريغ النموذج</button></div></form>`;
+}
+function render(){
+  renderTabs();
+  const {daily,expenses}=view();
+  const total=pnlFor("",daily,expenses,state.settings);
+  const comm=commissionsOf(daily,state.settings);
+  const openDiffs=daily.filter(r=>differenceOf(r)!==0&&!r.followStatus.includes("تمت"));
+  let html="";
+  if(activeTab==="dashboard"){
+    html=`<section class="panel"><h2>لوحة المؤشرات — SAMPLE</h2>
+      <div class="kpis">
+      ${kpi("إجمالي المبيعات",fmt(total.revenue)+" ج.م",daily.length+" صف تسوية يومية")}
+      ${kpi("إجمالي التحصيل",fmt(total.collections)+" ج.م","نقدي + بطاقات + بوابة + توصيل")}
+      ${kpi("فرق التحصيل",fmt(total.difference)+" ج.م",openDiffs.length+" فرق قيد متابعة اليوم التالي")}
+      ${kpi("العمولات التقديرية",fmt(comm.total)+" ج.م",`بوابة ${state.settings.gatewayPct}% · توصيل ${state.settings.deliveryPct}%`)}
+      ${kpi("Prime Cost",fmt(total.primeCostPct)+"%","(طعام + أجور) ÷ الإيراد")}
+      ${kpi("صافي الربح التقديري",fmt(total.net)+" ج.م","هامش "+fmt(total.netMarginPct)+"%")}
+      </div></section>
+      <div class="grid2">
+        <section class="panel"><h3>مبيعات الفروع</h3>${branchBars(daily)}</section>
+        <section class="panel"><h3>مزيج وسائل التحصيل</h3>${collectionsDonut(daily)}</section>
+      </div>
+      <section class="panel"><h3>يحتاج متابعة — فروق نقدية مفتوحة</h3>
+      ${openDiffs.length?dailyTable(openDiffs,false):'<p class="note">لا توجد فروق مفتوحة في التصفية الحالية ✓</p>'}</section>
+      <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
+  }else if(activeTab==="daily"){
+    html=`<section class="panel"><h2>التسوية اليومية: المبيعات مقابل التحصيل</h2>
+      <p class="note">الفرق = المبيعات − إجمالي التحصيل. الموجب نقص تحصيل، والسالب زيادة. أضف أو عدّل أو احذف صفوفًا — تتحدث كل المؤشرات فورًا.</p>
+      ${dailyForm()}${dailyTable(daily,true)}</section>`;
+  }else if(activeTab==="commissions"){
+    const rows=BRANCHES.map(b=>{const d=daily.filter(r=>r.branch===b);const c=commissionsOf(d,state.settings);
+      return `<tr><td>${esc(b)}</td><td class="num">${fmt(c.gatewayBase)}</td><td class="num">${fmt(c.gatewayCommission)}</td>
+      <td class="num">${fmt(c.deliveryBase)}</td><td class="num">${fmt(c.deliveryCommission)}</td>
+      <td class="num"><strong>${fmt(c.total)}</strong></td></tr>`;}).join("");
+    html=`<section class="panel"><h2>عمولات بوابة الدفع والتوصيل — افتراضات قابلة للتعديل</h2>
+      <p class="note">النسب التالية افتراضات SAMPLE للعرض فقط وليست أسعارًا مؤكدة لأي بوابة دفع أو منصة توصيل. عدّلها بما يناسب اتفاقك الفعلي.</p>
+      <div class="filters">
+        <div class="field"><label for="setGateway">عمولة بوابة الدفع %</label>
+        <input id="setGateway" type="number" min="0" max="100" step="0.1" value="${state.settings.gatewayPct}"></div>
+        <div class="field"><label for="setDelivery">عمولة التوصيل %</label>
+        <input id="setDelivery" type="number" min="0" max="100" step="0.5" value="${state.settings.deliveryPct}"></div>
+      </div>
+      <div class="tablebox"><table aria-label="جدول العمولات"><thead><tr><th>الفرع</th>
+      <th class="num">أساس بوابة الدفع</th><th class="num">عمولة البوابة</th>
+      <th class="num">أساس التوصيل</th><th class="num">عمولة التوصيل</th><th class="num">الإجمالي</th></tr></thead>
+      <tbody>${rows}<tr class="total"><td>الإجمالي</td><td class="num">${fmt(comm.gatewayBase)}</td>
+      <td class="num">${fmt(comm.gatewayCommission)}</td><td class="num">${fmt(comm.deliveryBase)}</td>
+      <td class="num">${fmt(comm.deliveryCommission)}</td><td class="num">${fmt(comm.total)}</td></tr></tbody></table></div></section>`;
+  }else if(activeTab==="differences"){
+    const diffs=daily.filter(r=>differenceOf(r)!==0);
+    html=`<section class="panel"><h2>سجل فروق النقدية ومتابعة اليوم التالي</h2>
+      <p class="note">كل فرق غير صفري يظهر هنا. غيّر حالة المتابعة عند تسويته في اليوم التالي (تعويض/تحصيل/مراجعة) — تبقى الحالة محفوظة محليًا.</p>
+      ${diffs.length?`<div class="tablebox"><table aria-label="سجل فروق النقدية"><thead><tr><th>التاريخ</th><th>الفرع</th>
+      <th class="num">المبيعات</th><th class="num">التحصيل</th><th class="num">الفرق</th><th>النوع</th><th>حالة المتابعة</th></tr></thead><tbody>
+      ${diffs.map(r=>{const diff=differenceOf(r);return `<tr><td>${esc(r.date)}</td><td>${esc(r.branch)}</td>
+        <td class="num">${fmt(r.sales)}</td><td class="num">${fmt(collectionsOf(r))}</td>
+        <td class="num ${diff>0?"neg":"pos"}">${fmt(diff)}</td><td>${diff>0?"نقص تحصيل":"زيادة تحصيل"}</td>
+        <td><label class="sr" for="st-${esc(r.id)}">حالة متابعة ${esc(r.date)} ${esc(r.branch)}</label>
+        <select id="st-${esc(r.id)}" data-status="${esc(r.id)}">${FOLLOW_STATUSES.map(s=>
+          `<option ${s===r.followStatus?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;}).join("")}
+      </tbody></table></div>`:'<p class="note">لا توجد فروق في التصفية الحالية ✓</p>'}</section>`;
+  }else if(activeTab==="expenses"){
+    html=`<section class="panel"><h2>المصروفات حسب الفرع والتصنيف</h2>
+      <p class="note">تكلفة الطعام والأجور تدخل في Prime Cost، وباقي التصنيفات مصروفات تشغيل أخرى في P&amp;L.</p>
+      ${expenseForm()}${expenseTable(expenses,true)}</section>`;
+  }else if(activeTab==="pnl"){
+    html=`<section class="panel"><h2>P&amp;L الشهري لكل فرع + المجمّع</h2>${pnlTable(daily,expenses)}</section>
+      <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
+  }else if(activeTab==="compare"){
+    const rows=BRANCHES.map(b=>pnlFor(b,daily,expenses,state.settings));
+    const best=[...rows].sort((a,b)=>b.netMarginPct-a.netMarginPct)[0];
+    html=`<section class="panel"><h2>مقارنة الفروع</h2>${branchBars(daily)}
+      <div class="tablebox"><table aria-label="جدول مقارنة الفروع"><thead><tr><th>الفرع</th>
+      <th class="num">الإيراد</th><th class="num">حصة الإيراد %</th><th class="num">Prime Cost %</th>
+      <th class="num">العمولات</th><th class="num">صافي الربح</th><th class="num">الهامش %</th><th class="num">فرق التحصيل</th></tr></thead>
+      <tbody>${rows.map(p=>`<tr><td>${esc(p.branch)}${best&&p.branch===best.branch&&p.revenue>0?' <span class="chip ok">أعلى هامش</span>':""}</td>
+        <td class="num">${fmt(p.revenue)}</td>
+        <td class="num">${total.revenue?fmt(p.revenue/total.revenue*100):"0.00"}</td>
+        <td class="num">${fmt(p.primeCostPct)}</td><td class="num">${fmt(p.commissions)}</td>
+        <td class="num">${fmt(p.net)}</td><td class="num">${fmt(p.netMarginPct)}</td>
+        <td class="num">${fmt(p.difference)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="note">المقارنة على بيانات SAMPLE المُصفّاة حاليًا — غيّر الفرع/الشهر/البحث أعلاه وتتحدث كل الجداول والرسوم معًا.</p></section>`;
+  }else if(activeTab==="checks"){
+    html=`<section class="panel"><h2>لوحة الفحوصات الصفرية</h2>
+      <p class="note">كل فحص يجب أن يساوي 0.00. إذا ظهر ⚠ فهناك صف ناقص أو تعديل غير مكتمل يحتاج مراجعة قبل اعتماد الأرقام.</p>
+      ${checksHTML(daily,expenses)}</section>`;
+  }
+  $("main").innerHTML=html;
+  bindDynamic();
+}
+function bindDynamic(){
+  document.querySelectorAll("[data-edit-daily]").forEach(b=>b.addEventListener("click",()=>{
+    const r=state.daily.find(x=>x.id===b.dataset.editDaily);if(!r)return;
+    $("dId").value=r.id;$("dDate").value=r.date;$("dBranch").value=r.branch;
+    $("dSales").value=r.sales;$("dCash").value=r.cash;$("dCard").value=r.card;
+    $("dGateway").value=r.gateway;$("dDelivery").value=r.delivery;
+    $("dStatus").value=r.followStatus;$("dNote").value=r.note;
+    $("dailyForm").scrollIntoView({behavior:"smooth"});}));
+  document.querySelectorAll("[data-del-daily]").forEach(b=>b.addEventListener("click",()=>{
+    if(confirm("حذف صف التسوية هذا؟")){state.daily=state.daily.filter(x=>x.id!==b.dataset.delDaily);save();render();}}));
+  document.querySelectorAll("[data-edit-exp]").forEach(b=>b.addEventListener("click",()=>{
+    const r=state.expenses.find(x=>x.id===b.dataset.editExp);if(!r)return;
+    $("eId").value=r.id;$("eDate").value=r.date;$("eBranch").value=r.branch;
+    $("eCategory").value=r.category;$("eAmount").value=r.amount;$("eNote").value=r.note;
+    $("expForm").scrollIntoView({behavior:"smooth"});}));
+  document.querySelectorAll("[data-del-exp]").forEach(b=>b.addEventListener("click",()=>{
+    if(confirm("حذف هذا المصروف؟")){state.expenses=state.expenses.filter(x=>x.id!==b.dataset.delExp);save();render();}}));
+  document.querySelectorAll("[data-status]").forEach(sel=>sel.addEventListener("change",()=>{
+    const r=state.daily.find(x=>x.id===sel.dataset.status);
+    if(r){r.followStatus=sel.value;save();render();}}));
+  const df=$("dailyForm");
+  if(df)df.addEventListener("submit",e=>{e.preventDefault();
+    const row={id:$("dId").value||("D"+Date.now()),date:$("dDate").value,branch:$("dBranch").value,
+      sales:num($("dSales").value),cash:num($("dCash").value),card:num($("dCard").value),
+      gateway:num($("dGateway").value),delivery:num($("dDelivery").value),
+      followStatus:$("dStatus").value,note:$("dNote").value||"SAMPLE"};
+    const i=state.daily.findIndex(x=>x.id===row.id);
+    if(i>=0)state.daily[i]=row;else state.daily.push(row);
+    save();render();});
+  const dr=$("dReset");if(dr)dr.addEventListener("click",()=>render());
+  const ef=$("expForm");
+  if(ef)ef.addEventListener("submit",e=>{e.preventDefault();
+    const row={id:$("eId").value||("E"+Date.now()),date:$("eDate").value,branch:$("eBranch").value,
+      category:$("eCategory").value,amount:num($("eAmount").value),note:$("eNote").value||"SAMPLE"};
+    const i=state.expenses.findIndex(x=>x.id===row.id);
+    if(i>=0)state.expenses[i]=row;else state.expenses.push(row);
+    save();render();});
+  const er=$("eReset");if(er)er.addEventListener("click",()=>render());
+  const sg=$("setGateway"),sd=$("setDelivery");
+  if(sg)sg.addEventListener("change",()=>{state.settings.gatewayPct=num(sg.value);save();render();});
+  if(sd)sd.addEventListener("change",()=>{state.settings.deliveryPct=num(sd.value);save();render();});
+}
+["fBranch","fMonth","fSearch"].forEach(id=>$(id).addEventListener("input",render));
+$("btnPrint").addEventListener("click",()=>window.print());
+$("btnReset").addEventListener("click",()=>{
+  if(confirm("إعادة تعيين كل البيانات إلى SAMPLE الأصلية؟")){state=cloneSeed();save();render();}});
+$("btnClear").addEventListener("click",()=>{
+  if(confirm("مسح كل الصفوف؟ يمكنك الاستعادة بزر إعادة تعيين SAMPLE.")){
+    state={daily:[],expenses:[],settings:state.settings};save();render();}});
+$("btnExport").addEventListener("click",()=>{
+  const blob=new Blob(["\uFEFF"+toCSV(state.daily)],{type:"text/csv;charset=utf-8"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="restaurant-daily-reconciliation-SAMPLE.csv";a.click();URL.revokeObjectURL(a.href);});
+$("fileImport").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  file.text().then(text=>{const rows=parseCSV(text);
+    if(!rows.length){alert("لم يتم العثور على صفوف صالحة في ملف CSV.");return;}
+    if(confirm("استبدال صفوف التسوية الحالية بـ "+rows.length+" صف مستورد؟")){
+      state.daily=rows;save();render();}});
+  e.target.value="";});
+save();render();
+</script>
+</body>
+</html>
