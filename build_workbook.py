@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Restaurant Multi-Branch Finance ERP — SAMPLE workbook builder.
+"""Restaurant Multi-Branch Finance ERP — v2 real-use workbook builder (2026-12-26).
 
 Original portfolio/learning sample designed by Ahmed Ezzat Ahmed (accountant).
-All data is fictional SAMPLE. No macros, no external links.
+Seed data is fictional SAMPLE and clearly labelled; clear the yellow cells to start
+with real data. No macros, no external links.
 Usage: python3 build_workbook.py [output.xlsx]
 """
 import json
@@ -343,8 +344,10 @@ SEED = json.loads(r'''{
 BRANCHES = ["فرع أ", "فرع ب", "فرع ج"]
 CATEGORIES = ["تكلفة طعام ومشروبات", "أجور ورواتب", "إيجار (حصة الفترة)",
               "مرافق", "صيانة", "تسويق", "مصروفات أخرى"]
-STATUSES = ["مطابقة — لا يوجد فرق", "قيد المتابعة — اليوم التالي",
+STATUSES = ["مطابقة — لا يوجد فرق", "مفتوح — بانتظار التسوية",
+            "قيد المتابعة — اليوم التالي", "تمت التسوية",
             "تمت التسوية في اليوم التالي"]
+VERSION = "v2 real-use 2026-12-26"
 
 CHARCOAL = "221B15"; COPPER = "C47B3A"; CREAM = "F6EAD9"
 YELLOW = PatternFill("solid", fgColor="FFF3B0")   # input
@@ -407,8 +410,8 @@ def build(output: Path) -> Path:
     ws = wb.active; ws.title = "شرح"
     setup_sheet(ws, "شرح", landscape=False)
     widths(ws, {"A": 28, "B": 95})
-    title_block(ws, "نظام مالية المطاعم متعددة الفروع — SAMPLE",
-                "نموذج Portfolio/تعليمي من تصميم محاسب (Ahmed Ezzat Ahmed). كل البيانات خيالية SAMPLE، والفروع أسماء عامة (فرع أ/ب/ج).", 2)
+    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v2 للاستخدام الفعلي",
+                "من تصميم محاسب (Ahmed Ezzat Ahmed) — v2 real-use 2026-12-26. البيانات المزروعة خيالية SAMPLE ومُعلَّمة؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية.", 2)
     rows = [
         ("الهدف", "تسوية المبيعات والتحصيل اليومية (نقدي/بطاقات/بوابة دفع/توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وP&L لكل فرع ومجمّع مع Prime Cost."),
         ("الأصفر = إدخال", "اكتب فقط في الخلايا الصفراء. الأزرق = معادلات حية، لا تكتب فوقه."),
@@ -419,6 +422,10 @@ def build(output: Path) -> Path:
         ("فحوصات", "كل فحص يجب أن يساوي 0.00 قبل اعتماد أي رقم."),
         ("حدود النموذج", "ليس نظام تشغيل مطاعم، ولا يغني عن نظام محاسبي كامل أو مكتب ضرائب. لا ماكرو ولا روابط خارجية."),
         ("بداية شهر جديد", "انسخ الملف، امسح الصفوف الصفراء فقط، وابدأ من جديد — المعادلات جاهزة في الصفوف الاحتياطية."),
+        ("البدء فارغًا (v2)", "امسح صفوف SAMPLE الصفراء في التسوية اليومية والمصروفات، سمِّ الفروع في إعدادات، وعدّل نسب العمولات حسب اتفاقك — تبقى كل المعادلات والفحوصات حية."),
+        ("حالات الفرق (v2)", "مفتوح — بانتظار التسوية / قيد المتابعة — اليوم التالي = فرق مفتوح؛ تمت التسوية = أُغلق بعد التعويض أو التفسير."),
+        ("دليل الاستخدام", "شيت «دليل الاستخدام» يشرح سير العمل اليومي والشهري خطوة بخطوة، وشيت «تقرير شهري» جاهز للطباعة مع ترتيب الفروع."),
+        ("النسخ الاحتياطي", "احتفظ بنسخة من الملف قبل مسح أي شهر. نسخة الويب توفر أيضًا نسخة JSON احتياطية واستعادة متحققًا منها."),
     ]
     r = 4
     for k, v in rows:
@@ -703,11 +710,81 @@ def build(output: Path) -> Path:
     ws.freeze_panes = "A5"
     ws.print_area = f"A1:C{4 + len(checks)}"
 
+    # ---------------- دليل الاستخدام (v2) ----------------
+    ws = wb.create_sheet("دليل الاستخدام")
+    setup_sheet(ws, "دليل الاستخدام", landscape=False)
+    widths(ws, {"A": 30, "B": 95})
+    title_block(ws, "دليل الاستخدام — سير العمل الحقيقي (v2)",
+                "خطوات عملية يومية وشهرية. الأصفر = إدخال، الأزرق = معادلة لا تكتب فوقه.", 2)
+    guide_rows = [
+        ("١) الإعداد مرة واحدة", "امسح صفوف SAMPLE الصفراء، سمِّ الفروع في شيت إعدادات، وعدّل نسب عمولات بوابة الدفع والتوصيل حسب اتفاقك الفعلي."),
+        ("٢) كل يوم لكل فرع", "صف واحد في التسوية اليومية: المبيعات ثم التحصيل بكل وسيلة (نقدي/بطاقات/بوابة دفع/توصيل). الفرق = المبيعات − التحصيل."),
+        ("٣) فرق مفتوح", "إن وُجد فرق اترك حالته «مفتوح — بانتظار التسوية» مع ملاحظة واضحة عن المسؤول والسبب المحتمل."),
+        ("٤) اليوم التالي", "راجع الفروق المفتوحة الأقدم أولًا؛ عند التعويض/التحصيل/التفسير غيّر الحالة إلى «تمت التسوية»."),
+        ("٥) المصروفات", "سجّل بالفرع والتصنيف؛ الطعام والأجور في Prime Cost، والإيجار بحصة الفترة فقط."),
+        ("٦) نهاية الشهر", "راجع P&L الفروع والتقرير الشهري وترتيب الفروع، وتأكد أن الفحوصات الصفرية كلها 0.00، ثم اطبع التقرير واحفظ نسخة احتياطية."),
+        ("حدود صريحة", "أداة تسوية وتقارير تقديرية؛ ليست نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب."),
+    ]
+    r = 4
+    for k, v in guide_rows:
+        a = ws.cell(row=r, column=1, value=k); a.font = BOLD; a.alignment = RIGHT; a.border = BORDER
+        b = ws.cell(row=r, column=2, value=v); b.font = NORMAL; b.alignment = RIGHT; b.border = BORDER
+        ws.row_dimensions[r].height = 46; r += 1
+    ws.print_area = f"A1:B{r - 1}"
+
+    # ---------------- تقرير شهري (v2) ----------------
+    ws = wb.create_sheet("تقرير شهري")
+    setup_sheet(ws, "تقرير شهري")
+    widths(ws, {"A": 34, "B": 20, "C": 20, "D": 20, "E": 22})
+    title_block(ws, "التقرير الشهري — جاهز للطباعة (v2)",
+                "كل القيم معادلات حية من P&L فروع والتسوية اليومية. الصافي تقديري.", 5)
+    for i, h in enumerate(["المؤشر"] + BRANCHES + ["الإجمالي المجمّع"], 1):
+        ws.cell(row=4, column=i, value=h)
+    style_header(ws, 4, 5)
+    report_rows = [
+        ("الإيراد (المبيعات) ج.م", 5, MONEY), ("إجمالي التحصيل ج.م", 6, MONEY),
+        ("فرق التحصيل ج.م", 7, MONEY), ("Prime Cost ج.م", 10, MONEY),
+        ("Prime Cost %", 11, PCT), ("إجمالي العمولات ج.م", 14, MONEY),
+        ("مصروفات تشغيل أخرى ج.م", 16, MONEY),
+        ("صافي الربح التقديري ج.م", 17, MONEY), ("هامش صافي الربح %", 18, PCT),
+    ]
+    for i, (label, src, fmt) in enumerate(report_rows):
+        r = 5 + i
+        a = ws.cell(row=r, column=1, value=label)
+        a.font = BOLD if "صافي" in label else NORMAL; a.alignment = RIGHT; a.border = BORDER
+        for col_idx in range(2, 6):
+            letter = get_column_letter(col_idx)
+            c = ws.cell(row=r, column=col_idx, value=f"='P&L فروع'!{letter}{src}")
+            c.fill = BLUE; c.number_format = fmt; c.alignment = CENTER; c.border = BORDER
+    r = 5 + len(report_rows) + 1
+    ws.cell(row=r, column=1, value="ترتيب الفروع بهامش صافي الربح (1 = الأعلى)").font = BOLD
+    for i, bname in enumerate(BRANCHES):
+        letter = get_column_letter(2 + i)
+        a = ws.cell(row=r + 1 + i, column=1, value=bname); a.font = NORMAL; a.alignment = RIGHT; a.border = BORDER
+        c = ws.cell(row=r + 1 + i, column=2,
+                    value=f"=IF({letter}5=0,\"—\",RANK('P&L فروع'!{letter}18,'P&L فروع'!$B$18:$D$18))")
+        c.fill = BLUE; c.alignment = CENTER; c.border = BORDER
+        d = ws.cell(row=r + 1 + i, column=3, value=f"='P&L فروع'!{letter}18")
+        d.fill = BLUE; d.number_format = PCT; d.alignment = CENTER; d.border = BORDER
+    r2 = r + 1 + len(BRANCHES) + 1
+    ws.cell(row=r2, column=1, value="الفروق المفتوحة (مفتوح + قيد المتابعة)").font = BOLD
+    c = ws.cell(row=r2, column=2,
+                value=f"=COUNTIF('تسوية يومية'!J{DAILY_FIRST}:J{DAILY_LAST},\"مفتوح*\")"
+                      f"+COUNTIF('تسوية يومية'!J{DAILY_FIRST}:J{DAILY_LAST},\"قيد المتابعة*\")")
+    c.fill = BLUE; c.alignment = CENTER; c.border = BORDER; c.font = BOLD
+    ws.cell(row=r2 + 1, column=1, value="مبلغ الفروق المفتوحة ج.م").font = BOLD
+    c = ws.cell(row=r2 + 1, column=2,
+                value=f"=SUMIF('تسوية يومية'!J{DAILY_FIRST}:J{DAILY_LAST},\"مفتوح*\",'تسوية يومية'!I{DAILY_FIRST}:I{DAILY_LAST})"
+                      f"+SUMIF('تسوية يومية'!J{DAILY_FIRST}:J{DAILY_LAST},\"قيد المتابعة*\",'تسوية يومية'!I{DAILY_FIRST}:I{DAILY_LAST})")
+    c.fill = BLUE; c.number_format = MONEY; c.alignment = CENTER; c.border = BORDER; c.font = BOLD
+    ws.freeze_panes = "B5"
+    ws.print_area = f"A1:E{r2 + 1}"
+
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "Restaurant Multi-Branch Finance ERP — SAMPLE"
-    wb.properties.description = ("Portfolio/learning SAMPLE: daily sales & collections "
-                                 "reconciliation, commissions, cash differences, branch P&L. "
-                                 "Fictional data only.")
+    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v2 real-use"
+    wb.properties.description = ("v2 real-use 2026-12-26: daily sales & collections "
+                                 "reconciliation, commissions, cash differences, branch P&L, "
+                                 "monthly report and usage guide. Seed data is fictional SAMPLE.")
     wb.active = wb["لوحة المؤشرات"]
     output.parent.mkdir(parents=True, exist_ok=True)
     wb.save(output)

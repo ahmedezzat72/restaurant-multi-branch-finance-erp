@@ -4,10 +4,28 @@
 
 > **وعد واحد:** كل يوم تعرف مبيعات كل فرع، ما تم تحصيله فعلًا بكل وسيلة، أين الفرق ومن يتابعه غدًا، وكم ربح كل فرع — بأرقام مترابطة تثبتها فحوصات صفرية.
 
-**SAMPLE — بيانات تجريبية خيالية بالكامل.** الفروع أسماء عامة (فرع أ / ب / ج)، ولا توجد أسماء شركات أو أرقام حقيقية. نموذج Portfolio/تعليمي من تصميم محاسب، ونموذج الويب التفاعلي بُني بمساعدة الذكاء الاصطناعي.
+## الإصدار v2 — للاستخدام الفعلي (2026-12-26)
+
+أصبح النظام قابلًا للاستخدام اليومي الحقيقي، لا للعرض فقط:
+
+- **بدء فارغ:** أول فتح يبدأ بلا أي بيانات — لا تُفرض بيانات تجريبية. زر **«تحميل بيانات تجريبية SAMPLE»** يحمّل البيانات الخيالية المُعلَّمة بوضوح للاستكشاف فقط، وبيانات المستخدمين الحاليين المحفوظة محليًا تبقى كما هي دون مسح.
+- **إعادة تهيئة / مسح كل البيانات** بتأكيد مزدوج، مع إبقاء الإعدادات وأسماء الفروع.
+- **حفظ محلي فقط** (`localStorage`) — لا خادم ولا إرسال بيانات؛ خذ نسخة احتياطية بانتظام.
+- **استيراد CSV** للتسوية اليومية والمصروفات (عناوين إنجليزية أو عربية) مع **معاينة أخطاء/تحذيرات قبل الحفظ** واختيار إضافة أو استبدال؛ و**تصدير CSV** لكليهما.
+- **تصدير Excel (.xls)** بتقنية SpreadsheetML محليًا بالكامل — **بدون أي مكتبات أو CDN خارجي** (أُزيل تحميل ExcelJS من الإنترنت).
+- **نسخة احتياطية JSON + استعادة** مع تحقق كامل من كل صف قبل الاستبدال.
+- **تقرير شهري** نظيف للطباعة (مؤشرات، P&L، ترتيب فروع، مقارنة فترة، فروق مفتوحة، فحوصات) + تصديره Excel.
+- **دليل استخدام** داخل التطبيق بالعربية: سير العمل الحقيقي خطوة بخطوة (إعداد، يومي، يوم تالٍ، مصروفات، نهاية شهر).
+- **تحقق أقوى:** تواريخ صالحة، منع السالب، تحذير تكرار فرع+تاريخ، تنبيه فرق تحصيل كبير (> الأكبر من 250 ج.م أو 1% من المبيعات).
+- **حالات فرق واضحة:** مفتوح — بانتظار التسوية / قيد المتابعة — اليوم التالي / تمت التسوية.
+- **عمق تحليلي:** ترتيب الفروع بهامش الربح، مقارنة الشهر بالشهر السابق، وأعمار الفروق المفتوحة (اليوم/أمس، 2–3، 4–7، أكثر من 7 أيام).
+- **إعادة تسمية الفروع** بأسمائها الفعلية مع تحديث الصفوف الحالية.
+- ملف Excel المرافق أصبح **9 شيتات** (أُضيف «دليل الاستخدام» و«تقرير شهري» بمعادلات حية وترتيب فروع وفروق مفتوحة) مع بقاء الفحوصات الصفرية الستة.
+
+**SAMPLE — البيانات التجريبية خيالية بالكامل** (فرع أ / ب / ج، لا أسماء شركات أو أرقام حقيقية) وهي اختيارية ومُعلَّمة. التصميم المحاسبي من محاسب، ونموذج الويب بُني بمساعدة الذكاء الاصطناعي.
 
 - 🌐 **العرض الحي:** https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/
-- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (7 شيتات عربية RTL، بدون ماكرو أو روابط خارجية)
+- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (9 شيتات عربية RTL، بدون ماكرو أو روابط خارجية)
 - 👤 **المؤلف:** Ahmed Ezzat Ahmed — محاسب تقارير مالية وP&L وتسوية إيرادات وأنظمة Excel — Cairo & Remote
 - 🔗 **المعرض:** https://ahmedezzat72.github.io/ · **GitHub:** https://github.com/ahmedezzat72
 
@@ -29,10 +47,12 @@
 | **فروق النقدية** | سجل كل فرق غير صفري (نقص/زيادة) مع حالة متابعة: قيد المتابعة — اليوم التالي / تمت التسوية في اليوم التالي |
 | **المصروفات** | حسب الفرع والتصنيف (طعام، أجور، إيجار حصة فترة، مرافق، صيانة، تسويق، أخرى) مع إضافة/تعديل/حذف |
 | **P&L الفروع** | قائمة دخل شهرية لكل فرع + مجمّع: إيراد، طعام، أجور، Prime Cost ونسبته، عمولات، مصروفات أخرى، صافي وهامشه |
-| **مقارنة الفروع** | حصة الإيراد، Prime Cost %، العمولات، الصافي والهامش، وفرق التحصيل — مع تمييز أعلى هامش |
+| **مقارنة الفروع** | حصة الإيراد، Prime Cost %، العمولات، الصافي والهامش، وفرق التحصيل + **ترتيب بالهامش ومقارنة الشهر السابق** |
+| **التقرير الشهري** | تقرير طباعة نظيف + تصدير Excel (.xls) محلي بلا مكتبات |
+| **دليل الاستخدام** | سير العمل الحقيقي خطوة بخطوة + إعادة تسمية الفروع |
 | **الفحوصات الصفرية** | 5 فحوصات في الويب و6 في Excel، كلها يجب أن تساوي **0.00 ✓** |
 
-مزايا عامة: تصفية بالفرع والشهر والبحث تحدّث المؤشرات والرسوم والجداول معًا · تصدير/استيراد CSV · حفظ محلي `localStorage` · إعادة تعيين إلى SAMPLE ومسح كامل · طباعة نظيفة · عربي RTL متجاوب · جداول داخل حاويات تمرير أفقي · ملف واحد `index.html` بدون أي مكتبات أو CDN.
+مزايا عامة: تصفية بالفرع والشهر والبحث تحدّث المؤشرات والرسوم والجداول معًا · بدء فارغ أو SAMPLE اختياري مُعلَّم · استيراد CSV بمعاينة أخطاء وتصدير CSV/Excel · نسخة JSON احتياطية واستعادة متحقق منها · حفظ محلي `localStorage` · إعادة تهيئة بتأكيد مزدوج · طباعة نظيفة وتقرير شهري · عربي RTL متجاوب بالكامل · ملف واحد `index.html` بدون أي مكتبات أو CDN.
 
 ## المعاينة واللقطات
 
@@ -54,7 +74,7 @@
 
 ## البدء السريع
 
-**الويب:** افتح `index.html` في أي متصفح — لا تثبيت ولا إنترنت. عدّل الصفوف والنسب، وكل شيء يُحفظ محليًا في متصفحك.
+**الويب:** افتح الرابط الحي أو `index.html` في أي متصفح — لا تثبيت ولا إنترنت. يبدأ فارغًا: أدخل صفوفك أو استورد CSV، أو اضغط «تحميل بيانات تجريبية SAMPLE» للاستكشاف. كل شيء يُحفظ محليًا في متصفحك فقط؛ خذ نسخة JSON احتياطية بانتظام.
 
 **Excel:** افتح `restaurant-multi-branch-finance-erp.xlsx` — لا تفعيل ماكرو. **الأصفر = إدخال، الأزرق = معادلة.** لإعادة توليد الملف:
 
@@ -64,7 +84,7 @@ python3 build_workbook.py out.xlsx   # أو مسار اختياري
 python3 tests/run_tests.py           # الاختبارات
 ```
 
-**CSV:** `sample-data.csv` بنفس أعمدة التسوية اليومية (`date,branch,sales,cash,card,gateway,delivery,follow_status,note`) — استورده من واجهة الويب أو عدّله ثم أعد استيراده.
+**CSV:** `sample-data.csv` بنفس أعمدة التسوية اليومية (`date,branch,sales,cash,card,gateway,delivery,follow_status,note`) — استورده من واجهة الويب أو عدّله ثم أعد استيراده. أعمدة المصروفات: `date,branch,category,amount,note`. تُقبل العناوين العربية أيضًا (التاريخ، الفرع، المبيعات، التصنيف، المبلغ...). عند الاستيراد تظهر معاينة بالأخطاء والتحذيرات ولا يُحفظ شيء قبل تأكيدك.
 
 ## منطق الحساب
 
@@ -86,6 +106,8 @@ python3 tests/run_tests.py           # الاختبارات
 | P&L فروع | SUMIFS لكل فرع + مجمّع، Prime Cost % وهامش |
 | لوحة المؤشرات | KPI حية + جدول إيراد الفروع + رسم أعمدة |
 | فحوصات | 6 فحوصات صفرية مع حالة ✓/⚠ |
+| دليل الاستخدام | سير العمل الحقيقي خطوة بخطوة (v2) |
+| تقرير شهري | مؤشرات حية + ترتيب فروع بالهامش + فروق مفتوحة، جاهز للطباعة (v2) |
 
 كل الشيتات عربية RTL، إعداد طباعة A4 (عرض صفحة واحدة، عناوين مكررة، تذييل)، بدون ماكرو وبدون روابط خارجية.
 
@@ -100,7 +122,7 @@ python3 tests/run_tests.py           # الاختبارات
 
 ## النطاق الصادق — ما هذا وما ليس هذا
 
-**هذا:** نموذج تعليمي/Portfolio ببيانات خيالية يوضح منهج محاسب في تسوية المبيعات والتحصيل اليومية وP&L الفروع، بنسختين متطابقتين منطقيًا (ويب + Excel).
+**هذا:** أداة تسوية وتقارير محلية للاستخدام الفعلي (v2) توضح منهج محاسب في تسوية المبيعات والتحصيل اليومية وP&L الفروع، بنسختين متطابقتين منطقيًا (ويب + Excel)، مع بيانات SAMPLE خيالية اختيارية للاستكشاف. الصافي تقديري ويعتمد على اكتمال إدخالك.
 
 **ليس هذا:** ليس نظام تشغيل مطاعم أو نقاط بيع، ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب، ولا يقدم إقرارات ضريبية، ولا يدّعي خبرة برمجية — نموذج الويب بُني بمساعدة الذكاء الاصطناعي، والتصميم المحاسبي ومنطق التسوية من المؤلف. نسب العمولات افتراضات عرض قابلة للتعديل وليست أسعار أي بوابة دفع أو منصة توصيل.
 
@@ -117,9 +139,9 @@ python3 tests/run_tests.py           # الاختبارات
 
 ## English summary
 
-**Restaurant Multi-Branch Finance ERP** is an original portfolio/learning SAMPLE designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web demo (zero dependencies; built with AI assistance) with a 7-sheet Arabic RTL Excel workbook (no macros, no external links) sharing the same logic and fictional SAMPLE data (generic Branch A/B/C — no real company names or figures).
+**Restaurant Multi-Branch Finance ERP v2 (real-use, 2026-12-26)** is an original tool designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web app (zero dependencies, no CDN; built with AI assistance) with a 9-sheet Arabic RTL Excel workbook (no macros, no external links) sharing the same logic. It starts empty for real data; the fictional SAMPLE seed (generic Branch A/B/C) is optional and clearly labelled.
 
-Modules: dashboard KPIs and CSS/SVG charts; daily sales vs collections reconciliation (cash/card/payment gateway/delivery); editable gateway/delivery commission assumptions; cash-difference log with next-day follow-up status; expenses; monthly P&L per branch plus combined; prime cost (food + labor) %; branch comparison; and a zero-difference checks panel (every check must read 0.00). Filters (branch/month/search) update KPIs, charts and tables together; daily and expense rows support add/edit/delete; CSV export/import, print styles, `localStorage` persistence, reset-to-SAMPLE and clear are included.
+Modules: dashboard KPIs and CSS/SVG charts; daily sales vs collections reconciliation (cash/card/payment gateway/delivery); editable gateway/delivery commission assumptions; cash-difference log with next-day follow-up status; expenses; monthly P&L per branch plus combined; prime cost (food + labor) %; branch comparison; and a zero-difference checks panel (every check must read 0.00). Filters (branch/month/search) update KPIs, charts and tables together; daily and expense rows support add/edit/delete with validation (valid dates, non-negative, duplicate branch+date and large-variance warnings); CSV import with error preview for daily rows and expenses, CSV export, local SpreadsheetML Excel (.xls) export, JSON backup/restore with validation, a printable monthly report, an in-app Arabic usage guide, branch ranking, previous-month comparison, open-difference aging, `localStorage`-only persistence, opt-in SAMPLE demo, and double-confirmed reset are included.
 
 Live demo: https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/ (or open `index.html` locally). The preview image is an illustration generated from SAMPLE values, not a browser screenshot. This is not a restaurant operating/POS system, not a replacement for a full accounting system or tax office, and commission rates are editable display assumptions, not confirmed provider prices.
 

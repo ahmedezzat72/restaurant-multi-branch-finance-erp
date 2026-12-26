@@ -42,7 +42,8 @@ for name in ["index.html", "README.md", "preview.svg", "sample-data.csv",
 html = (ROOT / "index.html").read_text(encoding="utf-8")
 check("index.html is Arabic RTL", 'lang="ar" dir="rtl"' in html)
 check("index.html has no external CDN/scripts",
-      not re.search(r'<script[^>]+src=|<link[^>]+href="http', html))
+      not re.search(r'<script[^>]+src=|<link[^>]+href="http', html)
+      and "cdn.jsdelivr" not in html and "ExcelJS" not in html)
 check("index.html marks SAMPLE", html.count("SAMPLE") >= 5)
 check("index.html generic branches only",
       all(b in html for b in ["فرع أ", "فرع ب", "فرع ج"]))
@@ -50,10 +51,15 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
                "شيبين", "Odoo", "SAP", "QuickBooks", "Xero", "Power BI"]:
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
-            "المصروفات", "P&L الفروع", "مقارنة الفروع", "الفحوصات الصفرية"]:
+            "المصروفات", "P&L الفروع", "مقارنة الفروع", "التقرير الشهري",
+            "الفحوصات الصفرية", "دليل الاستخدام"]:
     check(f"module present: {tab}", tab in html)
-for feat in ["localStorage", "btnExport", "fileImport", "btnReset", "btnClear",
-             "@media print", "dailyForm", "expForm"]:
+for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
+             "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
+             "إعادة تهيئة / مسح كل البيانات", "تحميل بيانات تجريبية SAMPLE",
+             "v2 real-use 2026-12-26", "blankState", "importPreview",
+             "مفتوح — بانتظار التسوية", "تمت التسوية",
+             "@media print", "dailyForm", "expForm", "branchForm"]:
     check(f"feature present: {feat}", feat in html)
 
 # ---------- extract JS core & run with node ----------
@@ -92,11 +98,35 @@ const reparsed = C.parseCSV(csv);
 const edited = C.pnlFor("", d.concat([{{id:"X",date:"2026-12-07",branch:"فرع أ",
   sales:10000,cash:4000,card:3000,gateway:1000,delivery:1900,
   followStatus:"قيد المتابعة — اليوم التالي",note:"test"}}]), e, s);
+const ranking = C.branchRanking(d, e, s);
+const period = C.periodComparison(d, e, s, "2026-12");
+const aging = C.differenceAging(d, "2026-12-26");
+const badImport = C.parseDailyCSV("date,branch,sales,cash\\n2026-13-40,فرع أ,-5,0\\n2026-12-01,فرع أ,1000,900\\n2026-12-01,فرع أ,1000,1000", []);
+const arExp = C.parseExpensesCSV("التاريخ,الفرع,التصنيف,المبلغ\\n2026-12-02,فرع ب,مرافق,1234");
+const expRound = C.parseExpensesCSV(C.toExpensesCSV(e));
+const backup = C.makeBackup({{daily:d, expenses:e, settings:s, branches:C.BRANCHES, meta:{{mode:"demo"}}}});
+const restored = C.validateBackup(JSON.parse(JSON.stringify(backup)));
+const badBackup = C.validateBackup({{x:1}});
+const dupWarn = C.validateDailyRow({{date:"2026-12-01",branch:"فرع أ",sales:100,cash:100,card:0,gateway:0,delivery:0,followStatus:"مطابقة — لا يوجد فرق"}}, d, "NEW");
+const varFlag = C.varianceFlag({{sales:10000,cash:0,card:0,gateway:0,delivery:0}});
+const xml = C.buildSpreadsheetML([{{name:"t",headers:["a"],rows:[[1]]}}], "T");
 console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch,
   comm, checks, filtered:filtered.length, searched:searched.length,
   reparsed:reparsed.length, reparsedSales:C.sumBy(reparsed,"sales"),
   editedRevenue:edited.revenue, editedDiff:edited.difference,
-  firstColl:C.collectionsOf(d[0]), firstDiff:C.differenceOf(d[0])}}));
+  firstColl:C.collectionsOf(d[0]), firstDiff:C.differenceOf(d[0]),
+  version:C.APP_VERSION, ranking:ranking.map(p=>[p.rank,p.branch,p.netMarginPct]),
+  periodPrev:period.prevMonth, periodDeltaRev:period.delta.revenue.value,
+  agingCount:aging.count, agingTotal:aging.totalOpen,
+  agingOld:aging.buckets[3].count,
+  badRows:badImport.rows.length, badErrors:badImport.errors.length,
+  badWarnings:badImport.warnings.length,
+  arExpAmount:arExp.rows.length?arExp.rows[0].amount:null,
+  expRoundRows:expRound.rows.length,
+  backupOk:restored.ok, backupDaily:restored.ok?restored.state.daily.length:0,
+  badBackupOk:badBackup.ok, dupWarnings:dupWarn.warnings.length,
+  varFlag:!!varFlag, xmlOk:xml.includes("Excel.Sheet")&&xml.includes("urn:schemas-microsoft-com:office:spreadsheet"),
+  validDate:C.isValidISODate("2026-02-29"), validDate2:C.isValidISODate("2024-02-29")}}));
 """, encoding="utf-8")
         r = subprocess.run([node, str(runner)], capture_output=True, text=True)
         check("node core runner executes", r.returncode == 0, r.stderr[:300])
@@ -134,6 +164,29 @@ if results:
     check("CSV round-trip sales preserved", approx(results["reparsedSales"], 425000))
     check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 435000))
     check("live-entry: difference moves to 510", approx(results["editedDiff"], 510))
+    check("v2 version marker", results["version"] == "v2 real-use 2026-12-26")
+    check("branch ranking by margin A>B>C",
+          [r[1] for r in results["ranking"]] == ["فرع أ", "فرع ب", "فرع ج"]
+          and [r[0] for r in results["ranking"]] == [1, 2, 3], str(results["ranking"]))
+    check("period comparison prev month", results["periodPrev"] == "2026-11")
+    check("period comparison revenue delta vs empty prev",
+          approx(results["periodDeltaRev"], 425000))
+    check("aging: 2 open differences", results["agingCount"] == 2)
+    check("aging: open total = 180", approx(results["agingTotal"], 180))
+    check("aging: both >7 days at 2026-12-26", results["agingOld"] == 2)
+    check("CSV import rejects bad date/negative rows", results["badRows"] == 2
+          and results["badErrors"] >= 2, str(results))
+    check("CSV import duplicate branch+date warning", results["badWarnings"] >= 1)
+    check("CSV import Arabic headers (expenses)", approx(results["arExpAmount"], 1234))
+    check("expenses CSV round-trip = 12", results["expRoundRows"] == 12)
+    check("JSON backup validates + restores 18 rows",
+          results["backupOk"] and results["backupDaily"] == 18)
+    check("JSON backup rejects garbage", not results["badBackupOk"])
+    check("duplicate warning on manual entry", results["dupWarnings"] >= 1)
+    check("variance flag on huge shortfall", results["varFlag"])
+    check("SpreadsheetML export builder", results["xmlOk"])
+    check("date validation leap years",
+          results["validDate"] is False and results["validDate2"] is True)
 
 # ---------- sample-data.csv matches seed ----------
 with open(ROOT / "sample-data.csv", encoding="utf-8-sig", newline="") as f:
@@ -149,8 +202,8 @@ check("sample-data.csv collections+difference = sales",
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
 expected_sheets = ["شرح", "إعدادات", "تسوية يومية", "مصروفات",
-                   "P&L فروع", "لوحة المؤشرات", "فحوصات"]
-check("workbook sheets (7, Arabic RTL names)", wb.sheetnames == expected_sheets,
+                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "دليل الاستخدام", "تقرير شهري"]
+check("workbook sheets (9, Arabic RTL names, v2)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
 daily_ws = wb["تسوية يومية"]
@@ -169,6 +222,11 @@ check("workbook live formulas > 150", formula_count > 150, str(formula_count))
 ext_links = [c.value for ws in wb.worksheets for row in ws.iter_rows() for c in row
              if isinstance(c.value, str) and ("http" in c.value or "[" in c.value)]
 check("workbook no external links", not ext_links, str(ext_links[:3]))
+check("workbook v2 title", "v2" in str(wb.properties.title))
+check("monthly report sheet has live P&L links",
+      "P&L فروع" in str(wb["تقرير شهري"]["B5"].value))
+check("monthly report open-difference count formula",
+      "COUNTIF" in str(wb["تقرير شهري"]["B20"].value))
 
 # ---------- LibreOffice headless recalculation ----------
 soffice = shutil.which("soffice") or shutil.which("libreoffice")
@@ -205,6 +263,13 @@ if soffice:
                         if isinstance(c.value, str) and c.value.startswith("#"):
                             errors.append(f"{ws.title}!{c.coordinate}={c.value}")
             check("LibreOffice: no formula errors anywhere", not errors, str(errors[:5]))
+            rep_ws = wb2["تقرير شهري"]
+            check("LibreOffice: report revenue B5 = branch A 200950",
+                  approx(rep_ws["B5"].value, 200950), str(rep_ws["B5"].value))
+            check("LibreOffice: report open differences = 2",
+                  approx(rep_ws["B20"].value, 2), str(rep_ws["B20"].value))
+            check("LibreOffice: report open amount = 180",
+                  approx(rep_ws["B21"].value, 180), str(rep_ws["B21"].value))
 else:
     check("LibreOffice available for recalc test", False, "soffice not found")
 
@@ -212,3 +277,15 @@ print(f"\n{PASS} passed, {FAIL} failed")
 if FAILURES:
     print("Failures:", ", ".join(FAILURES))
 sys.exit(1 if FAIL else 0)
+
+# --- Ahmed formatted Excel export check ---
+def _excel_export_check():
+    import pathlib as _p
+    _html = (_p.Path(__file__).resolve().parent.parent / "index.html").read_text(encoding="utf-8")
+    assert "AHMED-EXCEL-EXPORT:START" in _html, "excel export block missing"
+    assert "تصدير تقرير Excel" in _html, "excel export button missing"
+    assert "__ahmedExcelExport" in _html and "SpreadsheetML" in _html, "excel export logic missing"
+    assert "cdn.jsdelivr" not in _html and "ExcelJS" not in _html, "external CDN must be gone in v2"
+    print("PASS formatted Excel export present")
+_excel_export_check()
+
