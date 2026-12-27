@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restaurant Multi-Branch Finance ERP — v2 real-use workbook builder (2026-12-26).
+"""Restaurant Multi-Branch Finance ERP — v3 real-use workbook builder (2026-12-27).
 
 Original portfolio/learning sample designed by Ahmed Ezzat Ahmed (accountant).
 Seed data is fictional SAMPLE and clearly labelled; clear the yellow cells to start
@@ -347,7 +347,7 @@ CATEGORIES = ["تكلفة طعام ومشروبات", "أجور ورواتب", "
 STATUSES = ["مطابقة — لا يوجد فرق", "مفتوح — بانتظار التسوية",
             "قيد المتابعة — اليوم التالي", "تمت التسوية",
             "تمت التسوية في اليوم التالي"]
-VERSION = "v2 real-use 2026-12-26"
+VERSION = "v3 real-use 2026-12-27"
 
 CHARCOAL = "221B15"; COPPER = "C47B3A"; CREAM = "F6EAD9"
 YELLOW = PatternFill("solid", fgColor="FFF3B0")   # input
@@ -410,8 +410,8 @@ def build(output: Path) -> Path:
     ws = wb.active; ws.title = "شرح"
     setup_sheet(ws, "شرح", landscape=False)
     widths(ws, {"A": 28, "B": 95})
-    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v2 للاستخدام الفعلي",
-                "من تصميم محاسب (Ahmed Ezzat Ahmed) — v2 real-use 2026-12-26. البيانات المزروعة خيالية SAMPLE ومُعلَّمة؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية.", 2)
+    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v3 للاستخدام الفعلي",
+                "من تصميم محاسب (Ahmed Ezzat Ahmed) — v3 real-use 2026-12-27. البيانات المزروعة خيالية SAMPLE ومُعلَّمة؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية.", 2)
     rows = [
         ("الهدف", "تسوية المبيعات والتحصيل اليومية (نقدي/بطاقات/بوابة دفع/توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وP&L لكل فرع ومجمّع مع Prime Cost."),
         ("الأصفر = إدخال", "اكتب فقط في الخلايا الصفراء. الأزرق = معادلات حية، لا تكتب فوقه."),
@@ -425,6 +425,7 @@ def build(output: Path) -> Path:
         ("البدء فارغًا (v2)", "امسح صفوف SAMPLE الصفراء في التسوية اليومية والمصروفات، سمِّ الفروع في إعدادات، وعدّل نسب العمولات حسب اتفاقك — تبقى كل المعادلات والفحوصات حية."),
         ("حالات الفرق (v2)", "مفتوح — بانتظار التسوية / قيد المتابعة — اليوم التالي = فرق مفتوح؛ تمت التسوية = أُغلق بعد التعويض أو التفسير."),
         ("دليل الاستخدام", "شيت «دليل الاستخدام» يشرح سير العمل اليومي والشهري خطوة بخطوة، وشيت «تقرير شهري» جاهز للطباعة مع ترتيب الفروع."),
+        ("رقابة v3", "شيتات ائتمان مورد منتظر واسعار مكونات واغلاق فرع ويوم بمعادلات حية: مطالبة مرتبطة بفاتورة وتسليم، تنبيه سعر بحد قابل للتعديل واثر شهري، واغلاق لا يكتمل الا بكل البنود وتوقيع كاشير ومدير."),
         ("النسخ الاحتياطي", "احتفظ بنسخة من الملف قبل مسح أي شهر. نسخة الويب توفر أيضًا نسخة JSON احتياطية واستعادة متحققًا منها."),
     ]
     r = 4
@@ -448,6 +449,8 @@ def build(output: Path) -> Path:
          "افتراض SAMPLE — عدّله حسب اتفاقك الفعلي"),
         ("عمولة التوصيل %", SEED["settings"]["deliveryPct"] / 100, PCT,
          "افتراض SAMPLE — عدّله حسب اتفاقك الفعلي"),
+        ("حد تنبيه تغير سعر المكون %", 0.10, PCT,
+         "تنبيه عند تغير سعر مكون بهذه النسبة او اكثر"),
         ("الشهر (نص للعرض)", "2026-12", "@", "شهر بيانات SAMPLE"),
         ("العملة", "ج.م (EGP)", "@", "كل المبالغ بالجنيه المصري"),
     ]
@@ -714,7 +717,7 @@ def build(output: Path) -> Path:
     ws = wb.create_sheet("دليل الاستخدام")
     setup_sheet(ws, "دليل الاستخدام", landscape=False)
     widths(ws, {"A": 30, "B": 95})
-    title_block(ws, "دليل الاستخدام — سير العمل الحقيقي (v2)",
+    title_block(ws, "دليل الاستخدام — سير العمل الحقيقي (v3)",
                 "خطوات عملية يومية وشهرية. الأصفر = إدخال، الأزرق = معادلة لا تكتب فوقه.", 2)
     guide_rows = [
         ("١) الإعداد مرة واحدة", "امسح صفوف SAMPLE الصفراء، سمِّ الفروع في شيت إعدادات، وعدّل نسب عمولات بوابة الدفع والتوصيل حسب اتفاقك الفعلي."),
@@ -723,6 +726,7 @@ def build(output: Path) -> Path:
         ("٤) اليوم التالي", "راجع الفروق المفتوحة الأقدم أولًا؛ عند التعويض/التحصيل/التفسير غيّر الحالة إلى «تمت التسوية»."),
         ("٥) المصروفات", "سجّل بالفرع والتصنيف؛ الطعام والأجور في Prime Cost، والإيجار بحصة الفترة فقط."),
         ("٦) نهاية الشهر", "راجع P&L الفروع والتقرير الشهري وترتيب الفروع، وتأكد أن الفحوصات الصفرية كلها 0.00، ثم اطبع التقرير واحفظ نسخة احتياطية."),
+        ("٧) رقابة v3", "سجل مطالبة المورد يوم الاستلام واربطها بفاتورة وتسليم، حدث اسعار اعلى المكونات اسبوعيا وراجع التنبيه والاثر الشهري، واقفل كل فرع ويوم بكل البنود وتوقيع كاشير ومدير ومرجع ايداع."),
         ("حدود صريحة", "أداة تسوية وتقارير تقديرية؛ ليست نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب."),
     ]
     r = 4
@@ -736,7 +740,7 @@ def build(output: Path) -> Path:
     ws = wb.create_sheet("تقرير شهري")
     setup_sheet(ws, "تقرير شهري")
     widths(ws, {"A": 34, "B": 20, "C": 20, "D": 20, "E": 22})
-    title_block(ws, "التقرير الشهري — جاهز للطباعة (v2)",
+    title_block(ws, "التقرير الشهري — جاهز للطباعة (v3)",
                 "كل القيم معادلات حية من P&L فروع والتسوية اليومية. الصافي تقديري.", 5)
     for i, h in enumerate(["المؤشر"] + BRANCHES + ["الإجمالي المجمّع"], 1):
         ws.cell(row=4, column=i, value=h)
@@ -780,9 +784,102 @@ def build(output: Path) -> Path:
     ws.freeze_panes = "B5"
     ws.print_area = f"A1:E{r2 + 1}"
 
+
+    # ---------------- رقابة v3 ----------------
+    credits = [
+        ("2026-12-04","فرع أ","مورد خضار SAMPLE","INV-SAMPLE-101","تسليم 2026-12-04","طماطم","نقص تسليم",3,420,0,"","بانتظار رد المورد","مدير الفرع","2026-12-08"),
+        ("2026-12-02","فرع ب","مورد لحوم SAMPLE","INV-SAMPLE-88","تسليم 2026-12-02","لحم بقري","سعر اعلى من المتفق",10,35,200,"INV-SAMPLE-95","تم خصمه جزئيا","المحاسب","2026-12-09"),
+        ("2026-11-28","فرع ج","مورد البان SAMPLE","INV-SAMPLE-70","تسليم 2026-11-28","جبن","تالف او منتهي",2,650,1300,"INV-SAMPLE-77","تم خصمه بالكامل","مدير الفرع",""),
+    ]
+    ws = wb.create_sheet("ائتمان مورد")
+    setup_sheet(ws, "ائتمان مورد منتظر")
+    widths(ws, {c:16 for c in "ABCDEFGHIJKLMNOP"})
+    widths(ws, {"C":22,"E":20,"F":18,"M":20})
+    title_block(ws, "ائتمان مورد منتظر — v3",
+                "القيمة = الكمية × السعر المتفق عليه، والمنتظر = القيمة ناقص المخصوم. بيانات SAMPLE خيالية.", 16)
+    heads = ["تاريخ المطالبة","الفرع","المورد","مرجع فاتورة","مرجع تسليم","الصنف","السبب","الكمية","السعر المتفق","القيمة","المخصوم","خصم من فاتورة","الحالة","المسؤول","تاريخ متابعة","المنتظر"]
+    for i,h in enumerate(heads,1): ws.cell(row=4,column=i,value=h)
+    style_header(ws,4,16)
+    for r in range(5,25):
+        raw = credits[r-5] if r-5 < len(credits) else [None]*14
+        vals = list(raw[:9])+[None]+list(raw[9:])+[None]
+        for i,v in enumerate(vals,1):
+            c=ws.cell(row=r,column=i,value=v);c.fill=YELLOW;c.font=NORMAL;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=10,value=f'=IF(OR(H{r}="",I{r}=""),"",H{r}*I{r})')
+        c.fill=BLUE;c.number_format=MONEY;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=16,value=f'=IF(J{r}="","",MAX(0,J{r}-IF(K{r}="",0,K{r})))')
+        c.fill=BLUE;c.number_format=MONEY;c.font=BOLD;c.alignment=CENTER;c.border=BORDER
+    ws.cell(row=26,column=1,value="اجمالي المنتظر").font=BOLD
+    c=ws.cell(row=26,column=16,value="=SUM(P5:P24)");c.fill=BLUE;c.number_format=MONEY;c.font=BOLD;c.border=BORDER
+    ws.freeze_panes="C5";ws.auto_filter.ref="A4:P24";ws.print_area="A1:P26"
+
+    ingredients = [
+        ("لحم بقري","كجم","مورد لحوم SAMPLE",320,365,"2026-12-05",180,"الشيف","طلب عروض بديلة ومراجعة سعر الطبق","مفتوح"),
+        ("زيت قلي","لتر","مورد جاف SAMPLE",68,72,"2026-12-05",240,"المشتريات","متابعة اسبوعية","مفتوح"),
+        ("جبن موتزاريلا","كجم","مورد البان SAMPLE",210,198,"2026-12-04",90,"الشيف","تثبيت طلبية عند السعر الحالي","تمت المراجعة"),
+    ]
+    ws = wb.create_sheet("اسعار مكونات")
+    setup_sheet(ws, "تنبيهات اسعار المكونات")
+    widths(ws, {c:17 for c in "ABCDEFGHIJKLM"}); widths(ws, {"A":22,"C":22,"I":34})
+    title_block(ws, "تنبيهات اسعار المكونات — v3",
+                "حد التنبيه من شيت إعدادات. الاثر الشهري = فرق السعر × الاستهلاك الشهري. بيانات SAMPLE خيالية.", 13)
+    heads = ["المكون","الوحدة","المورد","السعر السابق","السعر الحالي","التغير %","استهلاك شهري","اثر شهري","اجراء","حالة","تاريخ تحديث","مسؤول","تنبيه"]
+    for i,h in enumerate(heads,1): ws.cell(row=4,column=i,value=h)
+    style_header(ws,4,13)
+    for r in range(5,25):
+        if r-5 < len(ingredients):
+            name,unit,sup,prev,curr,dt,qty,owner,action,status = ingredients[r-5]
+            vals=[name,unit,sup,prev,curr,None,qty,None,action,status,dt,owner,None]
+        else:
+            vals=[None]*13
+        for i,v in enumerate(vals,1):
+            if i in (6,8,13): continue
+            c=ws.cell(row=r,column=i,value=v);c.fill=YELLOW;c.font=NORMAL;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=6,value=f'=IF(OR(D{r}="",D{r}=0,E{r}=""),"",(E{r}-D{r})/D{r})')
+        c.fill=BLUE;c.number_format=PCT;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=8,value=f'=IF(OR(D{r}="",E{r}="",G{r}=""),"",(E{r}-D{r})*G{r})')
+        c.fill=BLUE;c.number_format=MONEY;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=13,value=f'=IF(F{r}="","",IF(AND(ABS(F{r})>=إعدادات!$B$7,J{r}<>"تمت المراجعة"),"تنبيه سعر",""))')
+        c.fill=BLUE;c.font=BOLD;c.alignment=CENTER;c.border=BORDER
+    ws.cell(row=26,column=1,value="اثر التنبيهات الشهري").font=BOLD
+    c=ws.cell(row=26,column=8,value='=SUMIF(M5:M24,"تنبيه سعر",H5:H24)')
+    c.fill=BLUE;c.number_format=MONEY;c.font=BOLD;c.border=BORDER
+    ws.freeze_panes="C5";ws.auto_filter.ref="A4:M24";ws.print_area="A1:M26"
+
+    check_items = ["تقرير مبيعات","عد نقدية","تسوية بطاقات","بوابة وتوصيل","مصروفات ومرتجعات","فروق ومسؤول","ايداع وتسليم","ملحوظة تسليم"]
+    checks_seed = [
+        ("2026-12-05","فرع أ",[1,1,1,1,1,1,1,1],"كاشير SAMPLE","مدير SAMPLE","حقيبة SAMPLE-01","لا فرق"),
+        ("2026-12-05","فرع ب",[1,1,1,0,1,1,0,0],"كاشير SAMPLE","","","بانتظار كشف التوصيل"),
+    ]
+    ws = wb.create_sheet("اغلاق يوم")
+    setup_sheet(ws, "قائمة اغلاق فرع ويوم")
+    widths(ws, {c:15 for c in "ABCDEFGHIJKLMNO"}); widths(ws, {"A":14,"B":12,"O":30})
+    title_block(ws, "قائمة اغلاق فرع ويوم — v3",
+                "اكتب 1 عند اكتمال البند و0 عند عدم اكتماله. لا يقفل اليوم الا بكل البنود وتوقيع كاشير ومدير. بيانات SAMPLE خيالية.", 15)
+    heads = ["التاريخ","الفرع"]+check_items+["اكتمال %","مقفل وموقع","كاشير","مدير","مرجع ايداع وتفسير فرق"]
+    for i,h in enumerate(heads,1): ws.cell(row=4,column=i,value=h)
+    style_header(ws,4,15)
+    for r in range(5,25):
+        if r-5 < len(checks_seed):
+            dt,br,items,cashier,manager,dep,var = checks_seed[r-5]
+            vals=[dt,br]+items+[None,None,cashier,manager,(dep+" — "+var).strip(" —")]
+        else:
+            vals=[None]*15
+        for i,v in enumerate(vals,1):
+            if i in (11,12): continue
+            c=ws.cell(row=r,column=i,value=v);c.fill=YELLOW;c.font=NORMAL;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=11,value=f'=IF(A{r}="","",SUM(C{r}:J{r})/8)')
+        c.fill=BLUE;c.number_format=PCT;c.alignment=CENTER;c.border=BORDER
+        c=ws.cell(row=r,column=12,value=f'=IF(A{r}="","",IF(AND(SUM(C{r}:J{r})=8,M{r}<>"",N{r}<>""),"مقفل وموقع","غير مكتمل"))')
+        c.fill=BLUE;c.font=BOLD;c.alignment=CENTER;c.border=BORDER
+    ws.cell(row=26,column=1,value="اغلاقات غير مكتملة").font=BOLD
+    c=ws.cell(row=26,column=12,value='=COUNTIF(L5:L24,"غير مكتمل")')
+    c.fill=BLUE;c.font=BOLD;c.border=BORDER;c.alignment=CENTER
+    ws.freeze_panes="C5";ws.auto_filter.ref="A4:O24";ws.print_area="A1:O26"
+
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v2 real-use"
-    wb.properties.description = ("v2 real-use 2026-12-26: daily sales & collections "
+    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v3 real-use"
+    wb.properties.description = ("v3 real-use 2026-12-27: pending supplier credit, ingredient price alerts, branch day checklist, daily sales & collections "
                                  "reconciliation, commissions, cash differences, branch P&L, "
                                  "monthly report and usage guide. Seed data is fictional SAMPLE.")
     wb.active = wb["لوحة المؤشرات"]

@@ -52,12 +52,12 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
             "المصروفات", "P&L الفروع", "مقارنة الفروع", "التقرير الشهري",
-            "الفحوصات الصفرية", "دليل الاستخدام"]:
+            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3"]:
     check(f"module present: {tab}", tab in html)
 for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
              "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
              "إعادة تهيئة / مسح كل البيانات", "تحميل بيانات تجريبية SAMPLE",
-             "v2 real-use 2026-12-26", "blankState", "importPreview",
+             "v3 real-use 2026-12-27", "blankState", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
              "مفتوح — بانتظار التسوية", "تمت التسوية",
              "@media print", "dailyForm", "expForm", "branchForm"]:
     check(f"feature present: {feat}", feat in html)
@@ -104,7 +104,13 @@ const aging = C.differenceAging(d, "2026-12-26");
 const badImport = C.parseDailyCSV("date,branch,sales,cash\\n2026-13-40,فرع أ,-5,0\\n2026-12-01,فرع أ,1000,900\\n2026-12-01,فرع أ,1000,1000", []);
 const arExp = C.parseExpensesCSV("التاريخ,الفرع,التصنيف,المبلغ\\n2026-12-02,فرع ب,مرافق,1234");
 const expRound = C.parseExpensesCSV(C.toExpensesCSV(e));
-const backup = C.makeBackup({{daily:d, expenses:e, settings:s, branches:C.BRANCHES, meta:{{mode:"demo"}}}});
+const backup = C.makeBackup({{daily:d, expenses:e, credits:C.SEED.credits, ingredients:C.SEED.ingredients, checklists:C.SEED.checklists, settings:s, branches:C.BRANCHES, meta:{{mode:"demo"}}}});
+const oldBackup = C.validateBackup({{state:{{daily:d, expenses:e, settings:{{gatewayPct:2.5,deliveryPct:15}}, branches:C.BRANCHES}}}});
+const credit = C.creditSummary(C.SEED.credits, "2026-12-27");
+const ing = C.ingredientAlerts(C.SEED.ingredients, 10);
+const chkSum = C.checklistSummary(C.SEED.checklists);
+const badCredit = C.validateCreditRow({{branch:"فرع أ",supplier:"x",claimDate:"2026-12-01",item:"y",reason:"نقص تسليم",qty:1,agreedPrice:10,appliedAmount:20,status:"بانتظار رد المورد"}});
+const dupCheck = C.validateChecklistRow(C.SEED.checklists[0], C.SEED.checklists, "NEW");
 const restored = C.validateBackup(JSON.parse(JSON.stringify(backup)));
 const badBackup = C.validateBackup({{x:1}});
 const dupWarn = C.validateDailyRow({{date:"2026-12-01",branch:"فرع أ",sales:100,cash:100,card:0,gateway:0,delivery:0,followStatus:"مطابقة — لا يوجد فرق"}}, d, "NEW");
@@ -124,6 +130,10 @@ console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch
   arExpAmount:arExp.rows.length?arExp.rows[0].amount:null,
   expRoundRows:expRound.rows.length,
   backupOk:restored.ok, backupDaily:restored.ok?restored.state.daily.length:0,
+  backupCredits:restored.ok?restored.state.credits.length:0, oldBackupOk:oldBackup.ok, oldCredits:oldBackup.ok?oldBackup.state.credits.length:-1,
+  creditPending:credit.pendingAmount, creditCount:credit.pendingCount, creditClaimed:credit.totalClaimed,
+  ingAlerts:ing.alertCount, ingImpact:ing.monthlyImpact, chkClosed:chkSum.closed, chkIncomplete:chkSum.incomplete,
+  badCreditOk:badCredit.ok, dupCheckOk:dupCheck.ok,
   badBackupOk:badBackup.ok, dupWarnings:dupWarn.warnings.length,
   varFlag:!!varFlag, xmlOk:xml.includes("Excel.Sheet")&&xml.includes("urn:schemas-microsoft-com:office:spreadsheet"),
   validDate:C.isValidISODate("2026-02-29"), validDate2:C.isValidISODate("2024-02-29")}}));
@@ -164,7 +174,7 @@ if results:
     check("CSV round-trip sales preserved", approx(results["reparsedSales"], 425000))
     check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 435000))
     check("live-entry: difference moves to 510", approx(results["editedDiff"], 510))
-    check("v2 version marker", results["version"] == "v2 real-use 2026-12-26")
+    check("v3 version marker", results["version"] == "v3 real-use 2026-12-27")
     check("branch ranking by margin A>B>C",
           [r[1] for r in results["ranking"]] == ["فرع أ", "فرع ب", "فرع ج"]
           and [r[0] for r in results["ranking"]] == [1, 2, 3], str(results["ranking"]))
@@ -185,6 +195,14 @@ if results:
     check("duplicate warning on manual entry", results["dupWarnings"] >= 1)
     check("variance flag on huge shortfall", results["varFlag"])
     check("SpreadsheetML export builder", results["xmlOk"])
+    check("v3 pending supplier credit = 1410 in 2 claims", approx(results["creditPending"],1410) and results["creditCount"]==2)
+    check("v3 total claimed = 2910", approx(results["creditClaimed"],2910))
+    check("v3 ingredient alert 1 impact 8100", results["ingAlerts"]==1 and approx(results["ingImpact"],8100))
+    check("v3 checklist closed 1 incomplete 1", results["chkClosed"]==1 and results["chkIncomplete"]==1)
+    check("v3 credit over-applied rejected", results["badCreditOk"] is False)
+    check("v3 duplicate branch-day checklist rejected", results["dupCheckOk"] is False)
+    check("v3 backup carries credits", results["backupCredits"]==3)
+    check("v2 backup migrates with empty v3 lists", results["oldBackupOk"] and results["oldCredits"]==0)
     check("date validation leap years",
           results["validDate"] is False and results["validDate2"] is True)
 
@@ -202,8 +220,9 @@ check("sample-data.csv collections+difference = sales",
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
 expected_sheets = ["شرح", "إعدادات", "تسوية يومية", "مصروفات",
-                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "دليل الاستخدام", "تقرير شهري"]
-check("workbook sheets (9, Arabic RTL names, v2)", wb.sheetnames == expected_sheets,
+                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "دليل الاستخدام", "تقرير شهري",
+                   "ائتمان مورد", "اسعار مكونات", "اغلاق يوم"]
+check("workbook sheets (12, Arabic RTL names, v3)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
 daily_ws = wb["تسوية يومية"]
@@ -222,7 +241,10 @@ check("workbook live formulas > 150", formula_count > 150, str(formula_count))
 ext_links = [c.value for ws in wb.worksheets for row in ws.iter_rows() for c in row
              if isinstance(c.value, str) and ("http" in c.value or "[" in c.value)]
 check("workbook no external links", not ext_links, str(ext_links[:3]))
-check("workbook v2 title", "v2" in str(wb.properties.title))
+check("workbook v3 title", "v3" in str(wb.properties.title))
+check("v3 credit remaining formula", "MAX" in str(wb["ائتمان مورد"]["P5"].value))
+check("v3 ingredient alert formula uses settings", "إعدادات" in str(wb["اسعار مكونات"]["M5"].value))
+check("v3 checklist close formula", "مقفل وموقع" in str(wb["اغلاق يوم"]["L5"].value))
 check("monthly report sheet has live P&L links",
       "P&L فروع" in str(wb["تقرير شهري"]["B5"].value))
 check("monthly report open-difference count formula",
@@ -268,6 +290,9 @@ if soffice:
                   approx(rep_ws["B5"].value, 200950), str(rep_ws["B5"].value))
             check("LibreOffice: report open differences = 2",
                   approx(rep_ws["B20"].value, 2), str(rep_ws["B20"].value))
+            check("LibreOffice: v3 pending credit = 1410", approx(wb2["ائتمان مورد"]["P26"].value,1410), str(wb2["ائتمان مورد"]["P26"].value))
+            check("LibreOffice: v3 ingredient alert impact = 8100", approx(wb2["اسعار مكونات"]["H26"].value,8100), str(wb2["اسعار مكونات"]["H26"].value))
+            check("LibreOffice: v3 incomplete checklists = 1", approx(wb2["اغلاق يوم"]["L26"].value,1), str(wb2["اغلاق يوم"]["L26"].value))
             check("LibreOffice: report open amount = 180",
                   approx(rep_ws["B21"].value, 180), str(rep_ws["B21"].value))
 else:
