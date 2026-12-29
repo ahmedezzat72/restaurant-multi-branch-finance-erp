@@ -52,12 +52,13 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
             "المصروفات", "P&L الفروع", "مقارنة الفروع", "التقرير الشهري",
-            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3", "تسويات وموازنة v4"]:
+            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3", "تسويات وموازنة v4", "بطاقة اسبوعية v5"]:
     check(f"module present: {tab}", tab in html)
 for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
              "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
              "إعادة تهيئة / مسح كل البيانات", "تحميل بيانات تجريبية SAMPLE",
-             "v4 2026-12-29", "blankState", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
+             "v5 2026-12-29", "blankState", "weeklyScorecard", "weeklyExportSheet", "weeklyZeroChecks",
+             "setWeeklyPrime", "setWeeklyDrop", "setWeeklyColl", "normalizeWeeklySettings", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
              "settlementSummary", "budgetVsActual", "branchScorecard", "parseV4CSV", "fileImportV4", "btnExportV4",
              "tabular-nums", "min-height:44px", "prefers-reduced-motion", "يقرأ داخل متصفحك فقط",
              "مفتوح — بانتظار التسوية", "تمت التسوية",
@@ -131,6 +132,14 @@ const dupOps = C.validateOpsRow(C.SEED.ops[0], C.SEED.ops, "NEW");
 const backupV4 = C.makeBackup({{...C.SEED,branches:C.BRANCHES,meta:{{mode:"demo"}}}});
 const restoredV4 = C.validateBackup(JSON.parse(JSON.stringify(backupV4)));
 const xml = C.buildSpreadsheetML([{{name:"t",headers:["a"],rows:[[1]]}}], "T");
+const weekly = C.weeklyScorecard(d, e, s, C.BRANCHES);
+const weeklyLoose = C.weeklyScorecard(d, e, {{...s, weeklyPrimeMaxPct:75, weeklySalesDropPct:20, weeklyCollectionsMinPct:98}}, C.BRANCHES);
+const weeklySheet = C.weeklyExportSheet(d, e, s, C.BRANCHES);
+const weeklyChecks = C.weeklyZeroChecks(d, e, s, C.BRANCHES);
+const zeroSales = C.weeklyScorecard([], [{{id:"Z",date:"2026-12-01",branch:"فرع أ",category:"تكلفة طعام ومشروبات",amount:100}}], s, C.BRANCHES);
+const gapWeek = C.weeklyScorecard([
+  {{id:"G1",date:"2026-11-24",branch:"فرع أ",sales:1000,cash:1000,card:0,gateway:0,delivery:0}},
+  {{id:"G2",date:"2026-12-08",branch:"فرع أ",sales:500,cash:500,card:0,gateway:0,delivery:0}}], [], s, C.BRANCHES);
 console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch,
   comm, checks, filtered:filtered.length, searched:searched.length,
   reparsed:reparsed.length, reparsedSales:C.sumBy(reparsed,"sales"),
@@ -167,7 +176,25 @@ console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch
   restoredV4Ok:restoredV4.ok,restoredSettle:restoredV4.ok?restoredV4.state.settlements.length:0,
   restoredBudgets:restoredV4.ok?restoredV4.state.budgets.length:0,
   restoredOps:restoredV4.ok?restoredV4.state.ops.length:0,
-  oldSettle:oldBackup.ok?oldBackup.state.settlements.length:-1}}));
+  oldSettle:oldBackup.ok?oldBackup.state.settlements.length:-1,
+  weeklyWeeks:weekly.weeks.map(w=>[w.weekStart,w.weekEnd,w.sales]),
+  weeklyRows:weekly.rows.map(r=>[r.weekStart,r.rank,r.branch,r.sales,r.avgDailySales,
+    r.avgDailyChangePct,r.collectionsPct,r.foodPct,r.laborPct,r.primePct,
+    r.primeChangePts,r.contributionPct,r.netMarginPct,r.alerts.map(a=>a.type)]),
+  weeklyAlertCount:weekly.alerts.length,
+  weeklyLooseAlerts:weeklyLoose.alerts.length,
+  weeklyThresholds:weekly.thresholds,
+  weeklySheetName:weeklySheet.name,weeklySheetRows:weeklySheet.rows.length,
+  weeklySheetHeaders:weeklySheet.headers.length,
+  weeklySheetAlert:weeklySheet.rows[2][19],
+  weeklyCheckValues:weeklyChecks.map(c=>c.value),
+  zeroSalesPrime:zeroSales.rows.length?zeroSales.rows[0].primePct:"none",
+  gapPrev:gapWeek.rows.length>1?gapWeek.rows[1].prevWeekStart:"none",
+  weekStartSunday:C.weekStartOf("2026-12-06"),weekStartMonday:C.weekStartOf("2026-11-23"),
+  restoredThresholds:restoredV4.ok?[restoredV4.state.settings.weeklyPrimeMaxPct,
+    restoredV4.state.settings.weeklySalesDropPct,restoredV4.state.settings.weeklyCollectionsMinPct]:null,
+  oldThresholds:oldBackup.ok?[oldBackup.state.settings.weeklyPrimeMaxPct,
+    oldBackup.state.settings.weeklySalesDropPct,oldBackup.state.settings.weeklyCollectionsMinPct]:null}}));
 """, encoding="utf-8")
         r = subprocess.run([node, str(runner)], capture_output=True, text=True)
         check("node core runner executes", r.returncode == 0, r.stderr[:300])
@@ -178,40 +205,40 @@ else:
 
 if results:
     t = results["total"]
-    check("seed daily rows = 18", results["daily"] == 18)
-    check("seed expense rows = 12", results["expenses"] == 12)
-    check("revenue = 425000", approx(t["revenue"], 425000), str(t["revenue"]))
-    check("collections = 424590", approx(t["collections"], 424590), str(t["collections"]))
-    check("difference = 410", approx(t["difference"], 410), str(t["difference"]))
-    check("commissions = 14205.25", approx(results["comm"]["total"], 14205.25),
+    check("seed daily rows = 36 (two weeks)", results["daily"] == 36)
+    check("seed expense rows = 24 (two weeks)", results["expenses"] == 24)
+    check("revenue = 854000 (two SAMPLE weeks)", approx(t["revenue"], 854000), str(t["revenue"]))
+    check("collections = 852240", approx(t["collections"], 852240), str(t["collections"]))
+    check("difference = 1760", approx(t["difference"], 1760), str(t["difference"]))
+    check("commissions = 29193.25", approx(results["comm"]["total"], 29193.25),
           str(results["comm"]))
-    check("gateway base = 60610", approx(results["comm"]["gatewayBase"], 60610))
-    check("delivery base = 84600", approx(results["comm"]["deliveryBase"], 84600))
-    check("food = 152600", approx(t["food"], 152600))
-    check("labor = 118700", approx(t["labor"], 118700))
-    check("other opex = 35000", approx(t["otherOpex"], 35000))
-    check("net = 104494.75", approx(t["net"], 104494.75), str(t["net"]))
-    check("prime cost % = 63.84", approx(t["primeCostPct"], 63.84), str(t["primeCostPct"]))
-    check("net margin % = 24.59", approx(t["netMarginPct"], 24.59), str(t["netMarginPct"]))
+    check("gateway base = 121330", approx(results["comm"]["gatewayBase"], 121330))
+    check("delivery base = 174400", approx(results["comm"]["deliveryBase"], 174400))
+    check("food = 314330", approx(t["food"], 314330))
+    check("labor = 235070", approx(t["labor"], 235070))
+    check("other opex = 69400", approx(t["otherOpex"], 69400))
+    check("net = 206006.75", approx(t["net"], 206006.75), str(t["net"]))
+    check("prime cost % = 64.33", approx(t["primeCostPct"], 64.33), str(t["primeCostPct"]))
+    check("net margin % = 24.12", approx(t["netMarginPct"], 24.12), str(t["netMarginPct"]))
     branch_rev = [p["revenue"] for p in results["perBranch"]]
-    check("branch revenues A/B/C", branch_rev == [200950, 134200, 89850], str(branch_rev))
+    check("branch revenues A/B/C (two weeks)", branch_rev == [380950, 287200, 185850], str(branch_rev))
     check("branch revenues sum to total", approx(sum(branch_rev), t["revenue"]))
     check("all 5 zero checks = 0.00",
           len(results["checks"]) == 5 and all(abs(c["value"]) < 0.005 for c in results["checks"]),
           str(results["checks"]))
     check("branch filter فرع أ = 6 rows", results["filtered"] == 6)
-    check("search filter صيانة = 1 expense", results["searched"] == 1)
-    check("CSV round-trip rows = 18", results["reparsed"] == 18)
-    check("CSV round-trip sales preserved", approx(results["reparsedSales"], 425000))
-    check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 435000))
-    check("live-entry: difference moves to 510", approx(results["editedDiff"], 510))
-    check("v4 version marker", results["version"] == "v4 2026-12-29")
+    check("search filter صيانة = 2 expenses (two weeks)", results["searched"] == 2)
+    check("CSV round-trip rows = 36", results["reparsed"] == 36)
+    check("CSV round-trip sales preserved", approx(results["reparsedSales"], 854000))
+    check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 864000))
+    check("live-entry: difference moves to 1860", approx(results["editedDiff"], 1860))
+    check("v5 version marker", results["version"] == "v5 2026-12-29")
     check("branch ranking by margin A>B>C",
           [r[1] for r in results["ranking"]] == ["فرع أ", "فرع ب", "فرع ج"]
           and [r[0] for r in results["ranking"]] == [1, 2, 3], str(results["ranking"]))
     check("period comparison prev month", results["periodPrev"] == "2026-11")
-    check("period comparison revenue delta vs empty prev",
-          approx(results["periodDeltaRev"], 425000))
+    check("period comparison Dec vs Nov revenue delta = -4000",
+          approx(results["periodDeltaRev"], -4000))
     check("aging: 2 open differences", results["agingCount"] == 2)
     check("aging: open total = 180", approx(results["agingTotal"], 180))
     check("aging: both >7 days at 2026-12-26", results["agingOld"] == 2)
@@ -219,9 +246,9 @@ if results:
           and results["badErrors"] >= 2, str(results))
     check("CSV import duplicate branch+date warning", results["badWarnings"] >= 1)
     check("CSV import Arabic headers (expenses)", approx(results["arExpAmount"], 1234))
-    check("expenses CSV round-trip = 12", results["expRoundRows"] == 12)
-    check("JSON backup validates + restores 18 rows",
-          results["backupOk"] and results["backupDaily"] == 18)
+    check("expenses CSV round-trip = 24", results["expRoundRows"] == 24)
+    check("JSON backup validates + restores 36 rows",
+          results["backupOk"] and results["backupDaily"] == 36)
     check("JSON backup rejects garbage", not results["badBackupOk"])
     check("duplicate warning on manual entry", results["dupWarnings"] >= 1)
     check("variance flag on huge shortfall", results["varFlag"])
@@ -252,27 +279,71 @@ if results:
     check("v4 scorecard remaining % C 32.57", approx(results["scoreRemainingPct"][2],32.57))
     check("v4 zero checks all zero", len(results["v4checks"])==3 and all(abs(v)<0.005 for v in results["v4checks"]), str(results["v4checks"]))
     check("v4 CSV round-trips settlements/budgets/ops",
-          results["settleCsvRows"]==4 and results["budgetCsvRows"]==3 and results["opsCsvRows"]==18)
+          results["settleCsvRows"]==4 and results["budgetCsvRows"]==3 and results["opsCsvRows"]==36)
     check("v4 CSV numbered row errors + duplicate rejected",
           results["badV4Rows"]==0 and any("سطر 2" in e for e in results["badV4Errors"])
           and any("سطر 3" in e for e in results["badV4Errors"]), str(results["badV4Errors"]))
     check("v4 duplicates rejected",
           results["dupSettleOk"] is False and results["dupBudgetOk"] is False and results["dupOpsOk"] is False)
     check("v4 JSON backup carries settlements/budgets/ops",
-          results["restoredV4Ok"] and results["restoredSettle"]==4 and results["restoredBudgets"]==3 and results["restoredOps"]==18)
+          results["restoredV4Ok"] and results["restoredSettle"]==4 and results["restoredBudgets"]==3 and results["restoredOps"]==36)
     check("old backup migrates with empty v4 lists", results["oldSettle"]==0)
+    check("v5 weekly weeks Mon-Sun x2 sales 429000/425000",
+          results["weeklyWeeks"] == [["2026-11-23", "2026-11-29", 429000],
+                                     ["2026-11-30", "2026-12-06", 425000]],
+          str(results["weeklyWeeks"]))
+    check("v5 weekStartOf Sunday/Monday",
+          results["weekStartSunday"] == "2026-11-30" and results["weekStartMonday"] == "2026-11-23")
+    wr = {(r[0], r[2]): r for r in results["weeklyRows"]}
+    check("v5 weekly ratio math A latest food/labor/prime/contribution",
+          approx(wr[("2026-11-30", "فرع أ")][7], 35.78) and approx(wr[("2026-11-30", "فرع أ")][8], 27.82)
+          and approx(wr[("2026-11-30", "فرع أ")][9], 63.60)
+          and approx(wr[("2026-11-30", "فرع أ")][11], 33.03), str(results["weeklyRows"]))
+    check("v5 weekly prime C prior week = 72% collections 98.75%",
+          approx(wr[("2026-11-23", "فرع ج")][9], 72) and approx(wr[("2026-11-23", "فرع ج")][6], 98.75))
+    check("v5 weekly ranking latest by contribution A>B>C",
+          [wr[("2026-11-30", b)][1] for b in ["فرع أ", "فرع ب", "فرع ج"]] == [1, 2, 3])
+    check("v5 weekly prev-period variance B avg daily -12.29% prime -1.99pts",
+          approx(wr[("2026-11-30", "فرع ب")][5], -12.29)
+          and approx(wr[("2026-11-30", "فرع ب")][10], -1.99), str(wr[("2026-11-30", "فرع ب")]))
+    check("v5 weekly first week has no prev comparison",
+          wr[("2026-11-23", "فرع أ")][5] is None and wr[("2026-11-23", "فرع أ")][10] is None)
+    check("v5 weekly alerts = 4 at default thresholds 65/10/99",
+          results["weeklyAlertCount"] == 4
+          and results["weeklyThresholds"] == {"weeklyPrimeMaxPct": 65,
+              "weeklySalesDropPct": 10, "weeklyCollectionsMinPct": 99},
+          str(results["weeklyThresholds"]))
+    check("v5 weekly alert types prime/collections/salesDrop",
+          wr[("2026-11-23", "فرع ب")][13] == ["prime"]
+          and wr[("2026-11-23", "فرع ج")][13] == ["prime", "collections"]
+          and wr[("2026-11-30", "فرع ب")][13] == ["salesDrop"])
+    check("v5 weekly thresholds configurable (loose limits clear alerts)",
+          results["weeklyLooseAlerts"] == 0)
+    check("v5 weekly zero checks = 0",
+          len(results["weeklyCheckValues"]) == 2
+          and all(abs(v) < 0.005 for v in results["weeklyCheckValues"]))
+    check("v5 weekly export sheet present with 6 branch-weeks + alert text",
+          results["weeklySheetName"] == "بطاقة اسبوعية v5"
+          and results["weeklySheetRows"] == 6 and results["weeklySheetHeaders"] == 20
+          and "تنبيه" in results["weeklySheetAlert"], str(results["weeklySheetAlert"]))
+    check("v5 weekly zero-sales ratios are null not zero", results["zeroSalesPrime"] is None)
+    check("v5 weekly gap week does not compare to older week", results["gapPrev"] is None)
+    check("v5 backup carries weekly thresholds",
+          results["restoredThresholds"] == [65, 10, 99], str(results["restoredThresholds"]))
+    check("old backup migrates with default weekly thresholds",
+          results["oldThresholds"] == [65, 10, 99], str(results["oldThresholds"]))
     check("date validation leap years",
           results["validDate"] is False and results["validDate2"] is True)
 
 # ---------- sample-data.csv matches seed ----------
 with open(ROOT / "sample-data.csv", encoding="utf-8-sig", newline="") as f:
     rows = list(csv.DictReader(f))
-check("sample-data.csv rows = 18", len(rows) == 18)
-check("sample-data.csv sales total = 425000",
-      approx(sum(float(r["sales"]) for r in rows), 425000))
+check("sample-data.csv rows = 36", len(rows) == 36)
+check("sample-data.csv sales total = 854000",
+      approx(sum(float(r["sales"]) for r in rows), 854000))
 check("sample-data.csv collections+difference = sales",
       approx(sum(float(r["cash"]) + float(r["card"]) + float(r["gateway"])
-                 + float(r["delivery"]) for r in rows), 424590))
+                 + float(r["delivery"]) for r in rows), 852240))
 
 # ---------- workbook structure ----------
 from openpyxl import load_workbook
@@ -280,8 +351,8 @@ wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
 expected_sheets = ["الرئيسية", "إعدادات", "تسوية يومية", "مصروفات",
                    "P&L فروع", "لوحة المؤشرات", "فحوصات", "تقرير شهري",
                    "ائتمان مورد", "اسعار مكونات", "اغلاق يوم", "تسويات منصات",
-                   "موازنة وتوقع", "تشغيل يومي", "بطاقة فروع", "دليل الاستخدام"]
-check("workbook sheets (16, Home first, guide last, v4)", wb.sheetnames == expected_sheets,
+                   "موازنة وتوقع", "تشغيل يومي", "بطاقة فروع", "بطاقة اسبوعية", "دليل الاستخدام"]
+check("workbook sheets (17, Home first, guide last, v5)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
 daily_ws = wb["تسوية يومية"]
@@ -300,7 +371,7 @@ check("workbook live formulas > 150", formula_count > 150, str(formula_count))
 ext_links = [c.value for ws in wb.worksheets for row in ws.iter_rows() for c in row
              if isinstance(c.value, str) and ("http" in c.value or "[" in c.value)]
 check("workbook no external links", not ext_links, str(ext_links[:3]))
-check("workbook v4 title", "v4" in str(wb.properties.title))
+check("workbook v5 title", "v5" in str(wb.properties.title))
 check("workbook Home active", wb.active.title == "الرئيسية")
 check("workbook back-to-home links", all(wb[s]["A3"].hyperlink for s in wb.sheetnames[1:]))
 check("v4 settlement expected formula", "F5-G5-I5" in str(wb["تسويات منصات"]["N5"].value))
@@ -312,6 +383,14 @@ check("v3 ingredient alert formula uses settings", "إعدادات" in str(wb["�
 check("v3 checklist close formula", "مقفل وموقع" in str(wb["اغلاق يوم"]["L5"].value))
 check("monthly report sheet has live P&L links",
       "P&L فروع" in str(wb["تقرير شهري"]["B5"].value))
+check("settings weekly prime threshold = 65%", approx(wb["إعدادات"]["B11"].value, 0.65))
+check("settings weekly sales-drop threshold = 10%", approx(wb["إعدادات"]["B12"].value, 0.10))
+check("settings weekly collections threshold = 99%", approx(wb["إعدادات"]["B13"].value, 0.99))
+check("v5 weekly sales SUMIFS formula", "SUMIFS" in str(wb["بطاقة اسبوعية"]["D5"].value))
+check("v5 weekly alert formula uses settings thresholds",
+      "إعدادات" in str(wb["بطاقة اسبوعية"]["R5"].value)
+      and "$B$11" in str(wb["بطاقة اسبوعية"]["R5"].value))
+check("v5 weekly ranking RANK formula", "RANK" in str(wb["بطاقة اسبوعية"]["E21"].value))
 check("monthly report open-difference count formula",
       "COUNTIF" in str(wb["تقرير شهري"]["B20"].value))
 
@@ -329,19 +408,19 @@ if soffice:
         if converted.is_file():
             wb2 = load_workbook(converted, data_only=True)
             chk = wb2["فحوصات"]
-            vals = [chk.cell(row=r, column=2).value for r in range(5, 14)]
-            check("LibreOffice: all 9 check cells = 0",
+            vals = [chk.cell(row=r, column=2).value for r in range(5, 16)]
+            check("LibreOffice: all 11 check cells = 0",
                   all(v is not None and abs(float(v)) < 0.01 for v in vals), str(vals))
-            status = [chk.cell(row=r, column=3).value for r in range(5, 14)]
+            status = [chk.cell(row=r, column=3).value for r in range(5, 16)]
             check("LibreOffice: check statuses green ✓",
                   all(s and "✓" in str(s) for s in status), str(status))
             pnl2 = wb2["P&L فروع"]
-            check("LibreOffice: P&L revenue E5 = 425000", approx(pnl2["E5"].value, 425000),
+            check("LibreOffice: P&L revenue E5 = 854000", approx(pnl2["E5"].value, 854000),
                   str(pnl2["E5"].value))
-            check("LibreOffice: P&L net E17 = 104494.75", approx(pnl2["E17"].value, 104494.75),
+            check("LibreOffice: P&L net E17 = 206006.75", approx(pnl2["E17"].value, 206006.75),
                   str(pnl2["E17"].value))
-            check("LibreOffice: prime % E11 ≈ 63.84%",
-                  pnl2["E11"].value is not None and approx(pnl2["E11"].value * 100, 63.84, 0.05),
+            check("LibreOffice: prime % E11 ≈ 64.33%",
+                  pnl2["E11"].value is not None and approx(pnl2["E11"].value * 100, 64.33, 0.05),
                   str(pnl2["E11"].value))
             errors = []
             for ws in wb2.worksheets:
@@ -351,8 +430,8 @@ if soffice:
                             errors.append(f"{ws.title}!{c.coordinate}={c.value}")
             check("LibreOffice: no formula errors anywhere", not errors, str(errors[:5]))
             rep_ws = wb2["تقرير شهري"]
-            check("LibreOffice: report revenue B5 = branch A 200950",
-                  approx(rep_ws["B5"].value, 200950), str(rep_ws["B5"].value))
+            check("LibreOffice: report revenue B5 = branch A 380950",
+                  approx(rep_ws["B5"].value, 380950), str(rep_ws["B5"].value))
             check("LibreOffice: report open differences = 2",
                   approx(rep_ws["B20"].value, 2), str(rep_ws["B20"].value))
             check("LibreOffice: v3 pending credit = 1410", approx(wb2["ائتمان مورد"]["P26"].value,1410), str(wb2["ائتمان مورد"]["P26"].value))
@@ -366,8 +445,25 @@ if soffice:
                   approx(wb2["موازنة وتوقع"]["Q26"].value,2174000), str(wb2["موازنة وتوقع"]["Q26"].value))
             check("LibreOffice: v4 budget actual A month-aware = 200950",
                   approx(wb2["موازنة وتوقع"]["X5"].value,200950), str(wb2["موازنة وتوقع"]["X5"].value))
-            check("LibreOffice: v4 scorecard avg check A = 387.93",
-                  approx(wb2["بطاقة فروع"]["F5"].value,387.93), str(wb2["بطاقة فروع"]["F5"].value))
+            check("LibreOffice: v4 scorecard avg check A = 388.72 (two weeks)",
+                  approx(wb2["بطاقة فروع"]["F5"].value,388.72), str(wb2["بطاقة فروع"]["F5"].value))
+            wk = wb2["بطاقة اسبوعية"]
+            check("LibreOffice: v5 weekly sales total D17 = 854000",
+                  approx(wk["D17"].value, 854000), str(wk["D17"].value))
+            check("LibreOffice: v5 weekly prime total K17 = 549400",
+                  approx(wk["K17"].value, 549400), str(wk["K17"].value))
+            check("LibreOffice: v5 weekly prime C prior week L7 = 72%",
+                  wk["L7"].value is not None and approx(wk["L7"].value * 100, 72, 0.05),
+                  str(wk["L7"].value))
+            check("LibreOffice: v5 weekly avg change B latest F9 ≈ -12.29%",
+                  wk["F9"].value is not None and approx(wk["F9"].value * 100, -12.29, 0.05),
+                  str(wk["F9"].value))
+            check("LibreOffice: v5 weekly alert text C prior week",
+                  "تنبيه Prime" in str(wk["R7"].value) and "تحصيل" in str(wk["R7"].value),
+                  str(wk["R7"].value))
+            check("LibreOffice: v5 weekly ranking A first C third",
+                  approx(wk["E21"].value, 1) and approx(wk["E23"].value, 3),
+                  f'{wk["E21"].value}/{wk["E23"].value}')
             check("LibreOffice: report open amount = 180",
                   approx(rep_ws["B21"].value, 180), str(rep_ws["B21"].value))
 else:

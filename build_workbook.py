@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restaurant Multi-Branch Finance ERP — v4 workbook builder (2026-12-29).
+"""Restaurant Multi-Branch Finance ERP — v5 workbook builder (2026-12-29).
 
 Original portfolio/learning sample designed by Ahmed Ezzat Ahmed (accountant).
 Seed data is fictional SAMPLE and clearly labelled; clear the yellow cells to start
@@ -23,6 +23,222 @@ SEED = json.loads(r'''{
  "daily": [
   {
    "id": "D01",
+   "date": "2026-11-24",
+   "branch": "فرع أ",
+   "sales": 29500,
+   "cash": 10030,
+   "card": 8850,
+   "gateway": 4420,
+   "delivery": 6200,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D02",
+   "date": "2026-11-24",
+   "branch": "فرع ب",
+   "sales": 25200,
+   "cash": 9580,
+   "card": 6800,
+   "gateway": 3530,
+   "delivery": 5290,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D03",
+   "date": "2026-11-24",
+   "branch": "فرع ج",
+   "sales": 15800,
+   "cash": 6360,
+   "card": 3880,
+   "gateway": 2020,
+   "delivery": 3240,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D04",
+   "date": "2026-11-25",
+   "branch": "فرع أ",
+   "sales": 30200,
+   "cash": 10270,
+   "card": 9060,
+   "gateway": 4530,
+   "delivery": 6340,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D05",
+   "date": "2026-11-25",
+   "branch": "فرع ب",
+   "sales": 24800,
+   "cash": 9420,
+   "card": 6700,
+   "gateway": 3470,
+   "delivery": 5210,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D06",
+   "date": "2026-11-25",
+   "branch": "فرع ج",
+   "sales": 15400,
+   "cash": 6310,
+   "card": 3850,
+   "gateway": 2000,
+   "delivery": 3240,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D07",
+   "date": "2026-11-26",
+   "branch": "فرع أ",
+   "sales": 28900,
+   "cash": 9830,
+   "card": 8670,
+   "gateway": 4340,
+   "delivery": 6060,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D08",
+   "date": "2026-11-26",
+   "branch": "فرع ب",
+   "sales": 26100,
+   "cash": 9860,
+   "card": 7010,
+   "gateway": 3630,
+   "delivery": 5450,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D09",
+   "date": "2026-11-26",
+   "branch": "فرع ج",
+   "sales": 16200,
+   "cash": 6540,
+   "card": 3990,
+   "gateway": 2070,
+   "delivery": 3350,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D10",
+   "date": "2026-11-27",
+   "branch": "فرع أ",
+   "sales": 30800,
+   "cash": 10470,
+   "card": 9240,
+   "gateway": 4620,
+   "delivery": 6470,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D11",
+   "date": "2026-11-27",
+   "branch": "فرع ب",
+   "sales": 25400,
+   "cash": 9650,
+   "card": 6860,
+   "gateway": 3560,
+   "delivery": 5330,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D12",
+   "date": "2026-11-27",
+   "branch": "فرع ج",
+   "sales": 15700,
+   "cash": 6440,
+   "card": 3920,
+   "gateway": 2040,
+   "delivery": 3300,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D13",
+   "date": "2026-11-28",
+   "branch": "فرع أ",
+   "sales": 31200,
+   "cash": 10610,
+   "card": 9360,
+   "gateway": 4680,
+   "delivery": 6550,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D14",
+   "date": "2026-11-28",
+   "branch": "فرع ب",
+   "sales": 26300,
+   "cash": 9990,
+   "card": 7100,
+   "gateway": 3680,
+   "delivery": 5530,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D15",
+   "date": "2026-11-28",
+   "branch": "فرع ج",
+   "sales": 16500,
+   "cash": 6620,
+   "card": 4040,
+   "gateway": 2100,
+   "delivery": 3390,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D16",
+   "date": "2026-11-29",
+   "branch": "فرع أ",
+   "sales": 29400,
+   "cash": 10000,
+   "card": 8820,
+   "gateway": 4410,
+   "delivery": 6170,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D17",
+   "date": "2026-11-29",
+   "branch": "فرع ب",
+   "sales": 25200,
+   "cash": 9580,
+   "card": 6800,
+   "gateway": 3530,
+   "delivery": 5290,
+   "followStatus": "مطابقة — لا يوجد فرق",
+   "note": "بيانات تجريبية SAMPLE"
+  },
+  {
+   "id": "D18",
+   "date": "2026-11-29",
+   "branch": "فرع ج",
+   "sales": 16400,
+   "cash": 6600,
+   "card": 4020,
+   "gateway": 2090,
+   "delivery": 3390,
+   "followStatus": "تمت التسوية في اليوم التالي",
+   "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
+  },
+  {
+   "id": "D19",
    "date": "2026-12-01",
    "branch": "فرع أ",
    "sales": 31500,
@@ -34,7 +250,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D02",
+   "id": "D20",
    "date": "2026-12-01",
    "branch": "فرع ب",
    "sales": 21400,
@@ -46,7 +262,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D03",
+   "id": "D21",
    "date": "2026-12-01",
    "branch": "فرع ج",
    "sales": 14200,
@@ -58,7 +274,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D04",
+   "id": "D22",
    "date": "2026-12-02",
    "branch": "فرع أ",
    "sales": 32800,
@@ -70,7 +286,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D05",
+   "id": "D23",
    "date": "2026-12-02",
    "branch": "فرع ب",
    "sales": 20850,
@@ -82,7 +298,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D06",
+   "id": "D24",
    "date": "2026-12-02",
    "branch": "فرع ج",
    "sales": 13850,
@@ -94,7 +310,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D07",
+   "id": "D25",
    "date": "2026-12-03",
    "branch": "فرع أ",
    "sales": 30150,
@@ -106,7 +322,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D08",
+   "id": "D26",
    "date": "2026-12-03",
    "branch": "فرع ب",
    "sales": 22600,
@@ -118,7 +334,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D09",
+   "id": "D27",
    "date": "2026-12-03",
    "branch": "فرع ج",
    "sales": 15100,
@@ -130,7 +346,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D10",
+   "id": "D28",
    "date": "2026-12-04",
    "branch": "فرع أ",
    "sales": 34200,
@@ -142,7 +358,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D11",
+   "id": "D29",
    "date": "2026-12-04",
    "branch": "فرع ب",
    "sales": 21900,
@@ -154,7 +370,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D12",
+   "id": "D30",
    "date": "2026-12-04",
    "branch": "فرع ج",
    "sales": 14650,
@@ -166,7 +382,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D13",
+   "id": "D31",
    "date": "2026-12-05",
    "branch": "فرع أ",
    "sales": 36900,
@@ -178,7 +394,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D14",
+   "id": "D32",
    "date": "2026-12-05",
    "branch": "فرع ب",
    "sales": 24150,
@@ -190,7 +406,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D15",
+   "id": "D33",
    "date": "2026-12-05",
    "branch": "فرع ج",
    "sales": 16300,
@@ -202,7 +418,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D16",
+   "id": "D34",
    "date": "2026-12-06",
    "branch": "فرع أ",
    "sales": 35400,
@@ -214,7 +430,7 @@ SEED = json.loads(r'''{
    "note": "بيانات تجريبية SAMPLE"
   },
   {
-   "id": "D17",
+   "id": "D35",
    "date": "2026-12-06",
    "branch": "فرع ب",
    "sales": 23300,
@@ -226,7 +442,7 @@ SEED = json.loads(r'''{
    "note": "فرق نقدي تجريبي SAMPLE للمتابعة"
   },
   {
-   "id": "D18",
+   "id": "D36",
    "date": "2026-12-06",
    "branch": "فرع ج",
    "sales": 15750,
@@ -241,55 +457,55 @@ SEED = json.loads(r'''{
  "expenses": [
   {
    "id": "E01",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع أ",
    "category": "تكلفة طعام ومشروبات",
-   "amount": 71900,
+   "amount": 64800,
    "note": "تكلفة فترة تجريبية SAMPLE"
   },
   {
    "id": "E02",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع ب",
    "category": "تكلفة طعام ومشروبات",
-   "amount": 48300,
+   "amount": 56610,
    "note": "تكلفة فترة تجريبية SAMPLE"
   },
   {
    "id": "E03",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع ج",
    "category": "تكلفة طعام ومشروبات",
-   "amount": 32400,
+   "amount": 40320,
    "note": "تكلفة فترة تجريبية SAMPLE"
   },
   {
    "id": "E04",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع أ",
    "category": "أجور ورواتب",
-   "amount": 55900,
+   "amount": 43200,
    "note": "أجور فترة تجريبية SAMPLE"
   },
   {
    "id": "E05",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع ب",
    "category": "أجور ورواتب",
-   "amount": 37600,
+   "amount": 44370,
    "note": "أجور فترة تجريبية SAMPLE"
   },
   {
    "id": "E06",
-   "date": "2026-12-06",
+   "date": "2026-11-29",
    "branch": "فرع ج",
    "category": "أجور ورواتب",
-   "amount": 25200,
+   "amount": 28800,
    "note": "أجور فترة تجريبية SAMPLE"
   },
   {
    "id": "E07",
-   "date": "2026-12-01",
+   "date": "2026-11-24",
    "branch": "فرع أ",
    "category": "إيجار (حصة الفترة)",
    "amount": 12000,
@@ -297,7 +513,7 @@ SEED = json.loads(r'''{
   },
   {
    "id": "E08",
-   "date": "2026-12-01",
+   "date": "2026-11-24",
    "branch": "فرع ب",
    "category": "إيجار (حصة الفترة)",
    "amount": 9000,
@@ -305,7 +521,7 @@ SEED = json.loads(r'''{
   },
   {
    "id": "E09",
-   "date": "2026-12-01",
+   "date": "2026-11-24",
    "branch": "فرع ج",
    "category": "إيجار (حصة الفترة)",
    "amount": 6500,
@@ -313,6 +529,102 @@ SEED = json.loads(r'''{
   },
   {
    "id": "E10",
+   "date": "2026-11-27",
+   "branch": "فرع أ",
+   "category": "مرافق",
+   "amount": 3600,
+   "note": "مرافق تجريبية SAMPLE"
+  },
+  {
+   "id": "E11",
+   "date": "2026-11-26",
+   "branch": "فرع ب",
+   "category": "صيانة",
+   "amount": 1900,
+   "note": "صيانة تجريبية SAMPLE"
+  },
+  {
+   "id": "E12",
+   "date": "2026-11-25",
+   "branch": "فرع ج",
+   "category": "تسويق",
+   "amount": 1400,
+   "note": "تسويق تجريبي SAMPLE"
+  },
+  {
+   "id": "E13",
+   "date": "2026-12-06",
+   "branch": "فرع أ",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 71900,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E14",
+   "date": "2026-12-06",
+   "branch": "فرع ب",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 48300,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E15",
+   "date": "2026-12-06",
+   "branch": "فرع ج",
+   "category": "تكلفة طعام ومشروبات",
+   "amount": 32400,
+   "note": "تكلفة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E16",
+   "date": "2026-12-06",
+   "branch": "فرع أ",
+   "category": "أجور ورواتب",
+   "amount": 55900,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E17",
+   "date": "2026-12-06",
+   "branch": "فرع ب",
+   "category": "أجور ورواتب",
+   "amount": 37600,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E18",
+   "date": "2026-12-06",
+   "branch": "فرع ج",
+   "category": "أجور ورواتب",
+   "amount": 25200,
+   "note": "أجور فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E19",
+   "date": "2026-12-01",
+   "branch": "فرع أ",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 12000,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E20",
+   "date": "2026-12-01",
+   "branch": "فرع ب",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 9000,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E21",
+   "date": "2026-12-01",
+   "branch": "فرع ج",
+   "category": "إيجار (حصة الفترة)",
+   "amount": 6500,
+   "note": "حصة فترة تجريبية SAMPLE"
+  },
+  {
+   "id": "E22",
    "date": "2026-12-05",
    "branch": "فرع أ",
    "category": "مرافق",
@@ -320,7 +632,7 @@ SEED = json.loads(r'''{
    "note": "مرافق تجريبية SAMPLE"
   },
   {
-   "id": "E11",
+   "id": "E23",
    "date": "2026-12-04",
    "branch": "فرع ب",
    "category": "صيانة",
@@ -328,7 +640,7 @@ SEED = json.loads(r'''{
    "note": "صيانة تجريبية SAMPLE"
   },
   {
-   "id": "E12",
+   "id": "E24",
    "date": "2026-12-03",
    "branch": "فرع ج",
    "category": "تسويق",
@@ -338,7 +650,12 @@ SEED = json.loads(r'''{
  ],
  "settings": {
   "gatewayPct": 2.5,
-  "deliveryPct": 15
+  "deliveryPct": 15,
+  "priceAlertPct": 10,
+  "settlementTolerance": 1,
+  "weeklyPrimeMaxPct": 65,
+  "weeklySalesDropPct": 10,
+  "weeklyCollectionsMinPct": 99
  }
 }''')
 BRANCHES = ["فرع أ", "فرع ب", "فرع ج"]
@@ -347,7 +664,7 @@ CATEGORIES = ["تكلفة طعام ومشروبات", "أجور ورواتب", "
 STATUSES = ["مطابقة — لا يوجد فرق", "مفتوح — بانتظار التسوية",
             "قيد المتابعة — اليوم التالي", "تمت التسوية",
             "تمت التسوية في اليوم التالي"]
-VERSION = "v4 2026-12-29"
+VERSION = "v5 2026-12-29"
 
 CHARCOAL = "221B15"; COPPER = "C47B3A"; CREAM = "F6EAD9"
 YELLOW = PatternFill("solid", fgColor="FFF3B0")   # input
@@ -410,8 +727,8 @@ def build(output: Path) -> Path:
     ws = wb.active; ws.title = "الرئيسية"
     setup_sheet(ws, "الرئيسية", landscape=False)
     widths(ws, {"A": 28, "B": 95})
-    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v4",
-                "من تصميم محاسب (Ahmed Ezzat Ahmed) — v4 2026-12-29. البيانات المزروعة خيالية SAMPLE ومعلمة؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية. ملف محلي عندك، لا يرسل بيانات لاي خادم.", 2)
+    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v5",
+                "من تصميم محاسب (Ahmed Ezzat Ahmed) — v5 2026-12-29. البيانات المزروعة خيالية SAMPLE ومعلمة؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية. ملف محلي عندك، لا يرسل بيانات لاي خادم.", 2)
     rows = [
         ("الهدف", "تسوية المبيعات والتحصيل اليومية (نقدي/بطاقات/بوابة دفع/توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وP&L لكل فرع ومجمّع مع Prime Cost."),
         ("الأصفر = إدخال", "اكتب فقط في الخلايا الصفراء. الأزرق = معادلات حية، لا تكتب فوقه."),
@@ -429,6 +746,7 @@ def build(output: Path) -> Path:
         ("تسويات منصات v4", "جسر لكل منصة وفترة: اجمالي مؤهل ناقص خصم المطعم والعمولة والاعلانات والمرتجعات والخصومات الاخرى زائد اضافات = متوقع، ثم قارن بالكشف وايداع البنك."),
         ("موازنة وتوقع v4", "هدف مبيعات من عملاء × متوسط فاتورة، طعام نسبة، اجور ساعات × اجر ساعة، مع فعلي وتوقع ومطلوب يومي ونقطة تعادل."),
         ("بطاقة فروع v4", "تشغيل يومي بطلبات وعملاء وساعات عمل، وبطاقة تقارن متوسط الفاتورة ومبيعات ساعة العمل والمتبقي بعد Prime Cost والعمولات."),
+        ("بطاقة اسبوعية v5", "اسبوع من الاثنين الى الاحد لكل فرع: مبيعات ومتوسط يوم مدخل ونسبة تحصيل وطعام واجور وPrime Cost وهامش مساهمة وصافي، مع مقارنة بالاسبوع السابق وتنبيهات بحدود من شيت إعدادات وترتيب احدث اسبوع بهامش المساهمة. ادخل الطعام والاجور اسبوعيا او بحصة الفترة."),
         ("النسخ الاحتياطي", "احتفظ بنسخة من الملف قبل مسح اي شهر. نسخة الويب توفر ايضا نسخة JSON احتياطية واستعادة متحققا منها، ورفع CSV او JSON يقرأ داخل متصفحك فقط."),
     ]
     r = 4
@@ -457,6 +775,12 @@ def build(output: Path) -> Path:
         ("الشهر (نص للعرض)", "2026-12", "@", "شهر بيانات SAMPLE"),
         ("العملة", "ج.م (EGP)", "@", "كل المبالغ بالجنيه المصري"),
         ("حد فرق تسوية منصة مقبول ج.م", 1, MONEY, "فرق كشف اكبر من هذا الحد يبقى مفتوحا للمتابعة"),
+        ("حد تنبيه Prime Cost اسبوعي %", SEED["settings"]["weeklyPrimeMaxPct"] / 100, PCT,
+         "بطاقة اسبوعية v5: تنبيه اذا تجاوز Prime Cost الاسبوعي هذا الحد"),
+        ("حد انخفاض متوسط مبيعات اليوم %", SEED["settings"]["weeklySalesDropPct"] / 100, PCT,
+         "بطاقة اسبوعية v5: تنبيه اذا انخفض متوسط اليوم عن الاسبوع السابق باكثر من هذا الحد"),
+        ("حد نسبة التحصيل الاسبوعية %", SEED["settings"]["weeklyCollectionsMinPct"] / 100, PCT,
+         "بطاقة اسبوعية v5: تنبيه اذا قلت نسبة التحصيل الاسبوعية عن هذا الحد"),
     ]
     for i, (label, val, fmt, note) in enumerate(settings_rows):
         r = 5 + i
@@ -464,8 +788,9 @@ def build(output: Path) -> Path:
         b = ws.cell(row=r, column=2, value=val); b.fill = YELLOW; b.number_format = fmt
         b.font = NORMAL; b.alignment = CENTER; b.border = BORDER
         c = ws.cell(row=r, column=3, value=note); c.font = NORMAL; c.alignment = RIGHT; c.border = BORDER
-    # named references used below: gateway% = إعدادات!$B$5, delivery% = إعدادات!$B$6
-    r = 12
+    # named references used below: gateway% = إعدادات!$B$5, delivery% = إعدادات!$B$6,
+    # weekly thresholds v5 = إعدادات!$B$11 (prime), $B$12 (sales drop), $B$13 (collections)
+    r = 15
     ws.cell(row=r, column=1, value="الفروع (أسماء عامة SAMPLE)").font = BOLD
     for i, bname in enumerate(BRANCHES):
         c = ws.cell(row=r + 1 + i, column=1, value=bname)
@@ -712,6 +1037,12 @@ def build(output: Path) -> Path:
         ("بطاقة الفروع: مبيعات − متبقي وعمولات وPrime (v4)",
          "=SUM('بطاقة فروع'!B5:B7)-SUM('بطاقة فروع'!N5:N7)-SUM('بطاقة فروع'!M5:M7)"
          "-SUMPRODUCT('بطاقة فروع'!B5:B7,'بطاقة فروع'!I5:I7)"),
+        ("بطاقة اسبوعية: مبيعات الاسابيع − التسوية اليومية (v5)",
+         "='بطاقة اسبوعية'!D17-SUM('تسوية يومية'!C5:C64)"),
+        ("بطاقة اسبوعية: Prime الاسابيع − طعام واجور المصروفات (v5)",
+         "='بطاقة اسبوعية'!K17"
+         "-SUMIF('مصروفات'!C5:C44,\"تكلفة طعام ومشروبات\",'مصروفات'!D5:D44)"
+         "-SUMIF('مصروفات'!C5:C44,\"أجور ورواتب\",'مصروفات'!D5:D44)"),
     ]
     for i, (label, formula) in enumerate(checks):
         r = 5 + i
@@ -731,7 +1062,7 @@ def build(output: Path) -> Path:
     ws = wb.create_sheet("دليل الاستخدام")
     setup_sheet(ws, "دليل الاستخدام", landscape=False)
     widths(ws, {"A": 30, "B": 95})
-    title_block(ws, "دليل الاستخدام — سير العمل الحقيقي (v4)",
+    title_block(ws, "دليل الاستخدام — سير العمل الحقيقي (v5)",
                 "خطوات عملية يومية وشهرية. الأصفر = إدخال، الأزرق = معادلة لا تكتب فوقه.", 2)
     guide_rows = [
         ("١) الإعداد مرة واحدة", "امسح صفوف SAMPLE الصفراء، سمِّ الفروع في شيت إعدادات، وعدّل نسب عمولات بوابة الدفع والتوصيل حسب اتفاقك الفعلي."),
@@ -744,6 +1075,7 @@ def build(output: Path) -> Path:
         ("٨) تسوية منصة", "لكل فرع ومنصة وفترة سجل الاجمالي المؤهل وخصم المطعم ونسبة العمولة والاعلانات والمرتجعات والخصومات الاخرى والاضافات، ثم دفعة الكشف وايداع البنك. تابع فرق الكشف وفرق البنك منفصلين بمسؤول وتاريخ."),
         ("٩) موازنة وتوقع", "ادخل عملاء مستهدفين ومتوسط فاتورة ونسبة طعام وساعات واجر ساعة وقابلة للتحكم وثابتة. حدث ايام الادخال الفعلية لترى التوقع والمطلوب يوميا ونقطة التعادل."),
         ("١٠) تشغيل وبطاقة فروع", "سجل طلبات وعملاء وساعات عمل فعلية وخصومات ومرتجعات ومقاعد وساعات فتح كل يوم. قارن الفروع بمتوسط الفاتورة ومبيعات ساعة العمل والمتبقي بعد Prime Cost والعمولات، واختر اجراء واحدا لكل فرع."),
+        ("١١) بطاقة اسبوعية v5", "في نهاية كل اسبوع اضف في شيت بطاقة اسبوعية صفا لكل فرع ببداية الاسبوع (الاثنين) واسم الفرع فقط، وراجع متوسط اليوم ونسبة التحصيل وPrime Cost وهامش المساهمة والتنبيهات وترتيب احدث اسبوع. حدود التنبيه في شيت إعدادات. ادخل الطعام والاجور اسبوعيا او بحصة الفترة حتى لا يشوه مبلغ شهري مجمع اسبوعا واحدا."),
         ("حدود صريحة", "اداة تسوية وتقارير تقديرية؛ ليست نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي كامل او مكتب ضرائب. ادخال يدوي من كشوفك، بلا ربط خارجي."),
     ]
     r = 4
@@ -757,7 +1089,7 @@ def build(output: Path) -> Path:
     ws = wb.create_sheet("تقرير شهري")
     setup_sheet(ws, "تقرير شهري")
     widths(ws, {"A": 34, "B": 20, "C": 20, "D": 20, "E": 22})
-    title_block(ws, "التقرير الشهري — جاهز للطباعة (v3)",
+    title_block(ws, "التقرير الشهري — جاهز للطباعة (v5)",
                 "كل القيم معادلات حية من P&L فروع والتسوية اليومية. الصافي تقديري.", 5)
     for i, h in enumerate(["المؤشر"] + BRANCHES + ["الإجمالي المجمّع"], 1):
         ws.cell(row=4, column=i, value=h)
@@ -987,6 +1319,24 @@ def build(output: Path) -> Path:
 
     # ---------------- v4: تشغيل يومي ----------------
     ops_seed = [
+        ('2026-11-24', 'فرع أ', 76, 90, 51, 600, 170, 80, 12, 0),
+        ('2026-11-24', 'فرع ب', 68, 80, 43, 430, 95, 55, 12, 0),
+        ('2026-11-24', 'فرع ج', 46, 55, 35, 270, 220, 45, 12, 0),
+        ('2026-11-25', 'فرع أ', 78, 92, 52, 610, 160, 80, 12, 0),
+        ('2026-11-25', 'فرع ب', 67, 79, 42, 420, 90, 55, 12, 0),
+        ('2026-11-25', 'فرع ج', 45, 54, 34, 260, 210, 45, 12, 0),
+        ('2026-11-26', 'فرع أ', 74, 88, 50, 560, 150, 80, 12, 0),
+        ('2026-11-26', 'فرع ب', 70, 82, 44, 450, 100, 55, 12, 0),
+        ('2026-11-26', 'فرع ج', 47, 56, 35, 280, 230, 45, 12, 0),
+        ('2026-11-27', 'فرع أ', 79, 94, 53, 640, 180, 80, 12, 0),
+        ('2026-11-27', 'فرع ب', 68, 80, 43, 440, 95, 55, 12, 0),
+        ('2026-11-27', 'فرع ج', 46, 55, 34, 265, 215, 45, 12, 0),
+        ('2026-11-28', 'فرع أ', 80, 95, 53, 650, 175, 80, 12, 0),
+        ('2026-11-28', 'فرع ب', 71, 84, 44, 460, 105, 55, 12, 0),
+        ('2026-11-28', 'فرع ج', 48, 57, 36, 290, 235, 45, 12, 0),
+        ('2026-11-29', 'فرع أ', 75, 89, 51, 580, 165, 80, 12, 0),
+        ('2026-11-29', 'فرع ب', 68, 80, 43, 430, 95, 55, 12, 0),
+        ('2026-11-29', 'فرع ج', 47, 56, 35, 275, 225, 45, 12, 0),
         ("2026-12-01","فرع أ",82,96,52,620,180,80,12,0),("2026-12-01","فرع ب",60,70,42,410,90,55,12,0),("2026-12-01","فرع ج",42,50,34,260,210,45,12,0),
         ("2026-12-02","فرع أ",85,99,53,590,150,80,12,0),("2026-12-02","فرع ب",58,68,41,380,80,55,12,0),("2026-12-02","فرع ج",41,49,34,240,190,45,12,0),
         ("2026-12-03","فرع أ",78,92,51,540,120,80,12,0),("2026-12-03","فرع ب",63,74,43,430,110,55,12,0),("2026-12-03","فرع ج",45,53,35,280,230,45,12,0),
@@ -1049,6 +1399,125 @@ def build(output: Path) -> Path:
             c.number_format = PCT if i in (9,10,11,12,15) else MONEY
     ws.freeze_panes = "B5"; ws.print_area = "A1:P7"
 
+    # ---------------- v5: بطاقة اسبوعية ----------------
+    ws = wb.create_sheet("بطاقة اسبوعية")
+    setup_sheet(ws, "بطاقة فروع اسبوعية v5")
+    widths(ws, {c: 16 for c in "ABCDEFGHIJKLMNOPQR"})
+    widths(ws, {"A": 15, "B": 12, "R": 42})
+    title_block(ws, "بطاقة فروع اسبوعية — v5 SAMPLE",
+                "الاسبوع من الاثنين الى الاحد. اكتب بداية الاسبوع والفرع في الاصفر فقط وكل النسب معادلات حية من التسوية اليومية والمصروفات والاعدادات. ادخل الطعام والاجور اسبوعيا او بحصة الفترة. عند دخول اسبوع جديد اضف صفا لكل فرع في الصفوف الاحتياطية، والفحص الصفري ينبهك ان نسيت.", 18)
+    heads = ["بداية الاسبوع (الاثنين)", "الفرع", "ايام مدخلة", "المبيعات",
+             "متوسط مبيعات اليوم المدخل", "تغير المتوسط عن الاسبوع السابق %",
+             "التحصيل", "نسبة التحصيل %", "طعام", "اجور", "Prime Cost",
+             "Prime Cost %", "تغير Prime (نقطة مئوية)", "عمولات",
+             "هامش المساهمة %", "صافي تقديري", "هامش الصافي %", "تنبيهات"]
+    for i, h in enumerate(heads, 1):
+        ws.cell(row=4, column=i, value=h)
+    style_header(ws, 4, 18)
+    weekly_seed = [(date(2026, 11, 23), b) for b in BRANCHES] + \
+                  [(date(2026, 11, 30), b) for b in BRANCHES]
+    D_ = "'تسوية يومية'"; E_ = "'مصروفات'"
+    for r in range(5, 17):
+        wk, br = weekly_seed[r - 5] if r - 5 < len(weekly_seed) else (None, None)
+        a = ws.cell(row=r, column=1, value=wk)
+        a.fill = YELLOW; a.number_format = "yyyy-mm-dd"; a.font = NORMAL
+        a.alignment = CENTER; a.border = BORDER
+        b = ws.cell(row=r, column=2, value=br)
+        b.fill = YELLOW; b.font = NORMAL; b.alignment = CENTER; b.border = BORDER
+        rng = f"{D_}!$A$5:$A$64"
+        erng = f"{E_}!$A$5:$A$44"
+        def dsum(col, off=0):
+            return (f"SUMIFS({D_}!${col}$5:${col}$64,{D_}!$B$5:$B$64,$B{r},"
+                    f"{rng},\">=\"&$A{r}{off:+d},{rng},\"<\"&$A{r}{off + 7:+d})")
+        def dcount(off=0):
+            return (f"COUNTIFS({D_}!$B$5:$B$64,$B{r},"
+                    f"{rng},\">=\"&$A{r}{off:+d},{rng},\"<\"&$A{r}{off + 7:+d})")
+        def esum(cat=None, off=0):
+            crit = f',{E_}!$C$5:$C$44,"{cat}"' if cat else ""
+            return (f"SUMIFS({E_}!$D$5:$D$44,{E_}!$B$5:$B$44,$B{r}{crit},"
+                    f"{erng},\">=\"&$A{r}{off:+d},{erng},\"<\"&$A{r}{off + 7:+d})")
+        prev_avg = f"({dsum('C', -7)}/{dcount(-7)})"
+        prev_prime = (f"(({esum('تكلفة طعام ومشروبات', -7)}+{esum('أجور ورواتب', -7)})"
+                      f"/{dsum('C', -7)})")
+        formulas = {
+            3: f'=IF($A{r}="","",{dcount()})',
+            4: f'=IF($A{r}="","",{dsum("C")})',
+            5: f'=IF(OR($D{r}="",$C{r}=0),"",$D{r}/$C{r})',
+            6: f'=IF(OR($E{r}="",{dcount(-7)}=0),"",($E{r}-{prev_avg})/{prev_avg})',
+            7: f'=IF($A{r}="","",{dsum("H")})',
+            8: f'=IF(OR($D{r}="",$D{r}=0),"",$G{r}/$D{r})',
+            9: f'=IF($A{r}="","",{esum("تكلفة طعام ومشروبات")})',
+            10: f'=IF($A{r}="","",{esum("أجور ورواتب")})',
+            11: f'=IF($A{r}="","",$I{r}+$J{r})',
+            12: f'=IF(OR($D{r}="",$D{r}=0),"",$K{r}/$D{r})',
+            13: f'=IF(OR($L{r}="",{dsum("C", -7)}=0),"",$L{r}-{prev_prime})',
+            14: f'=IF($A{r}="","",{dsum("F")}*\'إعدادات\'!$B$5+{dsum("G")}*\'إعدادات\'!$B$6)',
+            15: f'=IF(OR($D{r}="",$D{r}=0),"",($D{r}-$K{r}-$N{r})/$D{r})',
+            16: f'=IF($A{r}="","",$D{r}-{esum()}-$N{r})',
+            17: f'=IF(OR($D{r}="",$D{r}=0),"",$P{r}/$D{r})',
+            18: (f'=IF($A{r}="","",'
+                 f'IF(AND(OR($L{r}="",$L{r}<=\'إعدادات\'!$B$11),'
+                 f'OR($H{r}="",$H{r}>=\'إعدادات\'!$B$13),'
+                 f'OR($F{r}="",$F{r}>=\'إعدادات\'!$B$12*-1)),"لا تنبيه",'
+                 f'IF(AND($L{r}<>"",$L{r}>\'إعدادات\'!$B$11),"تنبيه Prime اعلى من الحد ","")&'
+                 f'IF(AND($H{r}<>"",$H{r}<\'إعدادات\'!$B$13),"تنبيه تحصيل اقل من الحد ","")&'
+                 f'IF(AND($F{r}<>"",$F{r}<-\'إعدادات\'!$B$12),"تنبيه انخفاض متوسط اليوم","")))'),
+        }
+        for i, f in formulas.items():
+            c = ws.cell(row=r, column=i, value=f)
+            c.fill = BLUE; c.font = NORMAL; c.alignment = CENTER; c.border = BORDER
+            c.number_format = PCT if i in (6, 8, 12, 13, 15, 17) else MONEY
+            if i == 3:
+                c.number_format = "0"
+            if i == 18:
+                c.number_format = "@"; c.alignment = RIGHT
+    ws.cell(row=17, column=1, value="اجمالي الاسابيع المدخلة").font = BOLD
+    ws.merge_cells("A17:C17")
+    for col in (4, 11):
+        letter = get_column_letter(col)
+        c = ws.cell(row=17, column=col, value=f"=SUM({letter}5:{letter}16)")
+        c.fill = BLUE; c.font = BOLD; c.number_format = MONEY
+        c.alignment = CENTER; c.border = BORDER
+    ws.conditional_formatting.add("L5:L16",
+        CellIsRule(operator="greaterThan", formula=["'إعدادات'!$B$11"],
+                   font=Font(color="9C2B12", bold=True),
+                   fill=PatternFill("solid", fgColor="FDE8E0")))
+    ws.conditional_formatting.add("H5:H16",
+        CellIsRule(operator="lessThan", formula=["'إعدادات'!$B$13"],
+                   font=Font(color="9C2B12", bold=True),
+                   fill=PatternFill("solid", fgColor="FDE8E0")))
+    # latest-week ranking by contribution margin
+    ws.cell(row=19, column=1, value="ترتيب احدث اسبوع بهامش المساهمة بعد Prime والعمولات").font = BOLD
+    rank_heads = ["الفرع", "مبيعات احدث اسبوع", "Prime Cost %", "هامش المساهمة %", "الترتيب"]
+    for i, h in enumerate(rank_heads, 1):
+        ws.cell(row=20, column=i, value=h)
+    style_header(ws, 20, 5)
+    for idx, bname in enumerate(BRANCHES):
+        r = 21 + idx
+        a = ws.cell(row=r, column=1, value=bname)
+        a.font = BOLD; a.alignment = RIGHT; a.border = BORDER
+        latest = "MAX($A$5:$A$16)"
+        rank_formulas = {
+            2: f"=SUMIFS($D$5:$D$16,$B$5:$B$16,$A{r},$A$5:$A$16,{latest})",
+            3: f"=SUMIFS($L$5:$L$16,$B$5:$B$16,$A{r},$A$5:$A$16,{latest})",
+            4: f"=SUMIFS($O$5:$O$16,$B$5:$B$16,$A{r},$A$5:$A$16,{latest})",
+            5: f"=RANK($D{r},$D$21:$D$23)",
+        }
+        for i, f in rank_formulas.items():
+            c = ws.cell(row=r, column=i, value=f)
+            c.fill = BLUE; c.font = BOLD if i == 5 else NORMAL
+            c.alignment = CENTER; c.border = BORDER
+            c.number_format = PCT if i in (3, 4) else (MONEY if i == 2 else "0")
+    chart = BarChart(); chart.type = "col"; chart.style = 10
+    chart.title = "Prime Cost % احدث اسبوع — SAMPLE"
+    chart.y_axis.title = "Prime %"; chart.x_axis.title = "الفرع"
+    chart.legend = None; chart.height = 7.5; chart.width = 13
+    chart.add_data(Reference(ws, min_col=3, min_row=20, max_row=23), titles_from_data=True)
+    chart.set_categories(Reference(ws, min_col=1, min_row=21, max_row=23))
+    ws.add_chart(chart, "A25")
+    ws.freeze_panes = "C5"; ws.auto_filter.ref = "A4:R16"; ws.print_area = "A1:R40"
+
+
     # Home links + back-to-home + guide last
     home = wb["الرئيسية"]
     link_row = home.max_row + 2
@@ -1071,8 +1540,8 @@ def build(output: Path) -> Path:
     wb.move_sheet("دليل الاستخدام", offset=len(wb.sheetnames))
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v4"
-    wb.properties.description = ("v4 2026-12-29: platform settlement reconciliation, driver-based branch budget and forecast, operating scorecard and break-even, pending supplier credit, ingredient price alerts, branch day checklist, daily sales & collections "
+    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v5"
+    wb.properties.description = ("v5 2026-12-29: weekly branch scorecard with variance alerts and ranking, platform settlement reconciliation, driver-based branch budget and forecast, operating scorecard and break-even, pending supplier credit, ingredient price alerts, branch day checklist, daily sales & collections "
                                  "reconciliation, commissions, cash differences, branch P&L, "
                                  "monthly report and usage guide. Seed data is fictional SAMPLE.")
     wb.active = wb["الرئيسية"]

@@ -4,6 +4,15 @@
 
 > **وعد واحد:** كل يوم تعرف مبيعات كل فرع، ما تم تحصيله فعلًا بكل وسيلة، أين الفرق ومن يتابعه غدًا، وكم ربح كل فرع — بأرقام مترابطة تثبتها فحوصات صفرية.
 
+## الاصدار v5 — بطاقة فروع اسبوعية وتنبيهات انحراف (2026-12-29)
+
+- **بطاقة اسبوعية لكل فرع:** الاسبوع من الاثنين الى الاحد ويشتق من تواريخ التسوية اليومية والمصروفات المدخلة نفسها، بلا ادخال جديد وبلا بيانات مخترعة. لكل فرع واسبوع: مبيعات، ايام مدخلة، متوسط مبيعات اليوم المدخل، تحصيل ونسبته من المبيعات، طعام % واجور % وPrime Cost %، عمولات، هامش مساهمة بعد Prime والعمولات، صافي تقديري وهامشه.
+- **ترتيب ومقارنة وتنبيهات:** ترتيب فروع احدث اسبوع وكل اسبوع بهامش المساهمة لا بحجم المبيعات، مقارنة كل فرع بالاسبوع السابق التقويمي مباشرة (متوسط اليوم % وPrime بالنقطة)، وقائمة تنبيهات واضحة بثلاثة حدود قابلة للتعديل من تبويب البطاقة: Prime Cost اعلى من 65%، انخفاض متوسط مبيعات اليوم باكثر من 10%، نسبة تحصيل اقل من 99% (افتراضات عرض قابلة للتعديل). رسم اعمدة Prime لكل فرع في احدث اسبوع مع خط الحد.
+- **حدود النسب بصراحة:** نسب الطعام والاجور وPrime من مصروفات مؤرخة داخل الاسبوع نفسه، فادخلها اسبوعيا او بحصة الفترة؛ مبلغ شهري مجمع مؤرخ في يوم واحد سيظهر كله في اسبوع ذلك اليوم. فرع بلا مبيعات في اسبوع تظهر نسبه شرطة لا صفرا، وان غاب اسبوع كامل لا تقارن البطاقة باسبوع ابعد منه.
+- **بيانات وترحيل:** حدود التنبيه الثلاثة تحفظ في الاعدادات والنسخة الاحتياطية JSON، والنسخ والبيانات المحلية من v1 الى v4 تفتح كما هي وتاخذ الحدود الافتراضية عند غيابها. تصدير التقرير الشهري Excel يضم شيت بطاقة اسبوعية بكل الاسابيع وتنبيهاتها، وفحصان صفريان جديدان يربطان مجموع مبيعات الاسابيع وPrime الاسابيع بمصدرهما.
+- **SAMPLE باسبوعين:** اضيف اسبوع سابق خيالي (24 الى 29 نوفمبر 2026) قبل اسبوع ديسمبر الحالي، فاصبحت البيانات التجريبية 36 صف تسوية و24 مصروفا و36 صف تشغيل، بتنبيهات ظاهرة فعلا (Prime فرع ب 66% وفرع ج 72% ونسبة تحصيل فرع ج 98.75% في الاسبوع السابق، وانخفاض متوسط يوم فرع ب 12.29% في احدث اسبوع). ارقام شهر ديسمبر كما هي، واجماليات كل الفترة تغيرت تبعا لاضافة الاسبوع.
+- ملف Excel اصبح **17 شيتا** بشيت بطاقة اسبوعية جديد: بداية اسبوع وفرع في الاصفر فقط، وكل النسب والمقارنة بالاسبوع السابق والتنبيهات وترتيب احدث اسبوع ورسم Prime بمعادلات حية من التسوية اليومية والمصروفات وحدود شيت إعدادات، مع صفوف احتياطية لاسابيع قادمة.
+
 ## الاصدار v4 — تسويات وموازنة وبطاقة فروع (2026-12-29)
 
 - **تسوية دفعات منصات التوصيل وبوابات الدفع:** لكل فرع ومنصة وفترة، جسر واضح من الاجمالي المؤهل وخصم المطعم ونسبة العمولة المتفق عليها والاعلانات والمرتجعات والخصومات الاخرى والاضافات الى المتوقع، ثم مقارنة بدفعة الكشف وايداع البنك منفصلين. اقتطاع فعلي ومرتجعات لكل منصة، ايام حتى الدفعة، حالة ومسؤول وتاريخ استحقاق، وحد فرق مقبول قابل للتعديل. ادخال يدوي او استيراد من كشفك، بلا ربط خارجي وبلا ادعاء خبرة باي منصة.
@@ -41,7 +50,7 @@
 **SAMPLE — البيانات التجريبية خيالية بالكامل** (فرع أ / ب / ج، لا أسماء شركات أو أرقام حقيقية) وهي اختيارية ومُعلَّمة. التصميم المحاسبي من محاسب، ونموذج الويب بُني بمساعدة الذكاء الاصطناعي.
 
 - 🌐 **العرض الحي:** https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/
-- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (16 شيتا عربيا RTL، بدون ماكرو أو روابط خارجية)
+- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (17 شيتا عربيا RTL، بدون ماكرو أو روابط خارجية)
 - 👤 **المؤلف:** Ahmed Ezzat Ahmed — محاسب تقارير مالية وP&L وتسوية إيرادات وأنظمة Excel — Cairo & Remote
 - 🔗 **المعرض:** https://ahmedezzat72.github.io/ · **GitHub:** https://github.com/ahmedezzat72
 
@@ -67,25 +76,26 @@
 | **التقرير الشهري** | تقرير طباعة نظيف + تصدير Excel (.xls) محلي بلا مكتبات |
 | **دليل الاستخدام** | سير العمل الحقيقي خطوة بخطوة + إعادة تسمية الفروع |
 | **تسويات وموازنة v4** | تسوية دفعات منصات، موازنة بالمحركات وتوقع وتعادل، تشغيل يومي وبطاقة فروع عادلة |
-| **الفحوصات الصفرية** | 8 فحوصات في الويب و9 في Excel، كلها يجب أن تساوي **0.00 ✓** |
+| **بطاقة اسبوعية v5** | لكل فرع واسبوع (الاثنين الى الاحد): مبيعات ومتوسط يوم ونسبة تحصيل وطعام واجور وPrime Cost وهامش مساهمة، ترتيب بهامش المساهمة، مقارنة بالاسبوع السابق، وتنبيهات انحراف بحدود قابلة للتعديل |
+| **الفحوصات الصفرية** | 10 فحوصات في الويب و11 في Excel، كلها يجب أن تساوي **0.00 ✓** |
 
 مزايا عامة: تصفية بالفرع والشهر والبحث تحدّث المؤشرات والرسوم والجداول معًا · بدء فارغ أو SAMPLE اختياري مُعلَّم · استيراد CSV بمعاينة أخطاء وتصدير CSV/Excel · نسخة JSON احتياطية واستعادة متحقق منها · حفظ محلي `localStorage` · إعادة تهيئة بتأكيد مزدوج · طباعة نظيفة وتقرير شهري · عربي RTL متجاوب بالكامل · ملف واحد `index.html` بدون أي مكتبات أو CDN.
 
 ## المعاينة واللقطات
 
-الصورة أعلاه (`preview.svg`) **رسم توضيحي مُولّد من قيم SAMPLE** (مبيعات 425,000 ج.م، تحصيل 424,590 ج.م، صافي تقديري 104,494.75 ج.م، Prime Cost ‏63.84%) — **ليست لقطة شاشة من متصفح**. 
+الصورة أعلاه (`preview.svg`) **رسم توضيحي مولد من قيم SAMPLE لاسبوعي البيانات التجريبية** (مبيعات 854,000 ج.م، تحصيل 852,240 ج.م، صافي تقديري 206,007 ج.م، Prime Cost ‏64.3%) — **ليست لقطة شاشة من متصفح**.
 
 <details>
-<summary>أرقام SAMPLE الأساسية (ديسمبر 2026، 18 صف تسوية + 12 مصروف)</summary>
+<summary>ارقام SAMPLE الاساسية (اسبوعان: 24 نوفمبر الى 6 ديسمبر 2026، 36 صف تسوية + 24 مصروفا)</summary>
 
 | الفرع | المبيعات ج.م |
 |---|---:|
-| فرع أ | 200,950 |
-| فرع ب | 134,200 |
-| فرع ج | 89,850 |
-| **الإجمالي** | **425,000** |
+| فرع أ | 380,950 |
+| فرع ب | 287,200 |
+| فرع ج | 185,850 |
+| **الاجمالي** | **854,000** |
 
-إجمالي التحصيل 424,590 ج.م · فرق التحصيل 410 ج.م (6 فروق صغيرة، 2 منها قيد متابعة اليوم التالي) · عمولات تقديرية 14,205.25 ج.م · صافي تقديري 104,494.75 ج.م (هامش 24.59%).
+اجمالي التحصيل 852,240 ج.م · فرق التحصيل 1,760 ج.م (2 منها قيد متابعة اليوم التالي والباقي تمت تسويته) · عمولات تقديرية 29,193.25 ج.م · صافي تقديري 206,006.75 ج.م (هامش 24.12%). اسبوع 23 الى 29 نوفمبر مبيعاته 429,000 ج.م واسبوع 30 نوفمبر الى 6 ديسمبر مبيعاته 425,000 ج.م، وبينهما 4 تنبيهات بطاقة اسبوعية عند الحدود الافتراضية.
 
 </details>
 
@@ -111,6 +121,7 @@ python3 tests/run_tests.py           # الاختبارات
 - **Prime Cost** = تكلفة الطعام والمشروبات + الأجور والرواتب · **Prime Cost %** = Prime Cost ÷ الإيراد.
 - **صافي الربح التقديري** = الإيراد − الطعام − الأجور − العمولات − مصروفات التشغيل الأخرى.
 - **مصروفات أخرى** = إجمالي المصروفات − الطعام − الأجور (حتى لا يُحسب بند مرتين).
+- **بطاقة اسبوعية v5:** الاسبوع من الاثنين الى الاحد من تواريخ الصفوف المدخلة. متوسط مبيعات اليوم = مبيعات الاسبوع ÷ الايام المدخلة للفرع فيه، ونسبة التحصيل = تحصيل الاسبوع ÷ مبيعاته، وطعام % واجور % وPrime Cost % من مصروفات مؤرخة داخل الاسبوع نفسه، وهامش المساهمة % = (المبيعات − Prime Cost − العمولات) ÷ المبيعات. الترتيب بهامش المساهمة، والمقارنة بالاسبوع السابق التقويمي فقط.
 
 ## شيتات ملف Excel
 
@@ -118,7 +129,7 @@ python3 tests/run_tests.py           # الاختبارات
 |---|---|
 | الرئيسية | الهدف وروابط كل الشيتات، قاعدة الاصفر والازرق، حدود النموذج، بداية شهر جديد |
 | إعدادات | نسبتا العمولة (أصفر، قابلة للتعديل)، الشهر، العملة، أسماء الفروع |
-| تسوية يومية | 18 صف SAMPLE + صفوف احتياطية بمعادلات جاهزة، قوائم منسدلة، تنسيق شرطي للفروق، تجميد وفلاتر |
+| تسوية يومية | 36 صف SAMPLE (اسبوعان) + صفوف احتياطية بمعادلات جاهزة، قوائم منسدلة، تنسيق شرطي للفروق، تجميد وفلاتر |
 | مصروفات | 12 صف SAMPLE + احتياطي، قوائم فرع/تصنيف |
 | P&L فروع | SUMIFS لكل فرع + مجمّع، Prime Cost % وهامش |
 | لوحة المؤشرات | KPI حية + جدول إيراد الفروع + رسم أعمدة |
@@ -127,6 +138,7 @@ python3 tests/run_tests.py           # الاختبارات
 | موازنة وتوقع | هدف بالمحركات وفعلي وتوقع وتعادل (v4) |
 | تشغيل يومي | طلبات وعملاء وساعات عمل وخصومات ومرتجعات (v4) |
 | بطاقة فروع | مؤشرات عادلة لكل طلب وساعة عمل ومقعد (v4) |
+| بطاقة اسبوعية | مبيعات ومتوسط يوم ونسبة تحصيل وPrime وهامش مساهمة لكل فرع واسبوع، مقارنة بالاسبوع السابق، تنبيهات بحدود إعدادات، ترتيب احدث اسبوع ورسم Prime (v5) |
 | دليل الاستخدام | سير العمل الحقيقي خطوة بخطوة، اخر شيت دائما |
 | تقرير شهري | مؤشرات حية + ترتيب فروع بالهامش + فروق مفتوحة، جاهز للطباعة (v2) |
 
@@ -140,12 +152,17 @@ python3 tests/run_tests.py           # الاختبارات
 4. مجموع وسائل التحصيل − إجمالي التحصيل = 0.00
 5. (طعام + أجور + أخرى) − إجمالي المصروفات = 0.00
 6. (Excel) إجمالي مصروفات الشيت − إجمالي P&L = 0.00
+7. جسر تسويات المنصات − المتوقع = 0.00 (v4)
+8. موازنة الفروع − ربح التشغيل المستهدف = 0.00 (v4)
+9. بطاقة الفروع: مبيعات − متبقي وعمولات وPrime = 0.00 (v4)
+10. بطاقة اسبوعية: مجموع مبيعات الاسابيع − مبيعات التسوية اليومية = 0.00 (v5)
+11. بطاقة اسبوعية: مجموع Prime الاسابيع − طعام واجور المصروفات = 0.00 (v5)
 
 ## النطاق الصادق — ما هذا وما ليس هذا
 
-**هذا:** اداة تسوية وتقارير محلية للاستخدام الفعلي (v4) توضح منهج محاسب في تسوية المبيعات والتحصيل اليومية وP&L الفروع، بنسختين متطابقتين منطقيًا (ويب + Excel)، مع بيانات SAMPLE خيالية اختيارية للاستكشاف. الصافي تقديري ويعتمد على اكتمال إدخالك.
+**هذا:** اداة تسوية وتقارير محلية للاستخدام الفعلي (v5) توضح منهج محاسب في تسوية المبيعات والتحصيل اليومية (daily sales and collections reconciliation) وP&L الفروع وبطاقة اسبوعية بنسب من بيانات مدخلة مؤرخة، بنسختين متطابقتين منطقيًا (ويب + Excel)، مع بيانات SAMPLE خيالية اختيارية للاستكشاف. الصافي تقديري ويعتمد على اكتمال إدخالك.
 
-**ليس هذا:** ليس نظام تشغيل مطاعم أو نقاط بيع، ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب، ولا يقدم إقرارات ضريبية، ولا يدّعي خبرة برمجية — نموذج الويب بُني بمساعدة الذكاء الاصطناعي، والتصميم المحاسبي ومنطق التسوية من المؤلف. نسب العمولات افتراضات عرض قابلة للتعديل وليست أسعار أي بوابة دفع أو منصة توصيل.
+**ليس هذا:** ليس نظام تشغيل مطاعم أو نقاط بيع، ولا نظام تكاليف انتاج او وصفات، فنسب البطاقة الاسبوعية من مبالغ طعام واجور مدخلة ومؤرخة لا من جرد او تكلفة طبق، ولا بديلا عن نظام محاسبي كامل أو مكتب ضرائب، ولا يقدم إقرارات ضريبية، ولا يدعي خبرة برمجية — نموذج الويب بُني بمساعدة الذكاء الاصطناعي، والتصميم المحاسبي ومنطق التسوية من المؤلف. نسب العمولات افتراضات عرض قابلة للتعديل وليست أسعار أي بوابة دفع أو منصة توصيل.
 
 ## الترخيص
 
@@ -160,7 +177,7 @@ python3 tests/run_tests.py           # الاختبارات
 
 ## English summary
 
-**Restaurant Multi-Branch Finance ERP v4 (2026-12-29)** adds delivery-platform and payment-gateway payout reconciliation (expected vs statement vs bank), driver-based branch budgets with month-end forecast and break-even, and daily operating metrics with a fair branch scorecard, preserving v1-v3 data and backups. Earlier v3 added pending supplier-credit claims, ingredient price alerts, and a signed branch day-close checklist. is an original tool designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web app (zero dependencies, no CDN; built with AI assistance) with a 16-sheet Arabic RTL Excel workbook (Home first, guide last) (no macros, no external links) sharing the same logic. It starts empty for real data; the fictional SAMPLE seed (generic Branch A/B/C) is optional and clearly labelled.
+**Restaurant Multi-Branch Finance ERP v5 (2026-12-29)** adds a Weekly Branch Scorecard (Monday-Sunday, derived only from the dated daily sales and collections reconciliation rows and dated expenses already entered): per branch-week sales, average daily sales over entered days, collections ratio, food %, labour % and prime cost %, contribution margin after prime cost and commissions, net margin, ranking by contribution margin, previous-calendar-week variance, and a clear alert list with configurable thresholds (prime cost above 65%, average daily sales drop above 10%, collections below 99% by default), plus a prime-cost chart, a scorecard sheet in the web Excel export and in the companion workbook, threshold settings carried in JSON backups with old backups migrating to defaults, and a two-week fictional SAMPLE seed that triggers real alerts. Earlier v4 added delivery-platform and payment-gateway payout reconciliation (expected vs statement vs bank), driver-based branch budgets with month-end forecast and break-even, and daily operating metrics with a fair branch scorecard, preserving v1-v3 data and backups. Earlier v3 added pending supplier-credit claims, ingredient price alerts, and a signed branch day-close checklist. is an original tool designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web app (zero dependencies, no CDN; built with AI assistance) with a 17-sheet Arabic RTL Excel workbook (Home first, guide last) (no macros, no external links) sharing the same logic. It starts empty for real data; the fictional SAMPLE seed (generic Branch A/B/C) is optional and clearly labelled.
 
 Modules: dashboard KPIs and CSS/SVG charts; daily sales vs collections reconciliation (cash/card/payment gateway/delivery); editable gateway/delivery commission assumptions; cash-difference log with next-day follow-up status; expenses; monthly P&L per branch plus combined; prime cost (food + labor) %; branch comparison; and a zero-difference checks panel (every check must read 0.00). Filters (branch/month/search) update KPIs, charts and tables together; daily and expense rows support add/edit/delete with validation (valid dates, non-negative, duplicate branch+date and large-variance warnings); CSV import with error preview for daily rows and expenses, CSV export, local SpreadsheetML Excel (.xls) export, JSON backup/restore with validation, a printable monthly report, an in-app Arabic usage guide, branch ranking, previous-month comparison, open-difference aging, `localStorage`-only persistence, opt-in SAMPLE demo, and double-confirmed reset are included.
 
