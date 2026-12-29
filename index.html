@@ -10,7 +10,7 @@
 <title>نظام مالية المطاعم متعددة الفروع — v5 | Ahmed Ezzat Ahmed</title>
 <meta name="description" content="نظام للاستخدام الفعلي: تسوية مبيعات وتحصيل يومية، بطاقة فروع أسبوعية بتنبيهات وترتيب، تسوية دفعات منصات التوصيل، موازنة فروع وتوقع، أرباح وخسائر لكل فرع، استيراد وتصدير ونسخ احتياطي محلي — من تصميم محاسب. بيانات SAMPLE اختيارية ومعلمة بوضوح.">
 <style>
-:root{--bg:#171310;--panel:#221b15;--panel2:#2a2119;--cream:#f6ead9;--muted:#d8c3a5;--copper:#c47b3a;--amber:#e0a458;--line:#4a3826;--green:#9ed6a5;--red:#f0a08a;--radius:16px}
+:root{--bg:#171310;--panel:#221b15;--panel2:#2a2119;--cream:#f6ead9;--muted:#d8c3a5;--copper:#9a5a24;--amber:#e0a458;--line:#4a3826;--green:#9ed6a5;--red:#f0a08a;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#3a2817 0,var(--bg) 55%);color:var(--cream);font-family:"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65}
 a{color:var(--amber)}button,input,select,textarea{font:inherit}
@@ -21,16 +21,16 @@ header.hero{border:1px solid var(--line);border-radius:22px;padding:28px;backgro
 h1{margin:.25rem 0;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.3}
 h2{font-size:1.35rem;margin:0 0 12px}h3{margin:0 0 8px}
 .lead{color:var(--muted);max-width:880px;margin:6px 0 0}
-.badge{display:inline-block;background:var(--copper);color:#fff8ec;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.85rem}
+.badge{display:inline-block;background:var(--copper);color:#fff8ec;border-radius:999px;padding:2px 12px;font-weight:800;font-size:.875rem}
 .meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);margin-top:14px;font-size:.95rem}
 .toolbar,.filters,.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:18px 0}
 .field{display:flex;flex-direction:column;gap:4px;min-width:160px;flex:1 1 160px}
 .field label{font-weight:700;color:var(--muted);font-size:.92rem}
 input,select,textarea{background:#14100d;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 .btn{background:var(--copper);color:#fff8ec;border:1px solid var(--copper);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:800}
-.btn:hover{background:#a9662e}.btn.ghost{background:transparent;color:var(--amber)}
+.btn:hover{background:#7c451a}.btn.ghost{background:transparent;color:var(--amber)}
 .btn.danger{background:transparent;color:var(--red);border-color:#7a4636}
-.btn.small{padding:5px 10px;font-size:.88rem}
+.btn.small{padding:5px 10px;font-size:.9rem}
 nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
 nav.tabs button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}
 nav.tabs button[aria-selected="true"]{background:var(--copper);color:#fff8ec;border-color:var(--copper)}
@@ -43,12 +43,12 @@ section.panel{background:var(--panel);border:1px solid var(--line);border-radius
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table{border-collapse:collapse;width:100%;min-width:760px;background:#1c1611}
-th,td{padding:10px 12px;border-bottom:1px solid #372a1e;text-align:right;white-space:nowrap}
+th,td{padding:10px 12px;border-bottom:1px solid #372a1e;text-align:right}th{white-space:nowrap}
 th{background:#2e2318;color:var(--amber)}
 td.num,th.num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
 tr.total td{font-weight:800;background:#2a2016}
 .pos{color:var(--green);font-weight:800}.neg{color:var(--red);font-weight:800}.zero{color:var(--green);font-weight:800}
-.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.85rem;font-weight:700;border:1px solid var(--line)}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.875rem;font-weight:700;border:1px solid var(--line)}
 .chip.ok{color:var(--green)}.chip.warn{color:var(--amber)}.chip.bad{color:var(--red)}
 form.crud{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px;background:#1c1611;border:1px dashed var(--line);border-radius:12px;padding:16px}
 form.crud .actions{grid-column:1/-1;margin:0}
@@ -106,7 +106,7 @@ th,td{overflow-wrap:break-word}
 @media (max-width:1024px){.charts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
 @media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.charts,.insights{grid-template-columns:1fr!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.costs{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{display:flex;flex-wrap:wrap}.toolbar>*{flex:1 1 180px}.toolbar button,.toolbar .btn{flex:0 1 auto}}
 @media (max-width:640px){.wrap{padding-inline:max(10px,env(safe-area-inset-left),env(safe-area-inset-right))}.hero-in,.toolbar-in{padding-inline:max(14px,env(safe-area-inset-left),env(safe-area-inset-right))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}.grid,.grid2,.fields,.costs,.filters{grid-template-columns:1fr!important}.grid .wide{grid-column:span 1!important}.toolbar>* ,.filters>* ,.actions>* ,.form-actions>*{flex:1 1 100%}.toolbar button,.toolbar .btn,.actions button,.actions .btn,.form-actions button{flex:1 1 calc(50% - 6px)}nav.tabs,.tabs{flex-wrap:nowrap!important;position:sticky;top:env(safe-area-inset-top);z-index:20}.bar-row{grid-template-columns:minmax(72px,1fr) minmax(60px,1.2fr) minmax(64px,auto)!important;gap:7px}.alloc-row{grid-template-columns:minmax(0,1fr) auto!important}.alloc-track{grid-column:1/-1}.doc{flex-wrap:wrap}.doc select{width:100%!important}header.hero,section.panel,.panel,.card{max-width:100%}}
-@media (max-width:390px){.kpis{grid-template-columns:1fr!important}.toolbar button,.toolbar .btn,.actions button,.actions .btn,.form-actions button{flex-basis:100%}h1{font-size:clamp(1.35rem,8vw,1.8rem)}.bar-row{grid-template-columns:minmax(64px,1fr) minmax(48px,1fr) minmax(58px,auto)!important;font-size:.82rem}}
+@media (max-width:390px){.kpis{grid-template-columns:1fr!important}.toolbar button,.toolbar .btn,.actions button,.actions .btn,.form-actions button{flex-basis:100%}h1{font-size:clamp(1.35rem,8vw,1.8rem)}.bar-row{grid-template-columns:minmax(64px,1fr) minmax(48px,1fr) minmax(58px,auto)!important;font-size:.875rem}}
 @media (orientation:landscape) and (max-height:500px){nav.tabs,.tabs{position:static}header.hero{padding-block:18px}}
 @media print{@page{size:A4 landscape;margin:10mm}html,body{overflow:visible!important}.wrap,.hero-in{max-width:none!important;padding-inline:0!important}.table-wrap{overflow:visible!important}table{min-width:0!important;width:100%!important;font-size:9.5pt}th,td{padding:4px!important}nav.tabs,.tabs,.toolbar,.filters,.actions,.form-actions,.no-print{display:none!important}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.card,.panel,.kpi,.box{break-inside:avoid;box-shadow:none!important}}
 
@@ -127,15 +127,15 @@ button,.btn,.tabs button,input,select,textarea{min-height:44px}
 <body>
 <div class="wrap">
 <header class="hero">
-  <span class="badge" id="modeBadge">v5 — ابدأ فارغا أو حمل SAMPLE</span>
+  <span class="badge" id="modeBadge">v5 — ابدأ بصفحة فارغة أو حمل بيانات SAMPLE</span>
   <p class="eyebrow">BranchLedger · Restaurant Multi-Branch Finance</p>
   <h1>نظام مالية المطاعم متعددة الفروع</h1>
-  <p class="lead">تسوية المبيعات والتحصيل اليومية (نقدي / بطاقات / بوابة دفع / توصيل)، عمولات بافتراضات قابلة للتعديل، فروق نقدية، مصروفات، وP&amp;L شهري لكل فرع ومجمع مع تكلفة الطعام والأجور ومقارنة فروع. <strong>الإصدار v5 (2026-12-29): بطاقة فروع أسبوعية من الاثنين إلى الأحد بمبيعات ومتوسط يوم وطعام واجور وتكلفة الطعام والأجور وهامش مساهمة ونسبة تحصيل، مع ترتيب فروع ومقارنة بالأسبوع السابق وتنبيهات انحراف بحدود قابلة للتعديل</strong> — فوق تسويات وموازنة v4 ورقابة v3. ابدأ فارغا ببياناتك، أو حمل بيانات SAMPLE التجريبية المعلمة بوضوح لاستكشاف النظام — كل شيء يحفظ محليا في متصفحك فقط.</p>
+  <p class="lead">تسوية المبيعات والتحصيل اليومية (نقدي / بطاقات / بوابة دفع / توصيل)، وعمولات بافتراضات قابلة للتعديل، وفروق نقدية، ومصروفات، وقائمة أرباح وخسائر شهرية (P&L) لكل فرع وللفروع مجمعة، مع تكلفة الطعام والأجور ومقارنة الفروع. <strong>الإصدار v5 بتاريخ 29/12/2026: بطاقة فروع أسبوعية من الاثنين إلى الأحد تعرض المبيعات ومتوسط مبيعات اليوم وتكلفة الطعام والأجور وهامش المساهمة ونسبة التحصيل، مع ترتيب الفروع والمقارنة بالأسبوع السابق وتنبيهات الانحراف بحدود قابلة للتعديل</strong> — إضافة إلى تسويات وموازنة v4 ورقابة v3. ابدأ بصفحة فارغة لبياناتك، أو حمل بيانات SAMPLE التجريبية الموضحة بوضوح لاستكشاف النظام — كل شيء يحفظ محليا في متصفحك فقط.</p>
   <div class="meta">
-    <span>تصميم محاسب: <strong>Ahmed Ezzat Ahmed</strong> — تقارير مالية وP&amp;L وتسوية إيرادات وأنظمة Excel</span>
-    <span>نموذج ويب تفاعلي للعرض (Portfolio / Learning Sample) بني بمساعدة الذكاء الاصطناعي</span>
+    <span>أعدها المحاسب: <strong>Ahmed Ezzat Ahmed</strong> — تقارير مالية وأرباح وخسائر وتسوية إيرادات وأنظمة Excel</span>
+    <span>نموذج ويب تفاعلي للعرض والتعلم، تم بناؤه بمساعدة الذكاء الاصطناعي</span>
     <span>الفروع أسماء عامة: فرع أ / ب / ج — لا توجد أسماء شركات أو أرقام حقيقية</span>
-    <span>Cairo &amp; Remote</span><span>الإصدار: v5 · 2026-12-29</span>
+    <span>Cairo &amp; Remote</span><span>الإصدار: v5 · 29/12/2026</span>
   </div>
 </header>
 
@@ -163,7 +163,7 @@ button,.btn,.tabs button,input,select,textarea{min-height:44px}
   <input class="sr" id="fileRestore" type="file" accept=".json,application/json">
   <button class="btn ghost" id="btnMonthlyPrint" type="button">طباعة التقرير الشهري</button>
   <button class="btn danger" id="btnClear" type="button">إعادة تهيئة / مسح كل البيانات</button>
-  <span class="note">رفع CSV أو JSON يقرأ داخل متصفحك فقط ولا يرسل لاي خادم.</span><span class="note" id="stateNote" role="status"></span>
+  <span class="note">أي ملف CSV أو JSON ترفعه يقرأ داخل متصفحك فقط ولا يرسل إلى أي خادم.</span><span class="note" id="stateNote" role="status"></span>
 </div>
 <div id="importPreview"></div>
 
@@ -171,7 +171,7 @@ button,.btn,.tabs button,input,select,textarea{min-height:44px}
 <main id="main"></main>
 
 <footer>
-  <p>© Ahmed Ezzat Ahmed — v5 (2026-12-29). بيانات SAMPLE التجريبية خيالية واختيارية؛ بياناتك الفعلية تبقى في متصفحك فقط. ليس نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي أو مكتب ضرائب. العمولات افتراضات قابلة للتعديل وليست أسعارا مؤكدة لأي جهة.</p>
+  <p>© Ahmed Ezzat Ahmed — v5 بتاريخ 29/12/2026. بيانات SAMPLE التجريبية خيالية واختيارية؛ بياناتك الفعلية تبقى في متصفحك فقط. ليس نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي أو مكتب ضرائب. العمولات افتراضات قابلة للتعديل وليست أسعارا مؤكدة لأي جهة.</p>
   <p><a href="https://ahmedezzat72.github.io/">المعرض الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></p>
 </footer>
 </div>
@@ -181,8 +181,8 @@ button,.btn,.tabs button,input,select,textarea{min-height:44px}
 /* CORE START */
 const BRANCHES=["فرع أ","فرع ب","فرع ج"];
 const CATEGORIES=["تكلفة طعام ومشروبات","أجور ورواتب","إيجار (حصة الفترة)","مرافق","صيانة","تسويق","مصروفات أخرى"];
-const CREDIT_STATUSES=["بانتظار رد المورد","معتمد منتظر الخصم","تم خصمه جزئيا","تم خصمه بالكامل","مرفوض"];
-const CREDIT_REASONS=["نقص تسليم","صنف خاطئ","تالف أو منتهي","سعر أعلى من المتفق","مرتجع","أخرى"];
+const CREDIT_STATUSES=["بانتظار رد المورد","معتمد وبانتظار الخصم","تم خصمه جزئيا","تم خصمه بالكامل","مرفوض"];
+const CREDIT_REASONS=["نقص تسليم","صنف خاطئ","تالف أو منتهي الصلاحية","سعر أعلى من المتفق","مرتجع","أخرى"];
 const CHECKLIST_ITEMS=[["salesSaved","حفظ تقرير مبيعات اليوم"],["cashCounted","عد النقدية ومقارنتها بالمتوقع"],["cardSettled","مطابقة تسوية البطاقات"],["gatewayDelivery","مطابقة بوابة الدفع والتوصيل عددا وقيمة"],["expensesRefunds","مراجعة مصروفات ومرتجعات وخصومات اليوم"],["diffsNoted","تسجيل الفروق المفتوحة ومسؤول متابعتها"],["depositReady","تجهيز الإيداع أو التسليم وتسجيل مرجعه"],["handover","ملحوظة تسليم للوردية أو اليوم التالي"]];
 const FOLLOW_STATUSES=["مطابقة — لا يوجد فرق","مفتوح — بانتظار التسوية","قيد المتابعة — اليوم التالي","تمت التسوية","تمت التسوية في اليوم التالي"];
 const APP_VERSION="v5 2026-12-29";
@@ -816,14 +816,14 @@ const SEED={
   }
  ],
  "credits": [
-  {"id":"CR01","branch":"فرع أ","supplier":"مورد خضار SAMPLE","claimDate":"2026-12-04","invoiceRef":"INV-SAMPLE-101","deliveryRef":"تسليم 2026-12-04","item":"طماطم","reason":"نقص تسليم","qty":3,"agreedPrice":420,"appliedAmount":0,"appliedAgainst":"","status":"بانتظار رد المورد","owner":"مدير الفرع","followUpDate":"2026-12-08","note":"مطالبة تجريبية SAMPLE"},
-  {"id":"CR02","branch":"فرع ب","supplier":"مورد لحوم SAMPLE","claimDate":"2026-12-02","invoiceRef":"INV-SAMPLE-88","deliveryRef":"تسليم 2026-12-02","item":"لحم بقري","reason":"سعر أعلى من المتفق","qty":10,"agreedPrice":35,"appliedAmount":200,"appliedAgainst":"INV-SAMPLE-95","status":"تم خصمه جزئيا","owner":"المحاسب","followUpDate":"2026-12-09","note":"مطالبة تجريبية SAMPLE"},
-  {"id":"CR03","branch":"فرع ج","supplier":"مورد البان SAMPLE","claimDate":"2026-11-28","invoiceRef":"INV-SAMPLE-70","deliveryRef":"تسليم 2026-11-28","item":"جبن","reason":"تالف أو منتهي","qty":2,"agreedPrice":650,"appliedAmount":1300,"appliedAgainst":"INV-SAMPLE-77","status":"تم خصمه بالكامل","owner":"مدير الفرع","followUpDate":"","note":"مطالبة تجريبية SAMPLE"}
+  {"id":"CR01","branch":"فرع أ","supplier":"مورد خضار SAMPLE","claimDate":"2026-12-04","invoiceRef":"INV-SAMPLE-101","deliveryRef":"تسليم 04/12/2026","item":"طماطم","reason":"نقص تسليم","qty":3,"agreedPrice":420,"appliedAmount":0,"appliedAgainst":"","status":"بانتظار رد المورد","owner":"مدير الفرع","followUpDate":"2026-12-08","note":"مطالبة تجريبية SAMPLE"},
+  {"id":"CR02","branch":"فرع ب","supplier":"مورد لحوم SAMPLE","claimDate":"2026-12-02","invoiceRef":"INV-SAMPLE-88","deliveryRef":"تسليم 02/12/2026","item":"لحم بقري","reason":"سعر أعلى من المتفق","qty":10,"agreedPrice":35,"appliedAmount":200,"appliedAgainst":"INV-SAMPLE-95","status":"تم خصمه جزئيا","owner":"المحاسب","followUpDate":"2026-12-09","note":"مطالبة تجريبية SAMPLE"},
+  {"id":"CR03","branch":"فرع ج","supplier":"مورد ألبان SAMPLE","claimDate":"2026-11-28","invoiceRef":"INV-SAMPLE-70","deliveryRef":"تسليم 28/11/2026","item":"جبن","reason":"تالف أو منتهي الصلاحية","qty":2,"agreedPrice":650,"appliedAmount":1300,"appliedAgainst":"INV-SAMPLE-77","status":"تم خصمه بالكامل","owner":"مدير الفرع","followUpDate":"","note":"مطالبة تجريبية SAMPLE"}
  ],
  "ingredients": [
   {"id":"IN01","name":"لحم بقري","unit":"كجم","supplier":"مورد لحوم SAMPLE","prevPrice":320,"currPrice":365,"updatedDate":"2026-12-05","monthlyQty":180,"owner":"الشيف","action":"طلب عروض بديلة ومراجعة سعر الطبق","status":"مفتوح","note":"سعر تجريبي SAMPLE"},
   {"id":"IN02","name":"زيت قلي","unit":"لتر","supplier":"مورد جاف SAMPLE","prevPrice":68,"currPrice":72,"updatedDate":"2026-12-05","monthlyQty":240,"owner":"المشتريات","action":"متابعة أسبوعية","status":"مفتوح","note":"سعر تجريبي SAMPLE"},
-  {"id":"IN03","name":"جبن موتزاريلا","unit":"كجم","supplier":"مورد البان SAMPLE","prevPrice":210,"currPrice":198,"updatedDate":"2026-12-04","monthlyQty":90,"owner":"الشيف","action":"تثبيت طلبية عند السعر الحالي","status":"تمت المراجعة","note":"سعر تجريبي SAMPLE"}
+  {"id":"IN03","name":"جبن موتزاريلا","unit":"كجم","supplier":"مورد ألبان SAMPLE","prevPrice":210,"currPrice":198,"updatedDate":"2026-12-04","monthlyQty":90,"owner":"الشيف","action":"تثبيت طلبية عند السعر الحالي","status":"تمت المراجعة","note":"سعر تجريبي SAMPLE"}
  ],
  "checklists": [
   {"id":"CL01","date":"2026-12-05","branch":"فرع أ","items":{"salesSaved":true,"cashCounted":true,"cardSettled":true,"gatewayDelivery":true,"expensesRefunds":true,"diffsNoted":true,"depositReady":true,"handover":true},"cashier":"كاشير SAMPLE","manager":"مدير SAMPLE","depositRef":"حقيبة SAMPLE-01","varianceNote":"لا فرق","note":"إغلاق تجريبي SAMPLE"},
@@ -1020,7 +1020,7 @@ const CSV_ALIASES={date:["date","التاريخ"],branch:["branch","الفرع"]
   delivery:["delivery","توصيل","التوصيل"],follow_status:["follow_status","followstatus","حالة المتابعة","الحالة"],
   category:["category","التصنيف"],amount:["amount","المبلغ"],note:["note","ملاحظة","الملاحظة"],
   platform:["platform","المنصة"],period_from:["period_from","من تاريخ"],period_to:["period_to","إلى تاريخ","الى تاريخ"],
-  payout_date:["payout_date","تاريخ الدفعة"],gross:["gross","إجمالي مؤهل","إجمالي مؤهل"],restaurant_discount:["restaurant_discount","خصم المطعم"],
+  payout_date:["payout_date","تاريخ الدفعة"],gross:["gross","إجمالي مؤهل","الإجمالي قبل الخصومات"],restaurant_discount:["restaurant_discount","خصم المطعم"],
   commission_pct:["commission_pct","نسبة العمولة"],ads:["ads","إعلانات","اعلانات"],refunds:["refunds","مرتجعات"],
   other_deductions:["other_deductions","خصومات أخرى","خصومات أخرى"],credits:["credits","إضافات تسوية","اضافات تسوية"],
   statement_payout:["statement_payout","دفعة الكشف"],bank_deposit:["bank_deposit","إيداع البنك","ايداع البنك"],
@@ -1029,7 +1029,7 @@ const CSV_ALIASES={date:["date","التاريخ"],branch:["branch","الفرع"]
   food_pct:["food_pct","نسبة تكلفة الطعام"],labor_hours:["labor_hours","ساعات العمل"],wage_rate:["wage_rate","اجر الساعة"],
   controllable:["controllable","مصروفات قابلة للتحكم"],fixed:["fixed","مصروفات ثابتة"],
   other_variable_pct:["other_variable_pct","نسبة متغير آخر","نسبة متغير اخر"],open_days:["open_days","أيام الفتح","ايام الفتح"],
-  variance_reason:["variance_reason","سبب الآنحراف"],next_action:["next_action","الإجراء التالي","الإجراء التالي"],
+  variance_reason:["variance_reason","سبب الانحراف","سبب الآنحراف"],next_action:["next_action","الإجراء التالي","الإجراء التالي"],
   action_owner:["action_owner","مسؤول الإجراء","مسؤول الإجراء"],action_due:["action_due","تاريخ الإجراء","تاريخ الإجراء"],
   orders:["orders","الطلبات"],covers:["covers","عدد العملاء"],discounts:["discounts","خصومات"],
   seats:["seats","المقاعد"],open_hours:["open_hours","ساعات الفتح"],closed:["closed","مغلق"]};
@@ -1047,7 +1047,7 @@ function csvTable(text){
 }
 const CSV_FIELD_AR={date:"التاريخ",branch:"الفرع",sales:"المبيعات",category:"التصنيف",
   amount:"المبلغ",platform:"المنصة",period_from:"من تاريخ",period_to:"إلى تاريخ",
-  gross:"إجمالي مؤهل",month:"الشهر",target_covers:"عملاء مستهدفون",avg_check:"متوسط الفاتورة",
+  gross:"الإجمالي قبل الخصومات",month:"الشهر",target_covers:"عملاء مستهدفون",avg_check:"متوسط الفاتورة",
   orders:"الطلبات",covers:"عدد العملاء",labor_hours:"ساعات العمل"};
 function missingColError(k){return "عمود ناقص في الملف: "+(CSV_FIELD_AR[k]||k)+" (أو "+k+") — راجع أول صف العناوين";}
 function parseDailyCSV(text,existing){
@@ -1063,7 +1063,7 @@ function parseDailyCSV(text,existing){
       card:parseAmount(get(cells,"card")||"0"),gateway:parseAmount(get(cells,"gateway")||"0"),
       delivery:parseAmount(get(cells,"delivery")||"0"),
       followStatus:get(cells,"follow_status")||"مفتوح — بانتظار التسوية",
-      note:get(cells,"note")||"مستورد CSV"};
+      note:get(cells,"note")||"تم استيراده من ملف CSV"};
     const v=validateDailyRow(row,(existing||[]).concat(rows),row.id);
     v.errors.forEach(e=>errors.push("سطر "+lineNo+": "+e));
     v.warnings.forEach(w=>warnings.push("سطر "+lineNo+": "+w));
@@ -1080,7 +1080,7 @@ function parseExpensesCSV(text){
     const lineNo=i+2;
     const row={id:"IMPE"+Date.now()+"-"+(i+1),date:parseAnyDate(get(cells,"date"))||get(cells,"date"),branch:get(cells,"branch"),
       category:get(cells,"category"),amount:parseAmount(get(cells,"amount")),
-      note:get(cells,"note")||"مستورد CSV"};
+      note:get(cells,"note")||"تم استيراده من ملف CSV"};
     const v=validateExpenseRow(row,rows,row.id);
     v.errors.forEach(e=>errors.push("سطر "+lineNo+": "+e));
     v.warnings.forEach(w=>warnings.push("سطر "+lineNo+": "+w));
@@ -1102,10 +1102,10 @@ function makeBackup(state,nowISO){
 }
 function validateBackup(obj){
   const errors=[];
-  if(!obj||typeof obj!=="object")return{ok:false,errors:["الملف ليس JSON صالحا كنسخة احتياطية"]};
+  if(!obj||typeof obj!=="object")return{ok:false,errors:["هذا الملف ليس نسخة احتياطية صالحة"]};
   const s=obj.state||obj;
-  if(!Array.isArray(s.daily))errors.push("لا توجد قائمة تسوية يومية (daily) في النسخة");
-  if(!Array.isArray(s.expenses))errors.push("لا توجد قائمة مصروفات (expenses) في النسخة");
+  if(!Array.isArray(s.daily))errors.push("لا توجد قائمة تسوية يومية في النسخة الاحتياطية");
+  if(!Array.isArray(s.expenses))errors.push("لا توجد قائمة مصروفات في النسخة الاحتياطية");
   if(errors.length)return{ok:false,errors};
   s.daily.forEach((r,i)=>{const v=validateDailyRow(r,[],r&&r.id);
     v.errors.forEach(e=>errors.push("تسوية #"+(i+1)+": "+e));});
@@ -1179,16 +1179,16 @@ function validateCreditRow(row){
   if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
   if(!String(row.supplier||"").trim())errors.push("المورد مطلوب");
   if(!isValidISODate(row.claimDate))errors.push("تاريخ المطالبة غير صالح");
-  if(!String(row.invoiceRef||"").trim())warnings.push("مرجع فاتورة المورد ناقص، المطالبة اصعب في المطابقة");
+  if(!String(row.invoiceRef||"").trim())warnings.push("مرجع فاتورة المورد ناقص، فيصعب مطابقة المطالبة");
   if(!String(row.item||"").trim())errors.push("الصنف مطلوب");
   if(!CREDIT_REASONS.includes(row.reason))warnings.push("سبب مطالبة خارج القائمة: "+(row.reason||"فارغ"));
   if(!(num(row.qty)>0))errors.push("الكمية يجب أن تكون أكبر من صفر");
   if(!(num(row.agreedPrice)>0))errors.push("السعر المتفق عليه يجب أن يكون أكبر من صفر");
-  if(num(row.appliedAmount)<0)errors.push("المخصوم لا يكون سالبا");
+  if(num(row.appliedAmount)<0)errors.push("لا يمكن أن يكون المخصوم سالبا");
   if(num(row.appliedAmount)>creditAmount(row)+0.005)errors.push("المخصوم أكبر من قيمة المطالبة");
   if(num(row.appliedAmount)>0&&!String(row.appliedAgainst||"").trim())warnings.push("سجل رقم الفاتورة التي خصم منها الائتمان");
   if(row.followUpDate&&!isValidISODate(row.followUpDate))errors.push("تاريخ المتابعة غير صالح");
-  if(isPendingCredit(row)&&!String(row.owner||"").trim())warnings.push("حدد مسؤول متابعة المطالبة المنتظرة");
+  if(isPendingCredit(row)&&!String(row.owner||"").trim())warnings.push("حدد مسؤول متابعة المطالبة التي تنتظر المتابعة");
   return{errors,warnings,ok:errors.length===0};
 }
 function creditSummary(credits,asOfISO){
@@ -1217,7 +1217,7 @@ function validateIngredientRow(row){
   if(!String(row.unit||"").trim())errors.push("وحدة المكون مطلوبة");
   if(!(num(row.prevPrice)>0))errors.push("السعر السابق يجب أن يكون أكبر من صفر");
   if(!(num(row.currPrice)>0))errors.push("السعر الحالي يجب أن يكون أكبر من صفر");
-  if(num(row.monthlyQty)<0)errors.push("الاستهلاك الشهري لا يكون سالبا");
+  if(num(row.monthlyQty)<0)errors.push("لا يمكن أن يكون الاستهلاك الشهري سالبا");
   if(row.updatedDate&&!isValidISODate(row.updatedDate))errors.push("تاريخ تحديث السعر غير صالح");
   if(!String(row.supplier||"").trim())warnings.push("سجل المورد لمقارنة بديل بسرعة");
   return{errors,warnings,ok:errors.length===0};
@@ -1290,8 +1290,8 @@ function validateSettlementRow(row,existing,id){
   if(row.dueDate&&!isValidISODate(row.dueDate))errors.push("تاريخ الاستحقاق غير صالح");
   ["gross","restaurantDiscount","ads","refunds","otherDeductions","credits","statementPayout","bankDeposit"]
     .forEach(k=>{if(num(row[k])<0)errors.push("قيمة سالبة غير مسموحة في "+k);});
-  if(!(num(row.gross)>0))errors.push("الإجمالي المؤهل يجب أن يكون أكبر من صفر");
-  if(num(row.restaurantDiscount)>num(row.gross))errors.push("خصم المطعم أكبر من الإجمالي المؤهل");
+  if(!(num(row.gross)>0))errors.push("الإجمالي قبل الخصومات يجب أن يكون أكبر من صفر");
+  if(num(row.restaurantDiscount)>num(row.gross))errors.push("خصم المطعم أكبر من الإجمالي قبل الخصومات");
   if(num(row.commissionPct)<0||num(row.commissionPct)>100)errors.push("نسبة العمولة بين صفر و100");
   if(!SETTLEMENT_STATUSES.includes(row.status))warnings.push("حالة تسوية خارج القائمة: "+(row.status||"فارغ"));
   const dup=(existing||[]).some(x=>x.id!==id&&x.branch===row.branch&&
@@ -1302,7 +1302,7 @@ function validateSettlementRow(row,existing,id){
   if(c.open&&!String(row.owner||"").trim())warnings.push("حدد مسؤول متابعة التسوية المفتوحة");
   if(c.open&&!row.dueDate)warnings.push("حدد تاريخ استحقاق لمتابعة الفرق");
   if(Math.abs(c.statementVariance)>1&&row.status==="تمت التسوية")
-    warnings.push("الحالة تمت التسوية لكن فرق الكشف ما زال ظاهرا");
+    warnings.push("الحالة مسجلة «تمت التسوية» لكن فرق الكشف ما زال ظاهرا");
   return{errors,warnings,ok:errors.length===0};
 }
 function settlementSummary(settlements,tolerance,asOfISO){
@@ -1349,7 +1349,7 @@ function budgetCalc(r){
 }
 function validateBudgetRow(row,existing,id){
   const errors=[],warnings=[];
-  if(!/^\d{4}-\d{2}$/.test(String(row.month||"")))errors.push("الشهر بصيغة YYYY-MM مطلوب");
+  if(!/^\d{4}-\d{2}$/.test(String(row.month||"")))errors.push("الشهر مطلوب، اختره من حقل الشهر");
   if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
   if(!(num(row.targetCovers)>0))errors.push("عدد العملاء المستهدف أكبر من صفر");
   if(!(num(row.avgCheck)>0))errors.push("متوسط الفاتورة أكبر من صفر");
@@ -1399,7 +1399,7 @@ function validateOpsRow(row,existing,id){
     if(num(row[k])<0)errors.push("قيمة سالبة غير مسموحة في "+k);});
   if(num(row.openHours)>24)errors.push("ساعات الفتح لا تتجاوز 24");
   if(!row.closed&&num(row.orders)===0)warnings.push("يوم مفتوح بلا طلبات — راجع الإدخال");
-  if(!row.closed&&num(row.laborHours)===0)warnings.push("يوم مفتوح بلا ساعات عمل — مؤشرات الساعة لن تكتمل");
+  if(!row.closed&&num(row.laborHours)===0)warnings.push("يوم مفتوح بلا ساعات عمل — لن تحسب مؤشرات الساعة");
   if(row.closed&&(num(row.orders)>0||num(row.covers)>0))warnings.push("يوم مغلق لكن فيه طلبات أو عملاء");
   const dup=(existing||[]).some(x=>x.id!==id&&x.date===row.date&&x.branch===row.branch);
   if(dup)errors.push("صف تشغيل مكرر لنفس الفرع والتاريخ");
@@ -1441,9 +1441,9 @@ function v4ZeroChecks(state){
   const scoreCheck=round2(score.reduce((a,r)=>a+(r.revenue-(r.remaining+r.commissions+
     pnlFor(r.branch,(state.daily||[]).filter(x=>x.branch===r.branch),
       (state.expenses||[]).filter(x=>x.branch===r.branch),state.settings).primeCost)),0));
-  return[{label:"جسر تسويات المنصات − المتوقع",value:bridge},
+  return[{label:"فرق تسويات المنصات عن المتوقع",value:bridge},
     {label:"موازنة الفروع − ربح التشغيل المستهدف",value:budgetCheck},
-    {label:"بطاقة الفروع: مبيعات − المتبقي والعمولات وتكلفة الطعام والأجور",value:scoreCheck}];
+    {label:"بطاقة الفروع: المبيعات ناقص تكلفة الطعام والأجور والعمولات والمتبقي",value:scoreCheck}];
 }
 const V4_FIELDS={
   settlements:{required:["branch","platform","period_from","period_to","gross"],
@@ -1453,7 +1453,7 @@ const V4_FIELDS={
       refunds:parseAmount(g("refunds")||"0"),otherDeductions:parseAmount(g("other_deductions")||"0"),
       credits:parseAmount(g("credits")||"0"),statementPayout:parseAmount(g("statement_payout")||"0"),
       bankDeposit:parseAmount(g("bank_deposit")||"0"),status:g("status")||"بانتظار الكشف",
-      owner:g("owner"),dueDate:parseAnyDate(g("due_date"))||g("due_date"),note:g("note")||"مستورد CSV"}),
+      owner:g("owner"),dueDate:parseAnyDate(g("due_date"))||g("due_date"),note:g("note")||"تم استيراده من ملف CSV"}),
     validate:(r,ex,id)=>validateSettlementRow(r,ex,id),prefix:"ST"},
   budgets:{required:["month","branch","target_covers","avg_check"],
     map:g=>({month:parseAnyPeriod(g("month"))||g("month"),branch:g("branch"),targetCovers:parseAmount(g("target_covers")),
@@ -1462,14 +1462,14 @@ const V4_FIELDS={
       controllable:parseAmount(g("controllable")||"0"),fixed:parseAmount(g("fixed")||"0"),
       otherVariablePct:parseAmount(g("other_variable_pct")||"0"),openDays:parseAmount(g("open_days")||"30"),
       varianceReason:g("variance_reason"),nextAction:g("next_action"),actionOwner:g("action_owner"),
-      actionDue:parseAnyDate(g("action_due"))||g("action_due"),note:g("note")||"مستورد CSV"}),
+      actionDue:parseAnyDate(g("action_due"))||g("action_due"),note:g("note")||"تم استيراده من ملف CSV"}),
     validate:(r,ex,id)=>validateBudgetRow(r,ex,id),prefix:"BG"},
   ops:{required:["date","branch","orders","covers","labor_hours"],
     map:g=>({date:parseAnyDate(g("date"))||g("date"),branch:g("branch"),orders:parseAmount(g("orders")),covers:parseAmount(g("covers")),
       laborHours:parseAmount(g("labor_hours")),discounts:parseAmount(g("discounts")||"0"),
       refunds:parseAmount(g("refunds")||"0"),seats:parseAmount(g("seats")||"0"),
       openHours:parseAmount(g("open_hours")||"0"),
-      closed:/^(1|true|yes|نعم|مغلق)$/i.test(String(g("closed")||"").trim()),note:g("note")||"مستورد CSV"}),
+      closed:/^(1|true|yes|نعم|مغلق)$/i.test(String(g("closed")||"").trim()),note:g("note")||"تم استيراده من ملف CSV"}),
     validate:(r,ex,id)=>validateOpsRow(r,ex,id),prefix:"OP"}
 };
 function parseV4CSV(kind,text,existing){
@@ -1490,9 +1490,9 @@ function parseV4CSV(kind,text,existing){
 function toV4CSV(kind,rows){
   const esc=v=>{const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
   const defs={
-    settlements:["الفرع,المنصة,من تاريخ,إلى تاريخ,تاريخ الدفعة,إجمالي مؤهل,خصم المطعم,نسبة العمولة,إعلانات,مرتجعات,خصومات أخرى,إضافات تسوية,دفعة الكشف,إيداع البنك,حالة التسوية,المسؤول,تاريخ الاستحقاق,ملاحظة",
+    settlements:["الفرع,المنصة,من تاريخ,إلى تاريخ,تاريخ الدفعة,الإجمالي قبل الخصومات,خصم المطعم,نسبة العمولة,إعلانات,مرتجعات,خصومات أخرى,إضافات تسوية,دفعة الكشف,إيداع البنك,حالة التسوية,المسؤول,تاريخ الاستحقاق,ملاحظة",
       r=>[r.branch,r.platform,fmtDMY(r.periodFrom),fmtDMY(r.periodTo),r.payoutDate?fmtDMY(r.payoutDate):"",r.gross,r.restaurantDiscount,r.commissionPct,r.ads,r.refunds,r.otherDeductions,r.credits,r.statementPayout,r.bankDeposit,r.status,r.owner,r.dueDate?fmtDMY(r.dueDate):"",r.note]],
-    budgets:["الشهر,الفرع,عملاء مستهدفون,متوسط الفاتورة,نسبة تكلفة الطعام,ساعات العمل,أجر الساعة,مصروفات قابلة للتحكم,مصروفات ثابتة,نسبة متغير آخر,أيام الفتح,سبب الآنحراف,الإجراء التالي,مسؤول الإجراء,تاريخ الإجراء,ملاحظة",
+    budgets:["الشهر,الفرع,عملاء مستهدفون,متوسط الفاتورة,نسبة تكلفة الطعام,ساعات العمل,أجر الساعة,مصروفات قابلة للتحكم,مصروفات ثابتة,نسبة متغير آخر,أيام الفتح,سبب الانحراف,الإجراء التالي,مسؤول الإجراء,تاريخ الإجراء,ملاحظة",
       r=>[fmtMonth(r.month),r.branch,r.targetCovers,r.avgCheck,r.foodPct,r.laborHours,r.wageRate,r.controllable,r.fixed,r.otherVariablePct,r.openDays,r.varianceReason,r.nextAction,r.actionOwner,r.actionDue?fmtDMY(r.actionDue):"",r.note]],
     ops:["التاريخ,الفرع,الطلبات,عدد العملاء,ساعات العمل,خصومات,مرتجعات,المقاعد,ساعات الفتح,مغلق,ملاحظة",
       r=>[fmtDMY(r.date),r.branch,r.orders,r.covers,r.laborHours,r.discounts,r.refunds,r.seats,r.openHours,r.closed?1:0,r.note]]};
@@ -1607,7 +1607,7 @@ function weeklyExportSheet(daily,expenses,settings,branches){
   const w=weeklyScorecard(daily,expenses,settings,branches);
   return{name:"بطاقة الفروع الأسبوعية",
     headers:["بداية الأسبوع (الاثنين)","نهاية الأسبوع (الأحد)","الترتيب بهامش المساهمة","الفرع",
-      "أيام مدخلة","المبيعات","متوسط مبيعات اليوم المدخل","تغير متوسط اليوم عن الأسبوع السابق %",
+      "عدد الأيام المدخلة","المبيعات","متوسط مبيعات الأيام المدخلة","تغير متوسط اليوم عن الأسبوع السابق %",
       "التحصيل","نسبة التحصيل %","طعام %","أجور %","تكلفة الطعام والأجور","تكلفة الطعام والأجور %",
       "تغير تكلفة الطعام والأجور عن الأسبوع السابق (نقطة)","العمولات","هامش المساهمة بعد تكلفة الطعام والأجور والعمولات %",
       "صافي تقديري","هامش الصافي %","تنبيهات"],
@@ -1777,16 +1777,16 @@ function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e)
     " صف تسوية و"+state.expenses.length+" مصروف و"+(state.settlements||[]).length+" تسوية منصة و"+(state.budgets||[]).length+" موازنة و"+(state.ops||[]).length+" صف تشغيل. لا يرسل لاي خادم.";
   const badge=document.getElementById("modeBadge");
   if(badge)badge.textContent=isDemo()?"SAMPLE — بيانات تجريبية خيالية (وضع العرض)"
-    :hasData()?"بياناتك الفعلية — محفوظة محليا فقط" :"v5 — ابدأ فارغا أو حمل SAMPLE";
+    :hasData()?"بياناتك الفعلية — محفوظة محليا فقط" :"v5 — ابدأ بصفحة فارغة أو حمل بيانات SAMPLE";
   renderBanner();}
 function renderBanner(){
   const el=document.getElementById("welcomeBanner");if(!el)return;
   if(hasData()){el.innerHTML=isDemo()?
     `<div class="banner" role="note"><h2>أنت في وضع العرض — بيانات SAMPLE تجريبية خيالية</h2>
-     <p class="note">هذه الأرقام للاستكشاف فقط وليست بيانات حقيقية. لبدء الاستخدام الفعلي: امسح كل البيانات من زر «إعادة تهيئة» ثم أدخل صفوفك، أو استورد CSV. خذ نسخة JSON احتياطية قبل المسح إن أردت الاحتفاظ بها.</p></div>`:"";
+     <p class="note">هذه الأرقام للاستكشاف فقط وليست بيانات حقيقية. لبدء الاستخدام الفعلي: امسح كل البيانات من زر «إعادة تهيئة / مسح كل البيانات» ثم أدخل صفوفك، أو استورد ملف CSV. احتفظ بنسخة احتياطية بصيغة JSON قبل المسح إن أردت الاحتفاظ بها.</p></div>`:"";
     return;}
   el.innerHTML=`<div class="banner"><h2>ابدأ من الصفر — أو جرب أولا</h2>
-    <p class="note">لا توجد بيانات بعد. أدخل أول صف تسوية يومية من تبويب «التسوية اليومية»، أو استورد ملف CSV، أو حمل بيانات SAMPLE التجريبية المعلمة لاستكشاف النظام ثم امسحها وابدأ ببياناتك. راجع «دليل الاستخدام» لخطوات سير العمل الحقيقي.</p>
+    <p class="note">لا توجد بيانات بعد. أدخل أول صف تسوية يومية من تبويب «التسوية اليومية»، أو استورد ملف CSV، أو حمل بيانات SAMPLE التجريبية الموضحة بوضوح لاستكشاف النظام ثم امسحها وابدأ ببياناتك. راجع «دليل الاستخدام» لخطوات العمل الفعلية.</p>
     <div class="actions"><button class="btn" type="button" id="bannerDemo">تحميل بيانات تجريبية SAMPLE</button>
     <button class="btn ghost" type="button" id="bannerGuide">فتح دليل الاستخدام</button></div></div>`;
   const bd=document.getElementById("bannerDemo");
@@ -1796,7 +1796,7 @@ function renderBanner(){
 }
 function loadDemo(){
   if(hasData()&&
-     !confirm("تحميل بيانات SAMPLE التجريبية سيستبدل البيانات الحالية. متابعة؟ (خذ نسخة JSON أولا إن احتجتها)"))return;
+     !confirm("تحميل بيانات SAMPLE التجريبية سيستبدل البيانات الحالية. متابعة؟ (احتفظ بنسخة احتياطية بصيغة JSON أولا إن احتجتها)"))return;
   state=cloneSeed();save();initFilters();render();
 }
 const $=id=>document.getElementById(id);
@@ -1843,7 +1843,7 @@ function renderTabs(){
   $("tabs").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;render();}));
 }
 function dailyTable(rows,withActions){
-  if(!rows.length)return `<p class="note">لا توجد صفوف مطابقة للتصفية الحالية.</p>`;
+  if(!rows.length)return `<p class="note">لا توجد صفوف مطابقة لعوامل التصفية الحالية.</p>`;
   const body=rows.map(r=>{const coll=collectionsOf(r),diff=differenceOf(r);
     const chip=diff===0?`<span class="chip ok">مطابقة</span>`
       :`<span class="chip ${isSettledStatus(r.followStatus)?"warn":"bad"}">${esc(r.followStatus)}</span>${varianceFlag(r)?' <span class="chip bad">⚠ فرق كبير</span>':""}`;
@@ -1868,7 +1868,7 @@ function dailyTable(rows,withActions){
     </tbody></table></div>`;
 }
 function expenseTable(rows,withActions){
-  if(!rows.length)return `<p class="note">لا توجد مصروفات مطابقة للتصفية الحالية.</p>`;
+  if(!rows.length)return `<p class="note">لا توجد مصروفات مطابقة لعوامل التصفية الحالية.</p>`;
   const body=rows.map(r=>`<tr><td>${esc(fmtDMY(r.date))}</td><td>${esc(r.branch)}</td><td>${esc(r.category)}</td>
     <td class="num">${fmt(r.amount)}</td><td>${esc(r.note)}</td>
     ${withActions?`<td><button class="btn small ghost" data-edit-exp="${esc(r.id)}" type="button">تعديل</button>
@@ -1894,7 +1894,7 @@ function pnlTable(daily,expenses){
     ${line("مصروفات تشغيل أخرى","otherOpex")}
     ${line("صافي الربح التقديري","net","netMarginPct")}
     </tbody></table></div>
-    <p class="note">P&amp;L لفترة البيانات المصفاة حاليا (الشهر المختار). تكلفة الطعام والأجور % = (الطعام + الأجور) ÷ الإيراد. النسب بين القوسين من إيراد كل فرع.</p>`;
+    <p class="note">قائمة الأرباح والخسائر (P&L) لفترة البيانات المعروضة بعد التصفية الحالية (الشهر المختار). تكلفة الطعام والأجور % = (الطعام + الأجور) ÷ الإيراد. النسب بين القوسين من إيراد كل فرع.</p>`;
 }
 function dailyForm(){
   return `<form class="crud" id="dailyForm" aria-label="إضافة أو تعديل صف تسوية يومية">
@@ -1906,7 +1906,7 @@ function dailyForm(){
     <div class="field"><label for="dStatus">حالة متابعة الفرق</label><select id="dStatus">${FOLLOW_STATUSES.map(s=>`<option>${s}</option>`).join("")}</select></div>
     <div class="field"><label for="dNote">ملاحظة</label><input id="dNote" type="text" placeholder="ملاحظة (اختياري)"></div>
     <div class="actions"><button class="btn" type="submit">حفظ الصف</button>
-    <button class="btn ghost" type="button" id="dReset">تفريغ النموذج</button></div></form>`;
+    <button class="btn ghost" type="button" id="dReset">مسح الحقول</button></div></form>`;
 }
 function expenseForm(){
   return `<form class="crud" id="expForm" aria-label="إضافة أو تعديل مصروف">
@@ -1917,7 +1917,7 @@ function expenseForm(){
     <div class="field"><label for="eAmount">المبلغ ج.م</label><input id="eAmount" type="number" min="0" step="0.01" required value="0"></div>
     <div class="field"><label for="eNote">ملاحظة</label><input id="eNote" type="text" placeholder="ملاحظة (اختياري)"></div>
     <div class="actions"><button class="btn" type="submit">حفظ المصروف</button>
-    <button class="btn ghost" type="button" id="eReset">تفريغ النموذج</button></div></form>`;
+    <button class="btn ghost" type="button" id="eReset">مسح الحقول</button></div></form>`;
 }
 
 function rankingHTML(daily,expenses){
@@ -1929,17 +1929,17 @@ function rankingHTML(daily,expenses){
     <td>${esc(p.branch)}</td><td class="num">${fmt(p.revenue)}</td><td class="num">${fmt(p.revenueSharePct)}</td>
     <td class="num">${fmt(p.primeCostPct)}</td><td class="num">${fmt(p.net)}</td>
     <td class="num">${fmt(p.netMarginPct)}</td><td class="num">${fmt(p.difference)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note">الترتيب بهامش صافي الربح (الأعلى أولا)، وعند التعادل بصافي الربح. فرع بلا إيراد في الفترة يظهر بهامش صفر — راجع اكتمال الإدخال قبل الحكم.</p>`;
+    <p class="note">الترتيب بهامش صافي الربح (الأعلى أولا)، وعند التعادل بصافي الربح. الفرع الذي لا إيراد له في الفترة يظهر بهامش صفر — راجع اكتمال الإدخال قبل الحكم عليه.</p>`;
 }
 function periodHTML(month){
-  if(!month)return `<p class="note">اختر شهرا من عامل التصفية أعلاه لعرض مقارنة الفترة بالشهر السابق.</p>`;
+  if(!month)return `<p class="note">اختر شهرا من عوامل التصفية في الأعلى لعرض مقارنة الفترة بالشهر السابق.</p>`;
   const c=periodComparison(state.daily,state.expenses,state.settings,month);
   const line=(label,key,money)=>{const d=c.delta[key];
     const arrow=d.value>0?"▲":d.value<0?"▼":"■";
     return `<tr><td>${label}</td><td class="num">${fmt(c.previous[key])}</td>
       <td class="num">${fmt(c.current[key])}</td>
       <td class="num ${d.value===0?"":(key==="difference"||key==="commissions"?(d.value<0?"pos":"neg"):(d.value>0?"pos":"neg"))}">${arrow} ${fmt(d.value)}${d.pct==null?"":" ("+fmt(d.pct)+"%)"}</td></tr>`;};
-  return `<p class="note">مقارنة <strong>${esc(fmtMonth(c.month))}</strong> بالشهر السابق <strong>${esc(fmtMonth(c.prevMonth))}</strong> (كل الفروع، بصرف النظر عن تصفية الفرع/البحث). إن كان الشهر السابق فارغا فالنسب غير متاحة.</p>
+  return `<p class="note">مقارنة <strong>${esc(fmtMonth(c.month))}</strong> بالشهر السابق <strong>${esc(fmtMonth(c.prevMonth))}</strong> (كل الفروع، بصرف النظر عن تصفية الفرع/البحث). إذا لم توجد بيانات في الشهر السابق فلن تظهر نسب التغير.</p>
     <div class="tablebox"><table aria-label="مقارنة الفترة"><thead><tr><th>البند (ج.م)</th>
     <th class="num">${esc(fmtMonth(c.prevMonth))}</th><th class="num">${esc(fmtMonth(c.month))}</th><th class="num">التغير</th></tr></thead>
     <tbody>${line("الإيراد","revenue")}${line("إجمالي التحصيل","collections")}${line("فرق التحصيل","difference")}
@@ -1953,9 +1953,9 @@ function periodHTML(month){
 function agingHTML(daily){
   const today=new Date().toISOString().slice(0,10);
   const a=differenceAging(daily,today);
-  if(!a.count)return `<p class="note">لا توجد فروق مفتوحة (مفتوح/قيد المتابعة) في التصفية الحالية ✓</p>`;
-  return `<p class="note">إجمالي الفروق المفتوحة: <strong>${fmt(a.totalOpen)} ج.م</strong> في ${a.count} صف (حتى ${esc(a.asOf)}). الموجب نقص تحصيل يحتاج تعويضا/تحصيلا، والسالب زيادة تحتاج تفسيرا.</p>
-    <div class="tablebox"><table aria-label="أعمار الفروق المفتوحة"><thead><tr><th>عمر الفرق</th>
+  if(!a.count)return `<p class="note">لا توجد فروق مفتوحة (مفتوح / قيد المتابعة) حسب عوامل التصفية الحالية ✓</p>`;
+  return `<p class="note">إجمالي الفروق المفتوحة: <strong>${fmt(a.totalOpen)} ج.م</strong> في ${a.count} صف (حتى ${esc(a.asOf)}). الفرق الموجب يعني نقصا في التحصيل يحتاج إلى تعويض أو تحصيل، والسالب يعني زيادة تحتاج إلى تفسير.</p>
+    <div class="tablebox"><table aria-label="مدة بقاء الفروق المفتوحة"><thead><tr><th>مدة بقاء الفرق مفتوحا</th>
     <th class="num">عدد الصفوف</th><th class="num">المبلغ ج.م</th></tr></thead>
     <tbody>${a.buckets.map(b=>`<tr><td>${esc(b.label)}</td><td class="num">${b.count}</td>
     <td class="num ${b.amount>0?"neg":""}">${fmt(b.amount)}</td></tr>`).join("")}</tbody></table></div>
@@ -1979,13 +1979,13 @@ function creditForm(){
   <div class="field"><label for="crReason">سبب المطالبة</label><select id="crReason">${CREDIT_REASONS.map(x=>`<option>${x}</option>`).join("")}</select></div>
   <div class="field"><label for="crQty">الكمية</label><input id="crQty" type="number" min="0" step="0.01" required value="1"></div>
   <div class="field"><label for="crPrice">السعر المتفق عليه</label><input id="crPrice" type="number" min="0" step="0.01" required value="0"></div>
-  <div class="field"><label for="crApplied">المخصوم فعلا</label><input id="crApplied" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><label for="crAgainst">خصم من فاتورة رقم</label><input id="crAgainst"></div>
+  <div class="field"><label for="crApplied">ما تم خصمه فعلا</label><input id="crApplied" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="crAgainst">رقم الفاتورة التي خصم منها</label><input id="crAgainst"></div>
   <div class="field"><label for="crStatus">الحالة</label><select id="crStatus">${CREDIT_STATUSES.map(x=>`<option>${x}</option>`).join("")}</select></div>
   <div class="field"><label for="crOwner">مسؤول المتابعة</label><input id="crOwner"></div>
   <div class="field"><label for="crFollow">تاريخ المتابعة</label><input id="crFollow" type="date"></div>
-  <div class="field"><label for="crNote">ملاحظة ودليل</label><input id="crNote" placeholder="صورة تسليم أو توقيع أو مرجع"></div>
-  <div class="actions"><button class="btn" type="submit">حفظ المطالبة</button><button class="btn ghost" type="button" id="crReset">تفريغ</button></div></form>`;
+  <div class="field"><label for="crNote">ملاحظة أو دليل</label><input id="crNote" placeholder="صورة تسليم أو توقيع أو مرجع"></div>
+  <div class="actions"><button class="btn" type="submit">حفظ المطالبة</button><button class="btn ghost" type="button" id="crReset">مسح الحقول</button></div></form>`;
 }
 function creditsHTML(){
   const list=state.credits||[],sum=creditSummary(list);
@@ -1997,8 +1997,8 @@ function creditsHTML(){
     <td><span class="chip ${isPendingCredit(r)?"warn":"ok"}">${esc(r.status)}</span><br><span class="note">${esc(r.owner)} ${esc(fmtDMY(r.followUpDate))}</span></td>
     <td><button class="btn small ghost" data-edit-credit="${esc(r.id)}" type="button">تعديل</button>
     <button class="btn small danger" data-del-credit="${esc(r.id)}" type="button">حذف</button></td></tr>`).join("");
-  return `<section class="panel"><h2>مبالغ منتظرة من الموردين — مطالبات لا تضيع</h2>
-  <p class="note">سجل المطالبة يوم الاستلام واربطها بفاتورة المورد ومرجع التسليم والصنف والسبب. القيمة = الكمية × السعر المتفق عليه، والمنتظر = القيمة ناقص ما خصم فعلا. لا تدفع فاتورة جديدة كاملة قبل مراجعة المنتظر لنفس المورد.</p>
+  return `<section class="panel"><h2>مبالغ منتظرة من الموردين — حتى لا تضيع المطالبات</h2>
+  <p class="note">سجل المطالبة يوم الاستلام واربطها بفاتورة المورد ومرجع التسليم والصنف والسبب. القيمة = الكمية × السعر المتفق عليه، والمبلغ المنتظر = قيمة المطالبة ناقص ما تم خصمه فعلا. لا تدفع فاتورة جديدة كاملة قبل مراجعة المبلغ المنتظر لنفس المورد.</p>
   <div class="kpis">${kpi("منتظر الخصم",fmt(sum.pendingAmount)+" ج.م",sum.pendingCount+" مطالبة مفتوحة")}
   ${kpi("إجمالي المطالبات",fmt(sum.totalClaimed)+" ج.م","خصم منها "+fmt(sum.totalApplied))}
   ${kpi("متابعة متأخرة",sum.overdueFollowUp,"مطالبة فات تاريخ متابعتها")}</div>
@@ -2022,7 +2022,7 @@ function ingredientForm(){
   <div class="field"><label for="inAction">الإجراء</label><input id="inAction" placeholder="عرض بديل أو مراجعة طبق أو قبول مؤقت"></div>
   <div class="field"><label for="inStatus">الحالة</label><select id="inStatus"><option>مفتوح</option><option>تمت المراجعة</option></select></div>
   <div class="field"><label for="inNote">ملاحظة</label><input id="inNote"></div>
-  <div class="actions"><button class="btn" type="submit">حفظ السعر</button><button class="btn ghost" type="button" id="inReset">تفريغ</button></div></form>`;
+  <div class="actions"><button class="btn" type="submit">حفظ السعر</button><button class="btn ghost" type="button" id="inReset">مسح الحقول</button></div></form>`;
 }
 function ingredientsHTML(){
   const a=ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct);
@@ -2035,17 +2035,17 @@ function ingredientsHTML(){
     <td><button class="btn small ghost" data-edit-ing="${esc(r.id)}" type="button">تعديل</button>
     <button class="btn small danger" data-del-ing="${esc(r.id)}" type="button">حذف</button></td></tr>`;}).join("");
   return `<section class="panel"><h2>تنبيهات أسعار المكونات</h2>
-  <p class="note">ركز على المكونات الأعلى اثرا. التنبيه عند تغير السعر بنسبة الحد أو اكثر، والأثر الشهري = فرق السعر × الاستهلاك الشهري التقريبي. التنبيه لا يغير سعر منيو وحده: راجع بديلا أو وصفة أو سعر طبق ثم علم تمت المراجعة.</p>
+  <p class="note">ركز على المكونات الأكبر تأثيرا في التكلفة. يظهر التنبيه عند تغير السعر بنسبة الحد أو أكثر، والأثر الشهري = فرق السعر × الاستهلاك الشهري التقريبي. التنبيه لا يغير سعر قائمة الطعام من تلقاء نفسه: راجع بديلا أو وصفة أو سعر طبق، ثم ضع علامة «تمت المراجعة».</p>
   <div class="filters"><div class="field"><label for="setPriceAlert">حد تنبيه تغير السعر %</label>
   <input id="setPriceAlert" type="number" min="1" max="100" step="1" value="${state.settings.priceAlertPct||10}"></div></div>
   <div class="kpis">${kpi("تنبيهات مفتوحة",a.alertCount,a.rises+" ارتفاع و"+a.drops+" انخفاض")}
   ${kpi("أثر شهري للتنبيهات",fmt(a.monthlyImpact)+" ج.م","موجب يعني تكلفة إضافية")}</div>
   ${ingredientForm()}
-  ${a.items.length?`<div class="tablebox"><table aria-label="أسعار المكونات"><thead><tr><th>المكون</th><th>الوحدة</th><th>المورد</th><th class="num">السابق</th><th class="num">الحالي</th><th class="num">التغير</th><th class="num">استهلاك شهري</th><th class="num">أثر شهري ج.م</th><th>تحديث واجراء</th><th>الحالة</th><th>اجراءات</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">لا توجد مكونات بعد. أبدا باعلى مكونات تكلفة.</p>'}
+  ${a.items.length?`<div class="tablebox"><table aria-label="أسعار المكونات"><thead><tr><th>المكون</th><th>الوحدة</th><th>المورد</th><th class="num">السابق</th><th class="num">الحالي</th><th class="num">التغير</th><th class="num">استهلاك شهري</th><th class="num">أثر شهري ج.م</th><th>تحديث واجراء</th><th>الحالة</th><th>اجراءات</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="note">لا توجد مكونات بعد. ابدأ بالمكونات الأعلى تكلفة.</p>'}
   </section>`;
 }
 function checklistForm(){
-  return `<form class="crud" id="checkForm" aria-label="قائمة إغلاق فرع ويوم">
+  return `<form class="crud" id="checkForm" aria-label="قائمة إغلاق الفرع واليوم">
   <input type="hidden" id="clId">
   <div class="field"><label for="clDate">التاريخ</label><input id="clDate" type="date" required></div>
   <div class="field"><label for="clBranch">الفرع</label><select id="clBranch">${branches().map(b=>`<option>${esc(b)}</option>`).join("")}</select></div>
@@ -2053,9 +2053,9 @@ function checklistForm(){
   <div class="field"><label for="clCashier">توقيع الكاشير بالاسم</label><input id="clCashier"></div>
   <div class="field"><label for="clManager">توقيع المدير بالاسم</label><input id="clManager"></div>
   <div class="field"><label for="clDeposit">مرجع إيداع أو حقيبة</label><input id="clDeposit"></div>
-  <div class="field"><label for="clVariance">تفسير الفرق أن وجد</label><input id="clVariance"></div>
+  <div class="field"><label for="clVariance">تفسير الفرق إن وجد</label><input id="clVariance"></div>
   <div class="field"><label for="clNote">ملحوظة تسليم</label><input id="clNote"></div>
-  <div class="actions"><button class="btn" type="submit">حفظ الإغلاق</button><button class="btn ghost" type="button" id="clReset">تفريغ</button></div></form>`;
+  <div class="actions"><button class="btn" type="submit">حفظ الإغلاق</button><button class="btn ghost" type="button" id="clReset">مسح الحقول</button></div></form>`;
 }
 function checklistsHTML(){
   const list=(state.checklists||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -2066,8 +2066,8 @@ function checklistsHTML(){
     <td>${esc(r.cashier)} / ${esc(r.manager)}</td><td>${esc(r.depositRef)}</td><td>${esc(r.varianceNote)}<br><span class="note">${esc(r.note)}</span></td>
     <td><button class="btn small ghost" data-edit-check="${esc(r.id)}" type="button">تعديل</button>
     <button class="btn small danger" data-del-check="${esc(r.id)}" type="button">حذف</button></td></tr>`;}).join("");
-  return `<section class="panel"><h2>قائمة إغلاق فرع ويوم</h2>
-  <p class="note">لا يعد اليوم مقفلا الا باكتمال كل البنود وتوقيع الكاشير والمدير بالاسم. سجل مرجع الإيداع وتفسير اي فرق قبل مغادرة الفريق.</p>
+  return `<section class="panel"><h2>قائمة إغلاق الفرع واليوم</h2>
+  <p class="note">لا يعد اليوم مغلقا إلا بعد اكتمال كل البنود وتوقيع الكاشير والمدير بالاسم. سجل مرجع الإيداع وتفسير أي فرق قبل مغادرة الفريق.</p>
   <div class="kpis">${kpi("أيام مقفلة وموقعة",sum.closed,"من "+sum.total+" إغلاق")}
   ${kpi("إغلاقات غير مكتملة",sum.incomplete,"متوسط اكتمال "+fmt(sum.avgPct)+"%")}</div>
   ${checklistForm()}
@@ -2084,7 +2084,7 @@ function settlementForm(){
   <div class="field"><label for="stFrom">من تاريخ</label><input id="stFrom" type="date" required></div>
   <div class="field"><label for="stTo">إلى تاريخ</label><input id="stTo" type="date" required></div>
   <div class="field"><label for="stPayout">تاريخ الدفعة</label><input id="stPayout" type="date"></div>
-  <div class="field"><label for="stGross">إجمالي مؤهل ج.م</label><input id="stGross" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label for="stGross">الإجمالي قبل الخصومات ج.م</label><input id="stGross" type="number" min="0" step="0.01" required></div>
   <div class="field"><label for="stDiscount">خصم يتحمله المطعم</label><input id="stDiscount" type="number" min="0" step="0.01" value="0"></div>
   <div class="field"><label for="stPct">نسبة العمولة المتفق عليها %</label><input id="stPct" type="number" min="0" max="100" step="0.01" value="15"></div>
   <div class="field"><label for="stAds">إعلانات</label><input id="stAds" type="number" min="0" step="0.01" value="0"></div>
@@ -2098,7 +2098,7 @@ function settlementForm(){
   <div class="field"><label for="stDue">تاريخ الاستحقاق</label><input id="stDue" type="date"></div>
   <div class="field"><label for="stNote">ملاحظة</label><input id="stNote"></div>
   <div class="actions"><button class="btn" type="submit">حفظ تسوية المنصة</button>
-  <button class="btn ghost" type="button" id="stReset">تفريغ النموذج</button></div></form>`;
+  <button class="btn ghost" type="button" id="stReset">مسح الحقول</button></div></form>`;
 }
 function settlementsHTML(){
   const s=settlementSummary(state.settlements||[],state.settings.settlementTolerance);
@@ -2117,8 +2117,8 @@ function settlementsHTML(){
     <td class="num">${fmt(x.effectiveTakePct)}%</td><td class="num">${fmt(x.refundPct)}%</td>
     <td class="num">${fmt(x.openVariance)}</td></tr>`).join("");
   return `<section class="panel"><h2>تسوية دفعات منصات التوصيل وبوابات الدفع v4</h2>
-  <p class="note">المتوقع = الإجمالي المؤهل − خصم المطعم − العمولة المتفق عليها − إعلانات − مرتجعات − خصومات أخرى + إضافات. قارنه بدفعة الكشف ثم بايداع البنك، ولا تسجل صافي الدفعة كمبيعات. إدخال يدوي أو استيراد من كشفك، بلا ربط خارجي.</p>
-  <div class="kpis">${kpi("إجمالي مؤهل",fmt(s.gross)+" ج.م",s.count+" تسوية")}
+  <p class="note">المتوقع = الإجمالي قبل الخصومات − خصم المطعم − العمولة المتفق عليها − إعلانات − مرتجعات − خصومات أخرى + إضافات. قارنه بدفعة الكشف ثم بإيداع البنك، ولا تسجل صافي الدفعة كمبيعات. الإدخال يدوي أو بالاستيراد من كشفك، من دون ربط خارجي.</p>
+  <div class="kpis">${kpi("الإجمالي قبل الخصومات",fmt(s.gross)+" ج.م",s.count+" تسوية")}
   ${kpi("متوقع الدفعات",fmt(s.expected)+" ج.م","كشف "+fmt(s.statement)+" ج.م")}
   ${kpi("فروق مفتوحة",fmt(s.openVariance)+" ج.م",s.openCount+" مفتوحة · "+s.overdue+" متأخرة")}
   ${kpi("ايداعات بنك مسجلة",fmt(s.bank)+" ج.م","فرق البنك يظهر لكل صف")}</div>
@@ -2126,10 +2126,10 @@ function settlementsHTML(){
   <input id="setTolerance" type="number" min="0" step="0.01" value="${state.settings.settlementTolerance}"></div>
   ${settlementForm()}
   ${rows?`<div class="tablebox"><table aria-label="تسويات المنصات"><thead><tr><th>الفرع</th><th>المنصة</th><th>الفترة</th>
-  <th class="num">إجمالي مؤهل</th><th class="num">عمولة متوقعة</th><th class="num">متوقع</th><th class="num">كشف</th>
+  <th class="num">الإجمالي قبل الخصومات</th><th class="num">عمولة متوقعة</th><th class="num">متوقع</th><th class="num">كشف</th>
   <th class="num">فرق كشف</th><th class="num">بنك</th><th class="num">فرق بنك</th><th class="num">اقتطاع فعلي %</th>
   <th class="num">مرتجعات %</th><th class="num">أيام حتى الدفعة</th><th>حالة ومتابعة</th><th>إجراء</th></tr></thead>
-  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا تسويات بعد — ادخل أول كشف منصة أو استورد CSV v4.</p>'}
+  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا توجد تسويات بعد. أدخل أول كشف منصة أو استورده من ملف CSV.</p>'}
   ${plat?`<h3 style="margin-top:16px">مقارنة المنصات بالتكلفة الفعلية</h3><div class="tablebox"><table aria-label="مقارنة المنصات">
   <thead><tr><th>المنصة</th><th class="num">تسويات</th><th class="num">إجمالي</th><th class="num">متوقع</th>
   <th class="num">اقتطاع فعلي %</th><th class="num">مرتجعات %</th><th class="num">فروق مفتوحة</th></tr></thead>
@@ -2144,18 +2144,18 @@ function budgetForm(){
   <div class="field"><label for="bgCheck">متوسط فاتورة ج.م</label><input id="bgCheck" type="number" min="0" step="0.01" required></div>
   <div class="field"><label for="bgFoodPct">تكلفة طعام %</label><input id="bgFoodPct" type="number" min="0" max="100" step="0.1" value="31"></div>
   <div class="field"><label for="bgHours">ساعات عمل مخططة</label><input id="bgHours" type="number" min="0" step="0.5"></div>
-  <div class="field"><label for="bgWage">اجر ساعة ج.م</label><input id="bgWage" type="number" min="0" step="0.01"></div>
-  <div class="field"><label for="bgControllable">قابلة للتحكم ج.م</label><input id="bgControllable" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><label for="bgFixed">ثابتة ج.م</label><input id="bgFixed" type="number" min="0" step="0.01" value="0"></div>
-  <div class="field"><label for="bgOtherVar">متغير آخر % (تغليف وعمولات)</label><input id="bgOtherVar" type="number" min="0" max="100" step="0.1" value="5"></div>
+  <div class="field"><label for="bgWage">أجر الساعة ج.م</label><input id="bgWage" type="number" min="0" step="0.01"></div>
+  <div class="field"><label for="bgControllable">مصروفات قابلة للتحكم ج.م</label><input id="bgControllable" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="bgFixed">مصروفات ثابتة ج.م</label><input id="bgFixed" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="bgOtherVar">نسبة المصروفات المتغيرة الأخرى % (تغليف وعمولات)</label><input id="bgOtherVar" type="number" min="0" max="100" step="0.1" value="5"></div>
   <div class="field"><label for="bgOpenDays">أيام فتح</label><input id="bgOpenDays" type="number" min="1" max="31" step="1" value="30"></div>
-  <div class="field"><label for="bgReason">سبب انحراف</label><input id="bgReason"></div>
-  <div class="field"><label for="bgAction">إجراء تال واحد</label><input id="bgAction"></div>
+  <div class="field"><label for="bgReason">سبب الانحراف عن الموازنة</label><input id="bgReason"></div>
+  <div class="field"><label for="bgAction">الإجراء التالي (واحد فقط)</label><input id="bgAction"></div>
   <div class="field"><label for="bgOwner">مسؤول الإجراء</label><input id="bgOwner"></div>
   <div class="field"><label for="bgDue">تاريخ الإجراء</label><input id="bgDue" type="date"></div>
   <div class="field"><label for="bgNote">ملاحظة</label><input id="bgNote"></div>
   <div class="actions"><button class="btn" type="submit">حفظ موازنة الفرع</button>
-  <button class="btn ghost" type="button" id="bgReset">تفريغ النموذج</button></div></form>`;
+  <button class="btn ghost" type="button" id="bgReset">مسح الحقول</button></div></form>`;
 }
 function budgetsHTML(){
   const month=filters().month;
@@ -2173,14 +2173,14 @@ function budgetsHTML(){
     <td><button class="btn ghost small" type="button" data-edit-budget="${esc(r.id)}">تعديل</button>
     <button class="btn danger small" type="button" data-del-budget="${esc(r.id)}">حذف</button></td></tr>`).join("");
   return `<section class="panel"><h2>موازنة الفرع وتوقع نهاية الشهر v4</h2>
-  <p class="note">المبيعات من عملاء × متوسط فاتورة، الطعام نسبة، والأجور ساعات × اجر ساعة. التوقع يمدد متوسط أيام الإدخال الفعلية إلى أيام الشهر، فهو تنبيه مبكر لا وعد. الموازنة ثابتة للمقارنة، والتوقع يتحرك مع الإدخال.</p>
+  <p class="note">المبيعات المستهدفة = عدد العملاء × متوسط الفاتورة، وتكلفة الطعام نسبة من المبيعات، والأجور = ساعات العمل × أجر الساعة. يحسب التوقع بمتوسط الأيام المدخلة فعلا ممتدا إلى باقي أيام الشهر، فهو تنبيه مبكر وليس وعدا بالنتيجة. الموازنة ثابتة للمقارنة، والتوقع يتغير مع الإدخال.</p>
   ${budgetForm()}
   ${rows?`<div class="tablebox"><table aria-label="موازنة مقابل فعلي"><thead><tr><th>فرع وشهر</th>
   <th class="num">هدف مبيعات</th><th class="num">فعلي حتى الآن</th><th class="num">تحقق %</th>
   <th class="num">توقع شهر</th><th class="num">توقع تحقق %</th><th class="num">مطلوب يوميا لباقي الشهر</th>
   <th class="num">طعام مستهدف</th><th class="num">أجور مستهدفة</th><th class="num">هدف تكلفة الطعام والأجور %</th>
   <th class="num">ربح تشغيل مستهدف</th><th class="num">مبيعات نقطة التعادل</th><th>سبب واجراء</th><th>إجراء</th></tr></thead>
-  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا موازنة لهذا الشهر بعد — ادخل هدف فرع واحد أولا.</p>'}</section>`;
+  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا توجد موازنة لهذا الشهر بعد. أدخل أهداف فرع واحد أولا.</p>'}</section>`;
 }
 function opsForm(){
   return `<form class="crud" id="opsForm" aria-label="تشغيل يومي">
@@ -2197,7 +2197,7 @@ function opsForm(){
   <div class="field"><label><input id="opClosed" type="checkbox"> يوم مغلق</label></div>
   <div class="field"><label for="opNote">ملاحظة</label><input id="opNote"></div>
   <div class="actions"><button class="btn" type="submit">حفظ تشغيل اليوم</button>
-  <button class="btn ghost" type="button" id="opReset">تفريغ النموذج</button></div></form>`;
+  <button class="btn ghost" type="button" id="opReset">مسح الحقول</button></div></form>`;
 }
 function scorecardHTML(month){
   const cards=branchScorecard(state.ops||[],state.daily,state.expenses,state.settings,branches(),month||filters().month);
@@ -2222,23 +2222,23 @@ function opsHTML(){
     <td><button class="btn ghost small" type="button" data-edit-ops="${esc(r.id)}">تعديل</button>
     <button class="btn danger small" type="button" data-del-ops="${esc(r.id)}">حذف</button></td></tr>`).join("");
   return `<section class="panel"><h2>التشغيل اليومي وبطاقة مقارنة الفروع</h2>
-  <p class="note">عرف الطلب والعميل وساعة العمل بنفس الطريقة في كل فرع. البطاقة تقسم على الطلبات وساعات العمل والمقاعد وتخصم تكلفة قناة التوصيل، فتظهر جودة التشغيل لا حجم الفرع فقط.</p>
+  <p class="note">استخدم تعريفا واحدا للطلب والعميل وساعة العمل في كل فرع. تحسب البطاقة المؤشرات لكل طلب ولكل ساعة عمل ولكل مقعد، وتخصم تكلفة قناة التوصيل، فتظهر جودة التشغيل لا حجم الفرع فقط.</p>
   ${scorecardHTML(month)}<h3 style="margin-top:18px">إدخال تشغيل يومي</h3>${opsForm()}
   ${rows?`<div class="tablebox"><table aria-label="تشغيل يومي"><thead><tr><th>تاريخ</th><th>فرع</th>
   <th class="num">طلبات</th><th class="num">عملاء</th><th class="num">ساعات عمل</th><th class="num">خصومات</th>
   <th class="num">مرتجعات</th><th>حالة</th><th>إجراء</th></tr></thead><tbody>${rows}</tbody></table></div>`
-  :'<p class="note">لا صفوف تشغيل لهذا الشهر بعد.</p>'}</section>`;
+  :'<p class="note">لا توجد صفوف تشغيل لهذا الشهر بعد.</p>'}</section>`;
 }
 function v4HTML(){return settlementsHTML()+budgetsHTML()+opsHTML();}
 
 /* ---------- v5 weekly branch scorecard UI ---------- */
 function weeklyPct(v){return v==null?"—":fmt(v)+"%";}
 function weeklyLatestTable(w){
-  if(!w.latestWeek)return `<p class="note">لا بيانات مؤرخة بعد لبناء بطاقة أسبوعية.</p>`;
+  if(!w.latestWeek)return `<p class="note">لا توجد بيانات بتاريخ بعد لبناء البطاقة الأسبوعية.</p>`;
   const lw=w.latestWeek;
   return `<p class="note">أحدث أسبوع: <strong>${esc(fmtDMY(lw.weekStart))}</strong> إلى <strong>${esc(fmtDMY(lw.weekEnd))}</strong> (من الاثنين إلى الأحد). الترتيب بهامش المساهمة بعد تكلفة الطعام والأجور والعمولات، لا بحجم المبيعات.</p>
   <div class="tablebox"><table aria-label="ترتيب الفروع في أحدث أسبوع"><thead><tr><th>الترتيب</th><th>الفرع</th>
-  <th class="num">المبيعات</th><th class="num">متوسط مبيعات اليوم المدخل</th><th class="num">تغير المتوسط عن الأسبوع السابق %</th>
+  <th class="num">المبيعات</th><th class="num">متوسط مبيعات الأيام المدخلة</th><th class="num">تغير المتوسط عن الأسبوع السابق %</th>
   <th class="num">نسبة التحصيل %</th><th class="num">تكلفة الطعام والأجور %</th><th class="num">هامش المساهمة %</th>
   <th class="num">هامش الصافي %</th><th class="num">تنبيهات</th></tr></thead>
   <tbody>${lw.rows.map(r=>`<tr><td class="${r.rank===1?"rank1":""}">${r.rank}${r.rank===1?" ★":""}</td>
@@ -2270,13 +2270,13 @@ function weeklyChart(w){
   return `<svg class="chart" viewBox="0 0 480 230" role="img" aria-label="رسم تكلفة الطعام والأجور لكل فرع في أحدث أسبوع مع خط الحد">${bars}
   <line x1="30" x2="460" y1="${ty.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#f0a08a" stroke-width="2" stroke-dasharray="7 6"/>
   <text x="455" y="${(ty-8).toFixed(1)}" fill="#f0a08a" font-size="14" text-anchor="end">حد تكلفة الطعام والأجور ${fmt(th)}%</text></svg>
-  <p class="note">تكلفة الطعام والأجور % لكل فرع في احدث اسبوع، والخط المتقطع هو حد التنبيه القابل للتعديل أعلاه.</p>`;
+  <p class="note">تكلفة الطعام والأجور % لكل فرع في أحدث أسبوع، والخط المتقطع هو حد التنبيه القابل للتعديل في الأعلى.</p>`;
 }
 function weeklyHTML(){
   const w=weeklyScorecard(state.daily,state.expenses,state.settings,branches());
   const th=w.thresholds;
   const head=`<section class="panel"><h2>بطاقة الفروع الأسبوعية${isDemo()?" — SAMPLE":""}</h2>
-  <p class="note">الأسبوع من الاثنين إلى الأحد ويشتق من تواريخ التسوية اليومية والمصروفات المدخلة نفسها، بلا إدخال جديد. تكلفة الطعام والأجور % = (طعام + أجور مؤرخة داخل الأسبوع) ÷ مبيعات الأسبوع، وهامش المساهمة = المبيعات ناقص تكلفة الطعام والأجور والعمولات. لمعنى أسبوعي سليم ادخل الطعام والأجور أسبوعيا أو بحصة الفترة، لأن مبلغا شهريا مجمعا في يوم واحد سيشوه أسبوعه. متوسط مبيعات اليوم = المبيعات ÷ الأيام المدخلة للفرع في الأسبوع. البطاقة على كل البيانات المؤرخة بصرف النظر عن تصفية الشهر أعلاه، لأن الأسبوع قد يعبر شهرين والمقارنة بالأسبوع السابق تحتاج الأسبوعين كاملين.</p>
+  <p class="note">الأسبوع من الاثنين إلى الأحد ويبنى من تواريخ التسوية اليومية والمصروفات المدخلة نفسها، من دون إدخال جديد. تكلفة الطعام والأجور % = (تكلفة الطعام والأجور ذات التاريخ داخل الأسبوع) ÷ مبيعات الأسبوع، وهامش المساهمة = المبيعات ناقص تكلفة الطعام والأجور والعمولات. حتى تكون المقارنة الأسبوعية سليمة، أدخل تكلفة الطعام والأجور أسبوعيا أو بحصة الفترة، لأن مبلغا شهريا مجمعا في يوم واحد سيظهر كله في أسبوع ذلك اليوم ويشوه نسبته. متوسط مبيعات اليوم = المبيعات ÷ عدد الأيام المدخلة للفرع في الأسبوع. تعرض البطاقة كل البيانات ذات التاريخ بصرف النظر عن تصفية الشهر في الأعلى، لأن الأسبوع قد يعبر شهرين والمقارنة بالأسبوع السابق تحتاج الأسبوعين كاملين.</p>
   <div class="filters">
     <div class="field"><label for="setWeeklyPrime">حد تنبيه تكلفة الطعام والأجور % (أعلى منه تنبيه)</label>
     <input id="setWeeklyPrime" type="number" min="1" max="100" step="0.5" value="${th.weeklyPrimeMaxPct}"></div>
@@ -2287,7 +2287,7 @@ function weeklyHTML(){
   </div>
   <p class="note">الحدود افتراضات قابلة للتعديل وتحفظ مع اعداداتك ونسختك الاحتياطية، وليست معيارا ملزما لاي جهة.</p></section>`;
   if(!w.weeks.length)
-    return head+`<section class="panel"><p class="note">لا توجد صفوف مؤرخة بعد. ادخل تسوية يومية ومصروفات طعام واجور مؤرخة، أو حمل بيانات SAMPLE، وستبنى البطاقة تلقائيا اسبوعا بعد أسبوع.</p></section>`;
+    return head+`<section class="panel"><p class="note">لا توجد صفوف بتاريخ بعد. أدخل تسوية يومية ومصروفات طعام وأجور بتاريخ، أو حمل بيانات SAMPLE، وستبنى البطاقة تلقائيا أسبوعا بعد أسبوع.</p></section>`;
   const body=w.rows.map(r=>`<tr><td>${esc(fmtDMY(r.weekStart))}<br><span class="note">إلى ${esc(fmtDMY(r.weekEnd))}</span></td>
   <td class="${r.rank===1?"rank1":""}">${r.rank}</td><td>${esc(r.branch)}</td>
   <td class="num">${r.daysEntered}</td><td class="num">${fmt(r.sales)}</td>
@@ -2301,10 +2301,10 @@ function weeklyHTML(){
   <td>${r.alerts.length?r.alerts.map(a=>`<span class="chip bad">${esc(weeklyAlertText(a))}</span>`).join(" "):'<span class="chip ok">لا تنبيه</span>'}</td></tr>`).join("");
   return head
   +`<section class="panel"><h3>ترتيب الفروع — أحدث أسبوع</h3>${weeklyLatestTable(w)}${weeklyChart(w)}</section>`
-  +`<section class="panel"><h3>تنبيهات الآنحراف (${w.alerts.length})</h3>${weeklyAlertsHTML(w)}</section>`
+  +`<section class="panel"><h3>تنبيهات الانحراف (${w.alerts.length})</h3>${weeklyAlertsHTML(w)}</section>`
   +`<section class="panel"><h3>كل الأسابيع والفروع</h3>
   <div class="tablebox"><table aria-label="بطاقة فروع أسبوعية لكل الأسابيع"><thead><tr><th>الأسبوع</th><th>الترتيب</th><th>الفرع</th>
-  <th class="num">أيام مدخلة</th><th class="num">المبيعات</th><th class="num">متوسط مبيعات اليوم</th>
+  <th class="num">عدد الأيام المدخلة</th><th class="num">المبيعات</th><th class="num">متوسط مبيعات اليوم</th>
   <th class="num">تغير المتوسط %</th><th class="num">نسبة التحصيل %</th><th class="num">طعام %</th>
   <th class="num">أجور %</th><th class="num">تكلفة الطعام والأجور %</th><th class="num">تغير تكلفة الطعام والأجور (نقطة)</th>
   <th class="num">هامش المساهمة %</th><th class="num">هامش الصافي %</th><th>تنبيهات</th></tr></thead>
@@ -2314,53 +2314,53 @@ function weeklyHTML(){
 function weeklySummaryHTML(){
   const w=weeklyScorecard(state.daily,state.expenses,state.settings,branches());
   return `<section class="panel"><h3>بطاقة الفروع الأسبوعية — أحدث أسبوع وتنبيهات</h3>
-  ${weeklyLatestTable(w)}<h4>تنبيهات الآنحراف (${w.alerts.length})</h4>${weeklyAlertsHTML(w)}</section>`;
+  ${weeklyLatestTable(w)}<h4>تنبيهات الانحراف (${w.alerts.length})</h4>${weeklyAlertsHTML(w)}</section>`;
 }
 
 function guideHTML(){
-  return `<section class="panel guide"><h2>دليل الاستخدام — سير العمل الحقيقي خطوة بخطوة</h2>
-  <p class="note">هذا النظام أداة تسوية وتقارير محلية في متصفحك: لا حسابات، لا خادم، لا إرسال بيانات. احفظ نسخة JSON احتياطية بانتظام لأن مسح بيانات المتصفح يمسح البيانات المحلية.</p>
+  return `<section class="panel guide"><h2>دليل الاستخدام — خطوات العمل الفعلية خطوة بخطوة</h2>
+  <p class="note">هذا النظام أداة تسوية وتقارير تعمل محليا في متصفحك: لا يحتاج إلى حساب، ولا يرسل بياناتك إلى أي خادم. احتفظ بنسخة احتياطية بصيغة JSON بانتظام، لأن مسح بيانات المتصفح يمسح البيانات المحلية.</p>
   <h3>١) الإعداد مرة واحدة</h3><ol>
-    <li>إن كنت تستكشف: اضغط «تحميل بيانات تجريبية SAMPLE» وتجول في التبويبات، ثم «إعادة تهيئة / مسح كل البيانات» للبدء نظيفا.</li>
-    <li>سم الفروع بأسمائها الفعلية في نموذج إعادة التسمية أسفل هذا الدليل (تحدث الصفوف الحالية تلقائيا).</li>
-    <li>من تبويب «العمولات» عدل نسب بوابة الدفع والتوصيل حسب اتفاقك الفعلي — النسب الافتراضية افتراضات عرض فقط.</li></ol>
+    <li>إن كنت تستكشف النظام: اضغط «تحميل بيانات تجريبية SAMPLE» وتجول في التبويبات، ثم «إعادة تهيئة / مسح كل البيانات» للبدء من الصفر.</li>
+    <li>اكتب أسماء الفروع الفعلية في نموذج إعادة التسمية أسفل هذا الدليل (ستتحدث الصفوف الحالية تلقائيا).</li>
+    <li>من تبويب «العمولات» عدل نسب بوابة الدفع والتوصيل حسب اتفاقك الفعلي — النسب الافتراضية افتراضات للعرض فقط وليست أسعارا مؤكدة.</li></ol>
   <h3>٢) كل يوم (لكل فرع)</h3><ol>
-    <li>من تبويب «التسوية اليومية» أدخل صفا واحدا لكل فرع/يوم: المبيعات، ثم التحصيل بكل وسيلة (نقدي/بطاقات/بوابة دفع/توصيل).</li>
-    <li>الفرق يحسب تلقائيا (المبيعات − التحصيل). إن ظهر تنبيه «فرق كبير» أو تكرار فرع+تاريخ، راجع قبل الحفظ.</li>
+    <li>من تبويب «التسوية اليومية» أدخل صفا واحدا لكل فرع في كل يوم: المبيعات، ثم التحصيل بكل وسيلة (نقدي/بطاقات/بوابة دفع/توصيل).</li>
+    <li>يحسب الفرق تلقائيا (المبيعات − التحصيل). إن ظهر تنبيه «فرق كبير» أو تكرار نفس الفرع والتاريخ، راجع الصف قبل الحفظ.</li>
     <li>إن وجد فرق، اترك حالته «مفتوح — بانتظار التسوية» واكتب ملاحظة واضحة (من المسؤول؟ ما السبب المحتمل؟).</li></ol>
   <h3>٣) في اليوم التالي</h3><ol>
-    <li>افتح تبويب «فروق النقدية»: راجع أعمار الفروق المفتوحة، الأقدم أولا.</li>
-    <li>عند تعويض الفرق أو تحصيله أو تفسيره، غير حالته إلى «تمت التسوية» — يبقى في السجل ولا يظهر كمفتوح.</li></ol>
+    <li>افتح تبويب «فروق النقدية»: راجع مدة بقاء الفروق المفتوحة، الأقدم أولا.</li>
+    <li>عند تعويض الفرق أو تحصيله أو تفسيره، غير حالته إلى «تمت التسوية» — سيبقى في السجل ولن يظهر مفتوحا.</li></ol>
   <h3>٤) المصروفات خلال الشهر</h3><ol>
-    <li>سجل المصروفات من تبويب «المصروفات» بالفرع والتصنيف. تكلفة الطعام والأجور تدخل تكلفة الطعام والأجور، والباقي مصروفات تشغيل أخرى.</li>
-    <li>الإيجار والمصروفات الدورية: سجل حصة الفترة فقط حتى لا يتضخم شهر واحد.</li></ol>
+    <li>سجل المصروفات من تبويب «المصروفات» بالفرع والتصنيف. تصنيفا تكلفة الطعام والأجور يدخلان ضمن تكلفة الطعام والأجور، والباقي مصروفات تشغيل أخرى.</li>
+    <li>الإيجار والمصروفات الدورية: سجل حصة الفترة فقط حتى لا تتضخم مصروفات شهر واحد.</li></ol>
   <h3>٥) نهاية الشهر</h3><ol>
-    <li>اختر الشهر من عامل التصفية، وراجع «P&amp;L الفروع» و«مقارنة الفروع» (الترتيب بالهامش + مقارنة الشهر السابق).</li>
-    <li>تأكد أن «الفحوصات الصفرية» كلها 0.00 ✓ وأن لا فروق مفتوحة قديمة بلا تفسير.</li>
-    <li>افتح «التقرير الشهري» واطبعه أو صدره Excel (.xls)، ثم خذ نسخة JSON احتياطية واحفظها خارج المتصفح.</li></ol>
+    <li>اختر الشهر من عوامل التصفية، وراجع «الأرباح والخسائر للفروع» و«مقارنة الفروع» (الترتيب بالهامش ومقارنة الشهر السابق).</li>
+    <li>تأكد أن «فحوصات الفروق الصفرية» كلها 0.00 ✓ وأنه لا توجد فروق مفتوحة قديمة بلا تفسير.</li>
+    <li>افتح «التقرير الشهري» واطبعه أو صدره إلى ملف Excel (.xls)، ثم احتفظ بنسخة احتياطية بصيغة JSON خارج المتصفح.</li></ol>
   <h3>٦) الاستيراد والتصدير</h3><ul>
-    <li><strong>التواريخ:</strong> بتظهر في كل الشاشات والطباعة وملفات Excel وCSV بصيغة يوم/شهر/سنة، مثال 05/12/2026. الاستيراد يقبل نفس الصيغة، ويقبل كمان 2026-12-05 وخلية تاريخ جاهزة من Excel. العناوين في ملف الاستيراد ممكن تكون عربي أو إنجليزي.</li>
-    <li>ملف التسوية اليومية (CSV أو Excel) أعمدته: التاريخ، الفرع، المبيعات، نقدي، بطاقات، بوابة الدفع، التوصيل، حالة المتابعة، ملاحظة. العناوين الإنجليزية القديمة (date, branch, sales...) مقبولة كمان.</li>
+    <li><strong>التواريخ:</strong> تظهر في كل الشاشات والطباعة وملفات Excel وCSV بصيغة يوم/شهر/سنة، مثل 05/12/2026. الاستيراد يقبل نفس الصيغة، ويقبل أيضا صيغة السنة أولا وخلية تاريخ جاهزة من Excel. عناوين الأعمدة في ملف الاستيراد يمكن أن تكون بالعربية أو الإنجليزية.</li>
+    <li>ملف التسوية اليومية (CSV أو Excel) أعمدته: التاريخ، الفرع، المبيعات، نقدي، بطاقات، بوابة الدفع، التوصيل، حالة المتابعة، ملاحظة. العناوين الإنجليزية القديمة مقبولة أيضا.</li>
     <li>ملف المصروفات أعمدته: التاريخ، الفرع، التصنيف، المبلغ، ملاحظة.</li>
-    <li>عند الاستيراد تظهر معاينة بالأخطاء والتحذيرات أولا؛ لا يستورد شيء قبل تأكيدك (إضافة للموجود أو استبدال).</li>
-    <li>النسخة الاحتياطية JSON تشمل كل البيانات والإعدادات وأسماء الفروع؛ الاستعادة تتحقق منها قبل الاستبدال.</li></ul>
+    <li>عند الاستيراد تظهر معاينة بالأخطاء والتحذيرات أولا؛ لن يتم استيراد أي شيء قبل تأكيدك (إضافة إلى الموجود أو استبداله).</li>
+    <li>النسخة الاحتياطية بصيغة JSON تشمل كل البيانات والإعدادات وأسماء الفروع؛ وعند الاستعادة يتم التحقق منها قبل استبدال البيانات الحالية.</li></ul>
   <h3>٧) الرقابة اليومية</h3><ul>
-    <li>مبالغ منتظرة من الموردين: سجل نقص أو تالف أو سعر أعلى من المتفق يوم الاستلام، برقم فاتورة ومرجع تسليم ومسؤول وتاريخ متابعة، وحدث المخصوم ورقم فاتورة الخصم حتى لا يدفع كاملا مرتين.</li>
-    <li>أسعار مكونات: حدث أعلى مكونات تكلفة أسبوعيا من فواتير المورد، وراجع التنبيهات عند حد النسبة والأثر الشهري قبل تغيير وصفة أو سعر طبق.</li>
-    <li>إغلاق فرع ويوم: اكمل البنود الثمانية ووقع كاشير ومدير وسجل مرجع إيداع وتفسير فرق في نفس الليلة.</li></ul>
+    <li>مبالغ منتظرة من الموردين: سجل النقص أو التالف أو السعر الأعلى من المتفق عليه يوم الاستلام، مع رقم الفاتورة ومرجع التسليم والمسؤول وتاريخ المتابعة، وحدث ما تم خصمه ورقم فاتورة الخصم حتى لا تدفع القيمة كاملة مرتين.</li>
+    <li>أسعار المكونات: حدث أسعار المكونات الأعلى تكلفة أسبوعيا من فواتير المورد، وراجع التنبيهات عند حد النسبة والأثر الشهري قبل تغيير وصفة أو سعر طبق.</li>
+    <li>إغلاق الفرع واليوم: أكمل البنود الثمانية، ووقع الكاشير والمدير بالاسم، وسجل مرجع الإيداع وتفسير أي فرق في الليلة نفسها.</li></ul>
   <h3>٨) تسويات وموازنة وبطاقة مقارنة الفروع</h3><ul>
-    <li>تسوية منصة: ادخل لكل فرع ومنصة وفترة الإجمالي المؤهل وخصم المطعم ونسبة العمولة المتفق عليها والإعلانات والمرتجعات والخصومات الأخرى والإضافات، ثم دفعة الكشف وايداع البنك. المتوقع لا يساوي المبيعات، وفرق الكشف وفرق البنك يظهران منفصلين مع مسؤول وتاريخ استحقاق.</li>
-    <li>موازنة فرع: المبيعات المستهدفة من عدد العملاء × متوسط الفاتورة، تكلفة الطعام نسبة من المبيعات، والأجور من ساعات مخططة × اجر الساعة. راجع الفعلي والتوقع حسب أيام الإدخال والمطلوب يوميا في باقي الشهر، واكتب سبب الآنحراف واجراء واحدا بمسؤول وتاريخ.</li>
-    <li>تشغيل يومي: طلبات وعملاء وساعات عمل فعلية وخصومات ومرتجعات ومقاعد وساعات فتح. البطاقة تقارن متوسط الفاتورة ومبيعات ساعة العمل وحصة التوصيل والمتبقي بعد تكلفة الطعام والأجور والعمولات، فلا يفوز الفرع الأكبر لمجرد حجمه.</li>
-    <li>نقطة التعادل تقدير: عبء ثابت يشمل الأجور المخططة والمصروفات القابلة للتحكم والثابتة، مقسوما على نسبة المساهمة بعد تكلفة الطعام والمتغير الآخر. راجع الافتراضات قبل اي قرار.</li>
-    <li>استيراد تسويات المنصات أو الموازنة أو التشغيل اليومي من الزر أعلى الصفحة: النظام يتعرف على نوع الملف من عناوينه، وستظهر معاينة بالأخطاء المرقمة قبل الحفظ. التصدير يخرج 3 ملفات CSV منفصلة بعناوين عربية وتواريخ يوم/شهر/سنة.</li></ul>
+    <li>تسوية منصة: أدخل لكل فرع ومنصة وفترة الإجمالي قبل الخصومات وخصم المطعم ونسبة العمولة المتفق عليها والإعلانات والمرتجعات والخصومات الأخرى والإضافات، ثم دفعة الكشف وإيداع البنك. المبلغ المتوقع لا يساوي المبيعات، وفرق الكشف وفرق البنك يظهران منفصلين مع مسؤول المتابعة وتاريخ الاستحقاق.</li>
+    <li>موازنة فرع: المبيعات المستهدفة من عدد العملاء × متوسط الفاتورة، وتكلفة الطعام نسبة من المبيعات، والأجور من الساعات المخططة × أجر الساعة. راجع الفعلي والتوقع حسب أيام الإدخال والمطلوب يوميا في باقي الشهر، واكتب سبب الانحراف وإجراء واحدا مع المسؤول والتاريخ.</li>
+    <li>تشغيل يومي: طلبات وعملاء وساعات عمل فعلية وخصومات ومرتجعات ومقاعد وساعات فتح. تقارن البطاقة متوسط الفاتورة ومبيعات ساعة العمل وحصة التوصيل والمتبقي بعد تكلفة الطعام والأجور والعمولات، فلا يتفوق الفرع الأكبر لمجرد حجمه.</li>
+    <li>نقطة التعادل تقدير تقريبي: مجموع التكاليف الثابتة (الأجور المخططة والمصروفات القابلة للتحكم والثابتة) مقسوما على نسبة المساهمة بعد تكلفة الطعام والمصروفات المتغيرة الأخرى. راجع الافتراضات قبل أي قرار.</li>
+    <li>استيراد تسويات المنصات أو الموازنة أو التشغيل اليومي من الزر في أعلى الصفحة: يتعرف النظام على نوع الملف من عناوينه، وستظهر معاينة بالأخطاء المرقمة قبل الحفظ. التصدير يخرج 3 ملفات CSV منفصلة بعناوين عربية وتواريخ بصيغة يوم/شهر/سنة.</li></ul>
   <h3>٩) بطاقة الفروع الأسبوعية</h3><ul>
-    <li>الأسبوع من الاثنين إلى الأحد ويبنى من تواريخ التسوية اليومية والمصروفات نفسها، فلا إدخال إضافي. راجع كل أسبوع: مبيعات ومتوسط مبيعات اليوم المدخل ونسبة تحصيل وطعام واجور وتكلفة الطعام والأجور وهامش مساهمة بعد تكلفة الطعام والأجور والعمولات وهامش صافي.</li>
-    <li>ادخل تكلفة الطعام والأجور أسبوعيا أو بحصة الفترة، لأن مبلغا شهريا مجمعا مؤرخا في يوم واحد سيظهر كله في أسبوع ذلك اليوم ويشوه نسبته. الإيجار وباقي المصروفات تدخل هامش الصافي في أسبوع تاريخها.</li>
-    <li>عدل حدود التنبيه الثلاثة في تبويب البطاقة الأسبوعية بما يناسب فروعك: تكلفة الطعام والأجور أعلى من حد، نسبة تحصيل أقل من حد، وانخفاض متوسط مبيعات اليوم عن الأسبوع السابق باكثر من حد. الترتيب بهامش المساهمة لا بحجم المبيعات.</li>
-    <li>المقارنة بالأسبوع السابق التقويمي مباشرة، فان غاب أسبوع كامل من الإدخال لا تقارن البطاقة باسبوع ابعد منه. تصدير التقرير الشهري Excel يضم شيت البطاقة الأسبوعية بكل الأسابيع وتنبيهاتها.</li></ul>
+    <li>الأسبوع من الاثنين إلى الأحد ويبنى من تواريخ التسوية اليومية والمصروفات نفسها، فلا حاجة إلى إدخال إضافي. راجع كل أسبوع: المبيعات ومتوسط مبيعات الأيام المدخلة ونسبة التحصيل وتكلفة الطعام والأجور وهامش المساهمة بعد تكلفة الطعام والأجور والعمولات وهامش صافي الربح.</li>
+    <li>أدخل تكلفة الطعام والأجور أسبوعيا أو بحصة الفترة، لأن مبلغا شهريا مجمعا بتاريخ يوم واحد سيظهر كله في أسبوع ذلك اليوم ويشوه نسبته. الإيجار وباقي المصروفات تدخل في هامش صافي الربح في أسبوع تاريخها.</li>
+    <li>عدل حدود التنبيه الثلاثة في تبويب البطاقة الأسبوعية بما يناسب فروعك: تكلفة الطعام والأجور أعلى من حد معين، أو نسبة التحصيل أقل من حد معين، أو انخفاض متوسط مبيعات اليوم عن الأسبوع السابق بأكثر من حد معين. الترتيب بهامش المساهمة لا بحجم المبيعات.</li>
+    <li>المقارنة تكون بالأسبوع السابق في التقويم مباشرة، فإن غاب أسبوع كامل من الإدخال فلن تقارن البطاقة بأسبوع أبعد منه. تصدير التقرير الشهري إلى Excel يضم ورقة البطاقة الأسبوعية بكل الأسابيع وتنبيهاتها.</li></ul>
   <h3>حدود صريحة</h3>
-  <p class="note">أداة تسوية وتقارير تقديرية، ليست نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي كامل أو مكتب ضرائب، ولا تعد إقرارات. الصافي تقديري لأنه يعتمد على اكتمال إدخالك ونسب العمولات التي تدخلها.</p>
+  <p class="note">أداة تسوية وتقارير تقديرية، ليست نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي كامل أو مكتب ضرائب، ولا تعد إقرارات ضريبية. صافي الربح تقديري لأنه يعتمد على اكتمال إدخالك ونسب العمولات التي تدخلها.</p>
   <h3>إعادة تسمية الفروع</h3>
   <form class="crud" id="branchForm" aria-label="إعادة تسمية الفروع">
     ${branches().map((b,i)=>`<div class="field"><label for="br${i}">الفرع ${i+1}</label>
@@ -2372,7 +2372,7 @@ function reportHTML(daily,expenses,month){
   const total=pnlFor("",daily,expenses,state.settings);
   const comm=commissionsOf(daily,state.settings);
   return `<section class="panel"><h2>التقرير الشهري — ${esc(month?fmtMonth(month):"كل الفترات")}${isDemo()?" (SAMPLE تجريبي)":""}</h2>
-    <p class="note">تقرير نظيف للطباعة من البيانات المصفاة حاليا (فرع/شهر/بحث). المبالغ بالجنيه المصري، والصافي تقديري.</p>
+    <p class="note">تقرير جاهز للطباعة من البيانات المعروضة بعد التصفية الحالية (الفرع / الشهر / البحث). المبالغ بالجنيه المصري، وصافي الربح تقديري.</p>
     <div class="kpis">
     ${kpi("إجمالي المبيعات",fmt(total.revenue)+" ج.م",daily.length+" صف تسوية")}
     ${kpi("إجمالي التحصيل",fmt(total.collections)+" ج.م","فرق التحصيل "+fmt(total.difference)+" ج.م")}
@@ -2382,17 +2382,17 @@ function reportHTML(daily,expenses,month){
     </div>
     <div class="actions no-print"><button class="btn" type="button" id="btnPrintReport">طباعة هذا التقرير</button>
     <button class="btn ghost" type="button" id="btnReportXls">تصدير التقرير Excel (.xls)</button></div></section>
-    <section class="panel"><h3>P&amp;L الفروع</h3>${pnlTable(daily,expenses)}</section>
+    <section class="panel"><h3>الأرباح والخسائر للفروع</h3>${pnlTable(daily,expenses)}</section>
     <section class="panel"><h3>ترتيب الفروع بالهامش</h3>${rankingHTML(daily,expenses)}</section>
     <section class="panel"><h3>مقارنة الفترة بالشهر السابق</h3>${periodHTML(month)}</section>
-    <section class="panel"><h3>الفروق المفتوحة وأعمارها</h3>${agingHTML(daily)}</section>
-    <section class="panel"><h3>رقابة v3: ائتمان مورد واسعار واغلاق يوم</h3>
+    <section class="panel"><h3>الفروق المفتوحة ومدة بقائها</h3>${agingHTML(daily)}</section>
+    <section class="panel"><h3>رقابة v3: مبالغ منتظرة من الموردين وأسعار المكونات وإغلاق اليوم</h3>
     <p class="note">مبالغ منتظرة من الموردين ${fmt(creditSummary(state.credits||[]).pendingAmount)} ج.م في ${creditSummary(state.credits||[]).pendingCount} مطالبة، تنبيهات أسعار مفتوحة ${ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).alertCount} بأثر شهري ${fmt(ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).monthlyImpact)} ج.م، واغلاقات يوم غير مكتملة ${checklistSummary(state.checklists||[]).incomplete}.</p></section>
     <section class="panel"><h3>v4: تسويات منصات وموازنة وبطاقة فروع</h3>
     <p class="note">تسويات مفتوحة ${settlementSummary(state.settlements||[],state.settings.settlementTolerance).openCount} بفروق كشف ${fmt(settlementSummary(state.settlements||[],state.settings.settlementTolerance).openVariance)} ج.م، وموازنات فروع ${(state.budgets||[]).length} بهدف مبيعات ${fmt((state.budgets||[]).reduce((a,r)=>a+budgetCalc(r).targetSales,0))} ج.م، وصفوف تشغيل ${(state.ops||[]).length}.</p>
     ${scorecardHTML(month)}</section>
     ${weeklySummaryHTML()}
-    <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
+    <section class="panel"><h3>فحوصات الفروق الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
 }
 
 function render(){
@@ -2427,7 +2427,7 @@ function render(){
       ${openDiffs.length?dailyTable(openDiffs,false):'<p class="note">لا توجد فروق مفتوحة في التصفية الحالية ✓</p>'}</section>
       <section class="panel"><h3>ترتيب الفروع بالهامش</h3>${rankingHTML(daily,expenses)}</section>
       <section class="panel"><h3>مقارنة الفترة بالشهر السابق</h3>${periodHTML(filters().month)}</section>
-      <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
+      <section class="panel"><h3>فحوصات الفروق الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
   }else if(activeTab==="daily"){
     html=`<section class="panel"><h2>التسوية اليومية: المبيعات مقابل التحصيل</h2>
       <p class="note">الفرق = المبيعات − إجمالي التحصيل. الموجب نقص تحصيل، والسالب زيادة. أضف أو عدل أو احذف صفوفا — تتحدث كل المؤشرات فورا.</p>
@@ -2438,7 +2438,7 @@ function render(){
       <td class="num">${fmt(c.deliveryBase)}</td><td class="num">${fmt(c.deliveryCommission)}</td>
       <td class="num"><strong>${fmt(c.total)}</strong></td></tr>`;}).join("");
     html=`<section class="panel"><h2>عمولات بوابة الدفع والتوصيل — افتراضات قابلة للتعديل</h2>
-      <p class="note">النسب التالية افتراضات SAMPLE للعرض فقط وليست أسعارا مؤكدة لأي بوابة دفع أو منصة توصيل. عدلها بما يناسب اتفاقك الفعلي.</p>
+      <p class="note">النسب التالية افتراضات SAMPLE للعرض فقط وليست أسعارا مؤكدة لأي بوابة دفع أو منصة توصيل. عدلها بما يناسب اتفاقك الفعلي مع كل جهة.</p>
       <div class="filters">
         <div class="field"><label for="setGateway">عمولة بوابة الدفع %</label>
         <input id="setGateway" type="number" min="0" max="100" step="0.1" value="${state.settings.gatewayPct}"></div>
@@ -2446,16 +2446,16 @@ function render(){
         <input id="setDelivery" type="number" min="0" max="100" step="0.5" value="${state.settings.deliveryPct}"></div>
       </div>
       <div class="tablebox"><table aria-label="جدول العمولات"><thead><tr><th>الفرع</th>
-      <th class="num">أساس بوابة الدفع</th><th class="num">عمولة البوابة</th>
-      <th class="num">أساس التوصيل</th><th class="num">عمولة التوصيل</th><th class="num">الإجمالي</th></tr></thead>
+      <th class="num">أساس حساب عمولة البوابة</th><th class="num">عمولة البوابة</th>
+      <th class="num">أساس حساب عمولة التوصيل</th><th class="num">عمولة التوصيل</th><th class="num">الإجمالي</th></tr></thead>
       <tbody>${rows}<tr class="total"><td>الإجمالي</td><td class="num">${fmt(comm.gatewayBase)}</td>
       <td class="num">${fmt(comm.gatewayCommission)}</td><td class="num">${fmt(comm.deliveryBase)}</td>
       <td class="num">${fmt(comm.deliveryCommission)}</td><td class="num">${fmt(comm.total)}</td></tr></tbody></table></div></section>`;
   }else if(activeTab==="differences"){
     const diffs=daily.filter(r=>differenceOf(r)!==0);
     html=`<section class="panel"><h2>سجل فروق النقدية ومتابعة اليوم التالي</h2>
-      <p class="note">كل فرق غير صفري يظهر هنا. غير حالة المتابعة عند تسويته في اليوم التالي (تعويض/تحصيل/مراجعة) — تبقى الحالة محفوظة محليا.</p>
-      <h3>أعمار الفروق المفتوحة</h3>${agingHTML(daily)}
+      <p class="note">كل فرق لا يساوي صفرا يظهر هنا. حدث حالة المتابعة عند تسويته في اليوم التالي (تعويض / تحصيل / مراجعة) — وتبقى الحالة محفوظة محليا.</p>
+      <h3>مدة بقاء الفروق المفتوحة</h3>${agingHTML(daily)}
       <h3 style="margin-top:16px">كل الفروق وحالاتها</h3>
       ${diffs.length?`<div class="tablebox"><table aria-label="سجل فروق النقدية"><thead><tr><th>التاريخ</th><th>الفرع</th>
       <th class="num">المبيعات</th><th class="num">التحصيل</th><th class="num">الفرق</th><th>النوع</th><th>حالة المتابعة</th></tr></thead><tbody>
@@ -2465,14 +2465,14 @@ function render(){
         <td><label class="sr" for="st-${esc(r.id)}">حالة متابعة ${esc(fmtDMY(r.date))} ${esc(r.branch)}</label>
         <select id="st-${esc(r.id)}" data-status="${esc(r.id)}">${FOLLOW_STATUSES.map(s=>
           `<option ${s===r.followStatus?"selected":""}>${s}</option>`).join("")}</select></td></tr>`;}).join("")}
-      </tbody></table></div>`:'<p class="note">لا توجد فروق في التصفية الحالية ✓</p>'}</section>`;
+      </tbody></table></div>`:'<p class="note">لا توجد فروق حسب عوامل التصفية الحالية ✓</p>'}</section>`;
   }else if(activeTab==="expenses"){
     html=`<section class="panel"><h2>المصروفات حسب الفرع والتصنيف</h2>
-      <p class="note">تكلفة الطعام والأجور تدخل في تكلفة الطعام والأجور، وباقي التصنيفات مصروفات تشغيل أخرى في P&amp;L.</p>
+      <p class="note">تصنيفا تكلفة الطعام والأجور يدخلان ضمن تكلفة الطعام والأجور، وباقي التصنيفات مصروفات تشغيل أخرى في قائمة الأرباح والخسائر.</p>
       ${expenseForm()}${expenseTable(expenses,true)}</section>`;
   }else if(activeTab==="pnl"){
-    html=`<section class="panel"><h2>P&amp;L الشهري لكل فرع + المجمع</h2>${pnlTable(daily,expenses)}</section>
-      <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
+    html=`<section class="panel"><h2>الأرباح والخسائر الشهرية (P&L) لكل فرع وللفروع مجمعة</h2>${pnlTable(daily,expenses)}</section>
+      <section class="panel"><h3>فحوصات الفروق الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
   }else if(activeTab==="compare"){
     const rows=branches().map(b=>pnlFor(b,daily,expenses,state.settings));
     const best=[...rows].sort((a,b)=>b.netMarginPct-a.netMarginPct)[0];
@@ -2486,7 +2486,7 @@ function render(){
         <td class="num">${fmt(p.primeCostPct)}</td><td class="num">${fmt(p.commissions)}</td>
         <td class="num">${fmt(p.net)}</td><td class="num">${fmt(p.netMarginPct)}</td>
         <td class="num">${fmt(p.difference)}</td></tr>`).join("")}</tbody></table></div>
-      <p class="note">المقارنة على البيانات المصفاة حاليا — غير الفرع/الشهر/البحث أعلاه وتتحدث كل الجداول والرسوم معا.</p></section>
+      <p class="note">المقارنة على البيانات المعروضة بعد التصفية الحالية — غير الفرع أو الشهر أو البحث في الأعلى وستتحدث كل الجداول والرسوم معا.</p></section>
       <section class="panel"><h3>ترتيب الفروع بالهامش</h3>${rankingHTML(daily,expenses)}</section>
       <section class="panel"><h3>مقارنة الفترة بالشهر السابق</h3>${periodHTML(filters().month)}</section>`;
   }else if(activeTab==="control"){
@@ -2500,7 +2500,7 @@ function render(){
   }else if(activeTab==="guide"){
     html=guideHTML();
   }else if(activeTab==="checks"){
-    html=`<section class="panel"><h2>فحص الفروق — لازم يطلع صفر</h2>
+    html=`<section class="panel"><h2>فحص الفروق — يجب أن تكون النتيجة صفرا</h2>
       <p class="note">كل فحص يجب أن يساوي 0.00. إذا ظهر ⚠ فهناك صف ناقص أو تعديل غير مكتمل يحتاج مراجعة قبل اعتماد الأرقام.</p>
       ${checksHTML(daily,expenses)}</section>`;
   }
@@ -2580,7 +2580,7 @@ function bindDynamic(){
     f.addEventListener("submit",e=>{e.preventDefault();const row=build();
       const v=validate(row);
       if(v.errors.length){alert("لا يمكن الحفظ:\n"+v.errors.join("\n"));return;}
-      if(v.warnings.length&&!confirm("تنبيهات قبل الحفظ:\n"+v.warnings.join("\n")+"\n\nحفظ على اي حال؟"))return;
+      if(v.warnings.length&&!confirm("تنبيهات قبل الحفظ:\n"+v.warnings.join("\n")+"\n\nهل تريد الحفظ على أي حال؟"))return;
       if(!Array.isArray(state[listKey]))state[listKey]=[];
       const i=state[listKey].findIndex(x=>x.id===row.id);
       if(i>=0)state[listKey][i]=row;else state[listKey].push(row);
@@ -2734,7 +2734,7 @@ function exportReportXls(){
      rows:ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).items.map(r=>[r.name,r.unit,r.supplier,r.prevPrice,r.currPrice,r.pct,r.monthlyQty,r.monthlyImpact,r.updatedDate,r.owner,r.action,r.status])},
     {name:"إغلاق فرع ويوم",headers:["التاريخ","الفرع","اكتمال %","مقفل وموقع","الناقص","كاشير","مدير","مرجع إيداع","تفسير فرق","تسليم"],
      rows:(state.checklists||[]).map(r=>{const pr=checklistProgress(r);return[r.date,r.branch,pr.pct,pr.canClose?"نعم":"لا",pr.missing.join("، "),r.cashier,r.manager,r.depositRef,r.varianceNote,r.note];})},
-    {name:"تسويات منصات التوصيل",headers:["فرع","منصة","من","إلى","إجمالي مؤهل","عمولة متوقعة","متوقع","كشف","فرق كشف","بنك","فرق بنك","اقتطاع فعلي %","مرتجعات %","حالة","مسؤول","استحقاق"],
+    {name:"تسويات منصات التوصيل",headers:["فرع","منصة","من","إلى","الإجمالي قبل الخصومات","عمولة متوقعة","متوقع","كشف","فرق كشف","بنك","فرق بنك","اقتطاع فعلي %","مرتجعات %","حالة","مسؤول","استحقاق"],
      rows:settlementSummary(state.settlements||[],state.settings.settlementTolerance).items.map(r=>[r.branch,r.platform,r.periodFrom,r.periodTo,r.gross,r.commission,r.expected,r.statement,r.statementVariance,r.bank,r.bankVariance,r.effectiveTakePct,r.refundPct,r.status,r.owner,r.dueDate])},
     {name:"الموازنة والتوقع",headers:["شهر","فرع","هدف مبيعات","فعلي","تحقق %","توقع شهر","مطلوب يوميا","طعام هدف","أجور هدف","هدف تكلفة الطعام والأجور %","ربح تشغيل هدف","مبيعات نقطة التعادل","عملاء نقطة التعادل يوميا","سبب","إجراء","مسؤول","تاريخ"],
      rows:(state.budgets||[]).map(r=>{const b=budgetVsActual(r,state.daily,state.expenses,state.settings);
@@ -2761,10 +2761,10 @@ $("btnPrint").addEventListener("click",()=>window.print());
 $("btnMonthlyPrint").addEventListener("click",printReport);
 $("btnLoadDemo").addEventListener("click",loadDemo);
 $("btnClear").addEventListener("click",()=>{
-  if(!hasData()){alert("لا توجد بيانات لمسحها — انت تبدأ فارغا بالفعل.");return;}
+  if(!hasData()){alert("لا توجد بيانات لمسحها — أنت تبدأ من صفحة فارغة بالفعل.");return;}
   if(!confirm("إعادة تهيئة / مسح كل البيانات؟ سيحذف "+state.daily.length+" صف تسوية و"+
       state.expenses.length+" مصروف من هذا المتصفح. خذ نسخة JSON احتياطية أولا إن احتجتها."))return;
-  if(prompt("تأكيد اخير: اكتب كلمة مسح لحذف كل البيانات المحلية")!=="مسح"){alert("لم يتم المسح.");return;}
+  if(prompt("تأكيد أخير: اكتب كلمة «مسح» لحذف كل البيانات المحلية")!=="مسح"){alert("لم يتم المسح.");return;}
   const keepSettings=state.settings,keepBranches=branches().slice();
   state=blankState();state.settings=keepSettings;state.branches=keepBranches;
   save();initFilters();render();});
@@ -2810,7 +2810,7 @@ function xlsxToSheets(buf){
   var entries=unzipEntriesX(buf);
   var sheetNames=Object.keys(entries).filter(function(k){
     return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort();
-  if(!sheetNames.length)throw new Error("ملف Excel لا يحتوي أي شيت بيانات.");
+  if(!sheetNames.length)throw new Error("ملف Excel لا يحتوي أي ورقة بيانات.");
   var sharedP=entries["xl/sharedStrings.xml"]
     ?inflateEntryX(entries["xl/sharedStrings.xml"]).then(function(b){
         var doc=new DOMParser().parseFromString(new TextDecoder().decode(b),"text/xml");
@@ -2878,8 +2878,8 @@ function showImportPreview(kind,result){
   const el=$("importPreview");
   const list=(items,cls)=>items.length?`<ul class="${cls}">${items.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
   const kindLabel={daily:"التسوية اليومية",expenses:"المصروفات",settlements:"تسويات منصات التوصيل",budgets:"موازنة الفروع",ops:"التشغيل اليومي"}[kind]||kind;
-  el.innerHTML=`<div class="preview" role="alert"><h3>معاينة استيراد ${kindLabel} — لم يحفظ شيء بعد</h3>
-    <p>صفوف صالحة: <strong>${result.rows.length}</strong> · أخطاء: <strong>${result.errors.length}</strong> (تستبعد صفوفها) · تحذيرات: <strong>${result.warnings.length}</strong></p>
+  el.innerHTML=`<div class="preview" role="alert"><h3>معاينة الاستيراد من ملف ${kindLabel} — لم يتم حفظ أي شيء بعد</h3>
+    <p>صفوف صالحة: <strong>${result.rows.length}</strong> · أخطاء: <strong>${result.errors.length}</strong> (سيتم استبعاد صفوفها) · تحذيرات: <strong>${result.warnings.length}</strong></p>
     ${list(result.errors,"err")}${list(result.warnings,"warn-t")}
     ${result.rows.length?`<div class="actions">
       <button class="btn" type="button" id="impAppend">تأكيد: إضافة للبيانات الحالية</button>
@@ -2928,7 +2928,7 @@ function handleImportV4File(file){
       });
     });
     if(!best||(!best.rows.length&&best.errors.length)){
-      alert("لم نتعرف على نوع الملف. الملف لازم يكون تسويات منصات أو موازنة فروع أو تشغيل يومي، وأول صف فيه العناوين.");return;}
+      alert("لم نتعرف على نوع الملف. يجب أن يكون الملف تسويات منصات أو موازنة فروع أو تشغيلا يوميا، وأن يكون أول صف فيه هو صف العناوين.");return;}
     showImportPreview(bestKind,best);
   }).catch(err=>alert("تعذرت قراءة الملف: "+(err&&err.message||err)));
 }
@@ -2942,7 +2942,7 @@ $("btnExportV4").addEventListener("click",()=>{
 $("fileRestore").addEventListener("change",e=>{
   const file=e.target.files[0];e.target.value="";if(!file)return;
   file.text().then(text=>{
-    let obj;try{obj=JSON.parse(text);}catch(err){alert("الملف ليس JSON صالحا.");return;}
+    let obj;try{obj=JSON.parse(text);}catch(err){alert("هذا الملف ليس نسخة احتياطية صالحة.");return;}
     const v=validateBackup(obj);
     if(!v.ok){alert("النسخة الاحتياطية غير صالحة — لم يتغير شيء:\n"+v.errors.slice(0,20).join("\n"));return;}
     if(!confirm("استعادة النسخة الاحتياطية؟ ستستبدل البيانات الحالية بـ "+v.state.daily.length+
@@ -3081,7 +3081,7 @@ function exportXml(sheets){
 /* v2: no external CDN/libs — SpreadsheetML (.xls) generated locally only */
 function doExport(btn){
   var sheets=collectSheets();
-  if(!sheets.length){alert("لا توجد جداول للتصدير حاليا");return;}
+  if(!sheets.length){alert("لا توجد جداول للتصدير حاليا.");return;}
   exportXml(sheets);
 }
 function init(){
