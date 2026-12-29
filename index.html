@@ -7,8 +7,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>نظام مالية المطاعم متعددة الفروع — v3 real-use | Ahmed Ezzat Ahmed</title>
-<meta name="description" content="نظام v3 للاستخدام الفعلي: تسوية مبيعات وتحصيل يومية، عمولات، فروق نقدية، P&L لكل فرع، استيراد/تصدير ونسخ احتياطي محلي — من تصميم محاسب. بيانات SAMPLE التجريبية اختيارية ومُعلَّمة بوضوح.">
+<title>نظام مالية المطاعم متعددة الفروع — v4 | Ahmed Ezzat Ahmed</title>
+<meta name="description" content="نظام v4 للاستخدام الفعلي: تسوية مبيعات وتحصيل يومية، تسوية دفعات منصات، موازنة فروع وتوقع، بطاقة مؤشرات عادلة، P&L لكل فرع، استيراد وتصدير ونسخ احتياطي محلي — من تصميم محاسب. بيانات SAMPLE اختيارية ومعلمة بوضوح.">
 <style>
 :root{--bg:#171310;--panel:#221b15;--panel2:#2a2119;--cream:#f6ead9;--muted:#d8c3a5;--copper:#c47b3a;--amber:#e0a458;--line:#4a3826;--green:#9ed6a5;--red:#f0a08a;--radius:16px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -110,20 +110,32 @@ th,td{overflow-wrap:break-word}
 @media (orientation:landscape) and (max-height:500px){nav.tabs,.tabs{position:static}header.hero{padding-block:18px}}
 @media print{@page{size:A4 landscape;margin:10mm}html,body{overflow:visible!important}.wrap,.hero-in{max-width:none!important;padding-inline:0!important}.table-wrap{overflow:visible!important}table{min-width:0!important;width:100%!important;font-size:9.5pt}th,td{padding:4px!important}nav.tabs,.tabs,.toolbar,.filters,.actions,.form-actions,.no-print{display:none!important}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}.card,.panel,.kpi,.box{break-inside:avoid;box-shadow:none!important}}
 
+
+/* v4 visual: dark focus, tabular numbers, 44px targets */
+body{font-variant-numeric:tabular-nums}
+.kpi .value,td.num,th.num,input[type="number"]{font-variant-numeric:tabular-nums}
+button,.btn,.tabs button,input,select,textarea{min-height:44px}
+.btn.small{min-height:44px;padding:8px 12px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;box-shadow:0 0 0 5px rgba(224,164,88,.22)}
+.score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.score-card{background:linear-gradient(160deg,var(--panel2),#1e1712);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.score-card dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:10px 0 0}
+.score-card dt{color:var(--muted)} .score-card dd{margin:0;font-weight:800;text-align:left;direction:ltr}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="hero">
-  <span class="badge" id="modeBadge">v3 real-use — ابدأ فارغًا أو حمّل SAMPLE</span>
+  <span class="badge" id="modeBadge">v4 — ابدأ فارغا أو حمل SAMPLE</span>
   <p class="eyebrow">BranchLedger · Restaurant Multi-Branch Finance</p>
   <h1>نظام مالية المطاعم متعددة الفروع</h1>
-  <p class="lead">تسوية المبيعات والتحصيل اليومية (نقدي / بطاقات / بوابة دفع / توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وP&amp;L شهري لكل فرع ومجمّع مع Prime Cost ومقارنة فروع — وفحوصات صفرية تثبت أن الأرقام مترابطة. <strong>الإصدار v3 للاستخدام الفعلي (2026-12-27): ائتمان مورد منتظر وتنبيهات اسعار مكونات وقائمة اغلاق فرع ويوم، فوق v2:</strong> ابدأ فارغًا ببياناتك، أو حمّل بيانات SAMPLE التجريبية المُعلَّمة بوضوح لاستكشاف النظام — كل شيء يُحفظ محليًا في متصفحك فقط.</p>
+  <p class="lead">تسوية المبيعات والتحصيل اليومية (نقدي / بطاقات / بوابة دفع / توصيل)، عمولات بافتراضات قابلة للتعديل، فروق نقدية، مصروفات، وP&amp;L شهري لكل فرع ومجمع مع Prime Cost ومقارنة فروع. <strong>الاصدار v4 (2026-12-29): تسوية دفعات منصات التوصيل وبوابات الدفع، موازنة فرع مبنية على عدد العملاء ومتوسط الفاتورة وساعات العمل مع توقع نهاية الشهر، وبطاقة فروع عادلة بمؤشرات لكل طلب وساعة عمل ونقطة تعادل</strong> — فوق رقابة v3. ابدأ فارغا ببياناتك، أو حمل بيانات SAMPLE التجريبية المعلمة بوضوح لاستكشاف النظام — كل شيء يحفظ محليا في متصفحك فقط.</p>
   <div class="meta">
     <span>تصميم محاسب: <strong>Ahmed Ezzat Ahmed</strong> — تقارير مالية وP&amp;L وتسوية إيرادات وأنظمة Excel</span>
     <span>نموذج ويب تفاعلي للعرض (Portfolio / Learning Sample) بُني بمساعدة الذكاء الاصطناعي</span>
     <span>الفروع أسماء عامة: فرع أ / ب / ج — لا توجد أسماء شركات أو أرقام حقيقية</span>
-    <span>Cairo &amp; Remote</span><span>الإصدار: v3 real-use · 2026-12-27</span>
+    <span>Cairo &amp; Remote</span><span>الاصدار: v4 · 2026-12-29</span>
   </div>
 </header>
 
@@ -143,12 +155,15 @@ th,td{overflow-wrap:break-word}
   <input class="sr" id="fileImport" type="file" accept=".csv,text/csv">
   <label class="btn ghost" for="fileImportExp" style="cursor:pointer">استيراد CSV (مصروفات)</label>
   <input class="sr" id="fileImportExp" type="file" accept=".csv,text/csv">
+  <button class="btn ghost" id="btnExportV4" type="button">تصدير CSV (تسويات وموازنة وتشغيل v4)</button>
+  <label class="btn ghost" for="fileImportV4" style="cursor:pointer">استيراد CSV (v4)</label>
+  <input class="sr" id="fileImportV4" type="file" accept=".csv,text/csv">
   <button class="btn ghost" id="btnBackup" type="button">نسخة احتياطية JSON</button>
   <label class="btn ghost" for="fileRestore" style="cursor:pointer">استعادة نسخة JSON</label>
   <input class="sr" id="fileRestore" type="file" accept=".json,application/json">
   <button class="btn ghost" id="btnMonthlyPrint" type="button">طباعة التقرير الشهري</button>
   <button class="btn danger" id="btnClear" type="button">إعادة تهيئة / مسح كل البيانات</button>
-  <span class="note" id="stateNote" role="status"></span>
+  <span class="note">رفع CSV او JSON يقرأ داخل متصفحك فقط ولا يرسل لاي خادم.</span><span class="note" id="stateNote" role="status"></span>
 </div>
 <div id="importPreview"></div>
 
@@ -156,7 +171,7 @@ th,td{overflow-wrap:break-word}
 <main id="main"></main>
 
 <footer>
-  <p>© Ahmed Ezzat Ahmed — v3 real-use (2026-12-27). بيانات SAMPLE التجريبية خيالية واختيارية؛ بياناتك الفعلية تبقى في متصفحك فقط. ليس نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي أو مكتب ضرائب. العمولات افتراضات قابلة للتعديل وليست أسعارًا مؤكدة لأي جهة.</p>
+  <p>© Ahmed Ezzat Ahmed — v4 (2026-12-29). بيانات SAMPLE التجريبية خيالية واختيارية؛ بياناتك الفعلية تبقى في متصفحك فقط. ليس نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي أو مكتب ضرائب. العمولات افتراضات قابلة للتعديل وليست أسعارًا مؤكدة لأي جهة.</p>
   <p><a href="https://ahmedezzat72.github.io/">المعرض الشخصي</a> · <a href="https://github.com/ahmedezzat72">GitHub</a></p>
 </footer>
 </div>
@@ -170,7 +185,7 @@ const CREDIT_STATUSES=["بانتظار رد المورد","معتمد منتظر
 const CREDIT_REASONS=["نقص تسليم","صنف خاطئ","تالف او منتهي","سعر اعلى من المتفق","مرتجع","اخرى"];
 const CHECKLIST_ITEMS=[["salesSaved","حفظ تقرير مبيعات اليوم"],["cashCounted","عد النقدية ومقارنتها بالمتوقع"],["cardSettled","مطابقة تسوية البطاقات"],["gatewayDelivery","مطابقة بوابة الدفع والتوصيل عددا وقيمة"],["expensesRefunds","مراجعة مصروفات ومرتجعات وخصومات اليوم"],["diffsNoted","تسجيل الفروق المفتوحة ومسؤول متابعتها"],["depositReady","تجهيز الايداع او التسليم وتسجيل مرجعه"],["handover","ملحوظة تسليم للوردية او اليوم التالي"]];
 const FOLLOW_STATUSES=["مطابقة — لا يوجد فرق","مفتوح — بانتظار التسوية","قيد المتابعة — اليوم التالي","تمت التسوية","تمت التسوية في اليوم التالي"];
-const APP_VERSION="v3 real-use 2026-12-27";
+const APP_VERSION="v4 2026-12-29";
 const SEED={
  "daily": [
   {
@@ -502,10 +517,42 @@ const SEED={
   {"id":"CL01","date":"2026-12-05","branch":"فرع أ","items":{"salesSaved":true,"cashCounted":true,"cardSettled":true,"gatewayDelivery":true,"expensesRefunds":true,"diffsNoted":true,"depositReady":true,"handover":true},"cashier":"كاشير SAMPLE","manager":"مدير SAMPLE","depositRef":"حقيبة SAMPLE-01","varianceNote":"لا فرق","note":"اغلاق تجريبي SAMPLE"},
   {"id":"CL02","date":"2026-12-05","branch":"فرع ب","items":{"salesSaved":true,"cashCounted":true,"cardSettled":true,"gatewayDelivery":false,"expensesRefunds":true,"diffsNoted":true,"depositReady":false,"handover":false},"cashier":"كاشير SAMPLE","manager":"","depositRef":"","varianceNote":"بانتظار كشف التوصيل","note":"اغلاق تجريبي SAMPLE"}
  ],
+ "settlements": [
+  {"id":"ST01","branch":"فرع أ","platform":"منصة توصيل SAMPLE أ","periodFrom":"2026-12-01","periodTo":"2026-12-05","payoutDate":"2026-12-08","gross":34800,"restaurantDiscount":700,"commissionPct":15,"ads":450,"refunds":320,"otherDeductions":120,"credits":0,"statementPayout":27945,"bankDeposit":27945,"status":"قيد المتابعة","owner":"المحاسب","dueDate":"2026-12-10","note":"فرق كشف تجريبي SAMPLE"},
+  {"id":"ST02","branch":"فرع ب","platform":"منصة توصيل SAMPLE أ","periodFrom":"2026-12-01","periodTo":"2026-12-05","payoutDate":"2026-12-08","gross":23800,"restaurantDiscount":300,"commissionPct":15,"ads":250,"refunds":180,"otherDeductions":60,"credits":0,"statementPayout":19485,"bankDeposit":19485,"status":"تمت التسوية","owner":"المحاسب","dueDate":"","note":"تسوية تجريبية SAMPLE مطابقة"},
+  {"id":"ST03","branch":"فرع ج","platform":"منصة توصيل SAMPLE ب","periodFrom":"2026-12-01","periodTo":"2026-12-05","payoutDate":"2026-12-09","gross":15100,"restaurantDiscount":0,"commissionPct":18,"ads":0,"refunds":450,"otherDeductions":90,"credits":200,"statementPayout":12142,"bankDeposit":0,"status":"بانتظار ايداع البنك","owner":"مدير الفرع","dueDate":"2026-12-11","note":"ايداع منتظر تجريبي SAMPLE"},
+  {"id":"ST04","branch":"فرع أ","platform":"بوابة دفع SAMPLE","periodFrom":"2026-12-01","periodTo":"2026-12-05","payoutDate":"2026-12-07","gross":28600,"restaurantDiscount":0,"commissionPct":2.5,"ads":0,"refunds":0,"otherDeductions":35,"credits":0,"statementPayout":27850,"bankDeposit":27850,"status":"تمت التسوية","owner":"المحاسب","dueDate":"","note":"بوابة تجريبية SAMPLE"}
+ ],
+ "budgets": [
+  {"id":"BG01","month":"2026-12","branch":"فرع أ","targetCovers":2600,"avgCheck":390,"foodPct":36,"laborHours":1600,"wageRate":175,"controllable":90000,"fixed":110000,"otherVariablePct":6,"openDays":31,"varianceReason":"مبيعات اول الفترة اقل من الهدف اليومي","nextAction":"مراجعة ساعات الورديات الهادئة ومتابعة تسوية المنصة","actionOwner":"مدير الفرع","actionDue":"2026-12-12","note":"موازنة تجريبية SAMPLE"},
+  {"id":"BG02","month":"2026-12","branch":"فرع ب","targetCovers":1900,"avgCheck":360,"foodPct":36,"laborHours":1150,"wageRate":170,"controllable":70000,"fixed":80000,"otherVariablePct":5,"openDays":31,"varianceReason":"","nextAction":"تثبيت جدول عمل نهاية الاسبوع","actionOwner":"مدير الفرع","actionDue":"2026-12-12","note":"موازنة تجريبية SAMPLE"},
+  {"id":"BG03","month":"2026-12","branch":"فرع ج","targetCovers":1400,"avgCheck":340,"foodPct":36,"laborHours":850,"wageRate":165,"controllable":55000,"fixed":65000,"otherVariablePct":7,"openDays":31,"varianceReason":"اعتماد اعلى على التوصيل ومرتجعات اعلى","nextAction":"مراجعة تغليف الطلبات وسبب المرتجعات","actionOwner":"المحاسب","actionDue":"2026-12-13","note":"موازنة تجريبية SAMPLE"}
+ ],
+ "ops": [
+  {"id":"OP01","date":"2026-12-01","branch":"فرع أ","orders":82,"covers":96,"laborHours":52,"discounts":620,"refunds":180,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP02","date":"2026-12-01","branch":"فرع ب","orders":60,"covers":70,"laborHours":42,"discounts":410,"refunds":90,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP03","date":"2026-12-01","branch":"فرع ج","orders":42,"covers":50,"laborHours":34,"discounts":260,"refunds":210,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP04","date":"2026-12-02","branch":"فرع أ","orders":85,"covers":99,"laborHours":53,"discounts":590,"refunds":150,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP05","date":"2026-12-02","branch":"فرع ب","orders":58,"covers":68,"laborHours":41,"discounts":380,"refunds":80,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP06","date":"2026-12-02","branch":"فرع ج","orders":41,"covers":49,"laborHours":34,"discounts":240,"refunds":190,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP07","date":"2026-12-03","branch":"فرع أ","orders":78,"covers":92,"laborHours":51,"discounts":540,"refunds":120,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP08","date":"2026-12-03","branch":"فرع ب","orders":63,"covers":74,"laborHours":43,"discounts":430,"refunds":110,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP09","date":"2026-12-03","branch":"فرع ج","orders":45,"covers":53,"laborHours":35,"discounts":280,"refunds":230,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP10","date":"2026-12-04","branch":"فرع أ","orders":88,"covers":103,"laborHours":54,"discounts":660,"refunds":170,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP11","date":"2026-12-04","branch":"فرع ب","orders":61,"covers":72,"laborHours":42,"discounts":400,"refunds":95,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP12","date":"2026-12-04","branch":"فرع ج","orders":44,"covers":52,"laborHours":34,"discounts":255,"refunds":205,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP13","date":"2026-12-05","branch":"فرع أ","orders":95,"covers":112,"laborHours":56,"discounts":720,"refunds":200,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP14","date":"2026-12-05","branch":"فرع ب","orders":67,"covers":79,"laborHours":44,"discounts":460,"refunds":120,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP15","date":"2026-12-05","branch":"فرع ج","orders":47,"covers":55,"laborHours":36,"discounts":300,"refunds":240,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP16","date":"2026-12-06","branch":"فرع أ","orders":90,"covers":106,"laborHours":55,"discounts":680,"refunds":160,"seats":80,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP17","date":"2026-12-06","branch":"فرع ب","orders":65,"covers":76,"laborHours":43,"discounts":440,"refunds":100,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
+  {"id":"OP18","date":"2026-12-06","branch":"فرع ج","orders":46,"covers":54,"laborHours":35,"discounts":290,"refunds":220,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"}
+ ],
  "settings": {
   "gatewayPct": 2.5,
   "deliveryPct": 15,
-  "priceAlertPct": 10
+  "priceAlertPct": 10,
+  "settlementTolerance": 1
  }
 };
 const num=v=>{const n=Number(v);return Number.isFinite(n)?n:0;};
@@ -629,7 +676,21 @@ function splitCSVLine(line){
 const CSV_ALIASES={date:["date","التاريخ"],branch:["branch","الفرع"],sales:["sales","المبيعات"],
   cash:["cash","نقدي","النقدي"],card:["card","بطاقات","البطاقات"],gateway:["gateway","بوابة دفع","بوابة الدفع"],
   delivery:["delivery","توصيل","التوصيل"],follow_status:["follow_status","followstatus","حالة المتابعة","الحالة"],
-  category:["category","التصنيف"],amount:["amount","المبلغ"],note:["note","ملاحظة","الملاحظة"]};
+  category:["category","التصنيف"],amount:["amount","المبلغ"],note:["note","ملاحظة","الملاحظة"],
+  platform:["platform","المنصة"],period_from:["period_from","من تاريخ"],period_to:["period_to","الى تاريخ"],
+  payout_date:["payout_date","تاريخ الدفعة"],gross:["gross","اجمالي مؤهل"],restaurant_discount:["restaurant_discount","خصم المطعم"],
+  commission_pct:["commission_pct","نسبة العمولة"],ads:["ads","اعلانات"],refunds:["refunds","مرتجعات"],
+  other_deductions:["other_deductions","خصومات اخرى"],credits:["credits","اضافات تسوية"],
+  statement_payout:["statement_payout","دفعة الكشف"],bank_deposit:["bank_deposit","ايداع البنك"],
+  owner:["owner","المسؤول"],due_date:["due_date","تاريخ الاستحقاق"],status:["status","حالة التسوية"],
+  month:["month","الشهر"],target_covers:["target_covers","عملاء مستهدفون"],avg_check:["avg_check","متوسط الفاتورة"],
+  food_pct:["food_pct","نسبة تكلفة الطعام"],labor_hours:["labor_hours","ساعات العمل"],wage_rate:["wage_rate","اجر الساعة"],
+  controllable:["controllable","مصروفات قابلة للتحكم"],fixed:["fixed","مصروفات ثابتة"],
+  other_variable_pct:["other_variable_pct","نسبة متغير اخر"],open_days:["open_days","ايام الفتح"],
+  variance_reason:["variance_reason","سبب الانحراف"],next_action:["next_action","الاجراء التالي"],
+  action_owner:["action_owner","مسؤول الاجراء"],action_due:["action_due","تاريخ الاجراء"],
+  orders:["orders","الطلبات"],covers:["covers","عدد العملاء"],discounts:["discounts","خصومات"],
+  seats:["seats","المقاعد"],open_hours:["open_hours","ساعات الفتح"],closed:["closed","مغلق"]};
 function csvTable(text){
   const lines=String(text||"").replace(/^\uFEFF/,"").split(/\r?\n/).filter(l=>l.trim()!=="");
   if(!lines.length)return{head:[],body:[]};
@@ -685,8 +746,8 @@ function toExpensesCSV(expenses){
 function makeBackup(state,nowISO){
   return{app:"restaurant-multi-branch-finance-erp",version:APP_VERSION,
     exportedAt:nowISO||new Date().toISOString(),
-    state:{daily:state.daily||[],expenses:state.expenses||[],credits:state.credits||[],ingredients:state.ingredients||[],checklists:state.checklists||[],
-      settings:state.settings||{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10},
+    state:{daily:state.daily||[],expenses:state.expenses||[],credits:state.credits||[],ingredients:state.ingredients||[],checklists:state.checklists||[],settlements:state.settlements||[],budgets:state.budgets||[],ops:state.ops||[],
+      settings:state.settings||{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10,settlementTolerance:1},
       branches:state.branches||BRANCHES.slice(),meta:state.meta||{mode:"real"}}};
 }
 function validateBackup(obj){
@@ -700,17 +761,22 @@ function validateBackup(obj){
     v.errors.forEach(e=>errors.push("تسوية #"+(i+1)+": "+e));});
   s.expenses.forEach((r,i)=>{const v=validateExpenseRow(r,[],r&&r.id);
     v.errors.forEach(e=>errors.push("مصروف #"+(i+1)+": "+e));});
-  ["credits","ingredients","checklists"].forEach(k=>{
+  ["credits","ingredients","checklists","settlements","budgets","ops"].forEach(k=>{
     if(s[k]!=null&&!Array.isArray(s[k]))errors.push("قائمة "+k+" في النسخة ليست قائمة صالحة");});
   (s.credits||[]).forEach((r,i)=>{validateCreditRow(r).errors.forEach(e=>errors.push("ائتمان مورد #"+(i+1)+": "+e));});
   (s.ingredients||[]).forEach((r,i)=>{validateIngredientRow(r).errors.forEach(e=>errors.push("مكون #"+(i+1)+": "+e));});
   (s.checklists||[]).forEach((r,i)=>{validateChecklistRow(r,s.checklists,r&&r.id).errors.forEach(e=>errors.push("اغلاق يوم #"+(i+1)+": "+e));});
+  (s.settlements||[]).forEach((r,i)=>{validateSettlementRow(r,s.settlements,r&&r.id).errors.forEach(e=>errors.push("تسوية منصة #"+(i+1)+": "+e));});
+  (s.budgets||[]).forEach((r,i)=>{validateBudgetRow(r,s.budgets,r&&r.id).errors.forEach(e=>errors.push("موازنة #"+(i+1)+": "+e));});
+  (s.ops||[]).forEach((r,i)=>{validateOpsRow(r,s.ops,r&&r.id).errors.forEach(e=>errors.push("تشغيل #"+(i+1)+": "+e));});
+  ["settlements","budgets","ops"].forEach(k=>{const ids=(s[k]||[]).map(r=>r&&r.id);
+    if(new Set(ids).size!==ids.length)errors.push("معرفات مكررة في قائمة "+k);});
   const settings=s.settings||{};
   if(!Number.isFinite(Number(settings.gatewayPct))||!Number.isFinite(Number(settings.deliveryPct)))
     errors.push("نسب العمولات في النسخة غير رقمية");
   if(errors.length)return{ok:false,errors};
-  return{ok:true,errors:[],state:{daily:s.daily,expenses:s.expenses,credits:s.credits||[],ingredients:s.ingredients||[],checklists:s.checklists||[],
-    settings:{gatewayPct:num(settings.gatewayPct),deliveryPct:num(settings.deliveryPct),priceAlertPct:num(settings.priceAlertPct)||10},
+  return{ok:true,errors:[],state:{daily:s.daily,expenses:s.expenses,credits:s.credits||[],ingredients:s.ingredients||[],checklists:s.checklists||[],settlements:s.settlements||[],budgets:s.budgets||[],ops:s.ops||[],
+    settings:{gatewayPct:num(settings.gatewayPct),deliveryPct:num(settings.deliveryPct),priceAlertPct:num(settings.priceAlertPct)||10,settlementTolerance:num(settings.settlementTolerance)||1},
     branches:(Array.isArray(s.branches)&&s.branches.length?s.branches:BRANCHES).slice(0,6),
     meta:s.meta||{mode:"real"}}};
 }
@@ -839,6 +905,250 @@ function checklistSummary(checklists){
     incomplete:list.filter(r=>!checklistProgress(r).canClose).length,
     avgPct:list.length?round2(list.reduce((a,r)=>a+checklistProgress(r).pct,0)/list.length):0};
 }
+
+/* ---------- v4: settlements, driver budget, operating scorecard ---------- */
+const SETTLEMENT_STATUSES=["بانتظار الكشف","بانتظار ايداع البنك","قيد المتابعة","تمت التسوية","متنازع عليه"];
+function daysBetween(a,b){
+  if(!isValidISODate(a)||!isValidISODate(b))return null;
+  return Math.round((Date.parse(b+"T00:00:00Z")-Date.parse(a+"T00:00:00Z"))/86400000);
+}
+function settlementCalc(r,tolerance){
+  const gross=num(r.gross),discount=num(r.restaurantDiscount);
+  const commissionBase=round2(gross-discount);
+  const commission=round2(commissionBase*num(r.commissionPct)/100);
+  const expected=round2(commissionBase-commission-num(r.ads)-num(r.refunds)-num(r.otherDeductions)+num(r.credits));
+  const statement=num(r.statementPayout),bank=num(r.bankDeposit);
+  const statementVariance=round2(expected-statement);
+  const bankVariance=round2(statement-bank);
+  const tol=num(tolerance)>0?num(tolerance):1;
+  const open=r.status!=="تمت التسوية"||Math.abs(statementVariance)>tol||(bank>0&&Math.abs(bankVariance)>tol);
+  return{gross,discount,commissionBase,commission,expected,statement,bank,statementVariance,bankVariance,
+    effectiveTakePct:gross?round2((gross-expected)/gross*100):0,
+    refundPct:gross?round2(num(r.refunds)/gross*100):0,
+    payoutLagDays:daysBetween(r.periodTo,r.payoutDate),open};
+}
+function validateSettlementRow(row,existing,id){
+  const errors=[],warnings=[];
+  if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
+  if(!String(row.platform||"").trim())errors.push("المنصة او بوابة الدفع مطلوبة");
+  if(!isValidISODate(row.periodFrom))errors.push("تاريخ بداية الفترة غير صالح");
+  if(!isValidISODate(row.periodTo))errors.push("تاريخ نهاية الفترة غير صالح");
+  if(isValidISODate(row.periodFrom)&&isValidISODate(row.periodTo)&&row.periodTo<row.periodFrom)
+    errors.push("نهاية الفترة قبل بدايتها");
+  if(row.payoutDate&&!isValidISODate(row.payoutDate))errors.push("تاريخ الدفعة غير صالح");
+  if(row.dueDate&&!isValidISODate(row.dueDate))errors.push("تاريخ الاستحقاق غير صالح");
+  ["gross","restaurantDiscount","ads","refunds","otherDeductions","credits","statementPayout","bankDeposit"]
+    .forEach(k=>{if(num(row[k])<0)errors.push("قيمة سالبة غير مسموحة في "+k);});
+  if(!(num(row.gross)>0))errors.push("الاجمالي المؤهل يجب ان يكون اكبر من صفر");
+  if(num(row.restaurantDiscount)>num(row.gross))errors.push("خصم المطعم اكبر من الاجمالي المؤهل");
+  if(num(row.commissionPct)<0||num(row.commissionPct)>100)errors.push("نسبة العمولة بين صفر و100");
+  if(!SETTLEMENT_STATUSES.includes(row.status))warnings.push("حالة تسوية خارج القائمة: "+(row.status||"فارغ"));
+  const dup=(existing||[]).some(x=>x.id!==id&&x.branch===row.branch&&
+    String(x.platform||"").trim()===String(row.platform||"").trim()&&
+    x.periodFrom===row.periodFrom&&x.periodTo===row.periodTo);
+  if(dup)errors.push("تسوية مكررة لنفس الفرع والمنصة والفترة");
+  const c=settlementCalc(row,1);
+  if(c.open&&!String(row.owner||"").trim())warnings.push("حدد مسؤول متابعة التسوية المفتوحة");
+  if(c.open&&!row.dueDate)warnings.push("حدد تاريخ استحقاق لمتابعة الفرق");
+  if(Math.abs(c.statementVariance)>1&&row.status==="تمت التسوية")
+    warnings.push("الحالة تمت التسوية لكن فرق الكشف ما زال ظاهرا");
+  return{errors,warnings,ok:errors.length===0};
+}
+function settlementSummary(settlements,tolerance,asOfISO){
+  const list=(settlements||[]).map(r=>({...r,...settlementCalc(r,tolerance)}));
+  const open=list.filter(r=>r.open);
+  const asOf=isValidISODate(asOfISO)?asOfISO:new Date().toISOString().slice(0,10);
+  const byPlatform={};
+  list.forEach(r=>{const k=r.platform||"بدون اسم";
+    if(!byPlatform[k])byPlatform[k]={platform:k,count:0,gross:0,expected:0,statement:0,refunds:0,openVariance:0};
+    const b=byPlatform[k];b.count++;b.gross=round2(b.gross+r.gross);b.expected=round2(b.expected+r.expected);
+    b.statement=round2(b.statement+r.statement);b.refunds=round2(b.refunds+num(r.refunds));
+    if(r.open)b.openVariance=round2(b.openVariance+Math.abs(r.statementVariance));});
+  return{count:list.length,openCount:open.length,
+    gross:round2(list.reduce((a,r)=>a+r.gross,0)),
+    expected:round2(list.reduce((a,r)=>a+r.expected,0)),
+    statement:round2(list.reduce((a,r)=>a+r.statement,0)),
+    bank:round2(list.reduce((a,r)=>a+r.bank,0)),
+    openVariance:round2(open.reduce((a,r)=>a+Math.abs(r.statementVariance),0)),
+    overdue:open.filter(r=>r.dueDate&&r.dueDate<asOf).length,
+    items:list.sort((a,b)=>String(a.periodTo).localeCompare(String(b.periodTo))),
+    platforms:Object.values(byPlatform).map(b=>({...b,
+      effectiveTakePct:b.gross?round2((b.gross-b.expected)/b.gross*100):0,
+      refundPct:b.gross?round2(b.refunds/b.gross*100):0}))
+      .sort((a,b)=>b.effectiveTakePct-a.effectiveTakePct)};
+}
+function budgetCalc(r){
+  const targetSales=round2(num(r.targetCovers)*num(r.avgCheck));
+  const foodBudget=round2(targetSales*num(r.foodPct)/100);
+  const laborBudget=round2(num(r.laborHours)*num(r.wageRate));
+  const primeBudget=round2(foodBudget+laborBudget);
+  const operatingBudget=round2(targetSales-foodBudget-laborBudget-num(r.controllable)-num(r.fixed));
+  const contributionRatio=round2((1-num(r.foodPct)/100-num(r.otherVariablePct)/100)*10000)/10000;
+  const fixedBurden=round2(laborBudget+num(r.controllable)+num(r.fixed));
+  const breakEvenSales=contributionRatio>0?round2(fixedBurden/contributionRatio):null;
+  const breakEvenCovers=breakEvenSales!=null&&num(r.avgCheck)>0?Math.ceil(breakEvenSales/num(r.avgCheck)):null;
+  const breakEvenCoversPerDay=breakEvenCovers!=null&&num(r.openDays)>0?
+    round2(breakEvenCovers/num(r.openDays)):null;
+  return{targetSales,foodBudget,laborBudget,primeBudget,
+    primeBudgetPct:targetSales?round2(primeBudget/targetSales*100):0,
+    laborBudgetPct:targetSales?round2(laborBudget/targetSales*100):0,
+    operatingBudget,operatingBudgetPct:targetSales?round2(operatingBudget/targetSales*100):0,
+    contributionRatio,fixedBurden,breakEvenSales,breakEvenCovers,breakEvenCoversPerDay,
+    safetyMarginPct:breakEvenSales!=null&&targetSales?round2((targetSales-breakEvenSales)/targetSales*100):null};
+}
+function validateBudgetRow(row,existing,id){
+  const errors=[],warnings=[];
+  if(!/^\d{4}-\d{2}$/.test(String(row.month||"")))errors.push("الشهر بصيغة YYYY-MM مطلوب");
+  if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
+  if(!(num(row.targetCovers)>0))errors.push("عدد العملاء المستهدف اكبر من صفر");
+  if(!(num(row.avgCheck)>0))errors.push("متوسط الفاتورة اكبر من صفر");
+  if(num(row.foodPct)<0||num(row.foodPct)>100)errors.push("نسبة تكلفة الطعام بين صفر و100");
+  if(num(row.otherVariablePct)<0||num(row.otherVariablePct)>100)errors.push("نسبة المتغير الاخر بين صفر و100");
+  if(num(row.foodPct)+num(row.otherVariablePct)>=100)errors.push("مجموع نسبتي الطعام والمتغير الاخر يجب ان يقل عن 100");
+  ["laborHours","wageRate","controllable","fixed"].forEach(k=>{
+    if(num(row[k])<0)errors.push("قيمة سالبة غير مسموحة في "+k);});
+  if(!(num(row.openDays)>=1&&num(row.openDays)<=31))errors.push("ايام الفتح بين 1 و31");
+  if(row.actionDue&&!isValidISODate(row.actionDue))errors.push("تاريخ الاجراء غير صالح");
+  const dup=(existing||[]).some(x=>x.id!==id&&x.month===row.month&&x.branch===row.branch);
+  if(dup)errors.push("موازنة مكررة لنفس الفرع والشهر");
+  if(!String(row.nextAction||"").trim())warnings.push("اكتب اجراء واحدا تاليا لهذا الفرع");
+  return{errors,warnings,ok:errors.length===0};
+}
+function daysInMonth(month){
+  const[y,m]=String(month||"").split("-").map(Number);
+  if(!y||!m)return 30;
+  return new Date(Date.UTC(y,m,0)).getUTCDate();
+}
+function budgetVsActual(row,daily,expenses,settings){
+  const b=budgetCalc(row);
+  const d=filterRows(daily||[],{branch:row.branch,month:row.month});
+  const e=filterRows(expenses||[],{branch:row.branch,month:row.month});
+  const actual=pnlFor(row.branch,d,e,settings||{gatewayPct:0,deliveryPct:0});
+  const elapsedDays=Math.min(daysInMonth(row.month),
+    new Set(d.map(r=>r.date)).size);
+  const totalDays=daysInMonth(row.month);
+  const forecastSales=elapsedDays?round2(actual.revenue/elapsedDays*totalDays):0;
+  const remainingDays=Math.max(0,totalDays-elapsedDays);
+  const requiredDailySales=remainingDays?round2(Math.max(0,b.targetSales-actual.revenue)/remainingDays):0;
+  const variance=(act,bud)=>({amount:round2(act-bud),pct:bud?round2((act-bud)/Math.abs(bud)*100):null});
+  return{...row,...b,actual,elapsedDays,totalDays,remainingDays,forecastSales,requiredDailySales,
+    salesAttainmentPct:b.targetSales?round2(actual.revenue/b.targetSales*100):0,
+    forecastAttainmentPct:b.targetSales?round2(forecastSales/b.targetSales*100):0,
+    salesVariance:variance(actual.revenue,b.targetSales),
+    foodVariance:variance(actual.food,b.foodBudget),
+    laborVariance:variance(actual.labor,b.laborBudget),
+    actualFoodPct:actual.revenue?round2(actual.food/actual.revenue*100):0,
+    actualLaborPct:actual.revenue?round2(actual.labor/actual.revenue*100):0};
+}
+function validateOpsRow(row,existing,id){
+  const errors=[],warnings=[];
+  if(!isValidISODate(row.date))errors.push("تاريخ التشغيل غير صالح");
+  if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
+  ["orders","covers","laborHours","discounts","refunds","seats","openHours"].forEach(k=>{
+    if(num(row[k])<0)errors.push("قيمة سالبة غير مسموحة في "+k);});
+  if(num(row.openHours)>24)errors.push("ساعات الفتح لا تتجاوز 24");
+  if(!row.closed&&num(row.orders)===0)warnings.push("يوم مفتوح بلا طلبات — راجع الادخال");
+  if(!row.closed&&num(row.laborHours)===0)warnings.push("يوم مفتوح بلا ساعات عمل — مؤشرات الساعة لن تكتمل");
+  if(row.closed&&(num(row.orders)>0||num(row.covers)>0))warnings.push("يوم مغلق لكن فيه طلبات او عملاء");
+  const dup=(existing||[]).some(x=>x.id!==id&&x.date===row.date&&x.branch===row.branch);
+  if(dup)errors.push("صف تشغيل مكرر لنفس الفرع والتاريخ");
+  return{errors,warnings,ok:errors.length===0};
+}
+function branchScorecard(ops,daily,expenses,settings,branches,month){
+  const list=(branches&&branches.length?branches:BRANCHES);
+  return list.map(branch=>{
+    const d=filterRows(daily||[],{branch,month});
+    const e=filterRows(expenses||[],{branch,month});
+    const o=(ops||[]).filter(r=>r.branch===branch&&(!month||String(r.date||"").slice(0,7)===month));
+    const p=pnlFor(branch,d,e,settings||{gatewayPct:0,deliveryPct:0});
+    const orders=sumBy(o,"orders"),covers=sumBy(o,"covers"),hours=sumBy(o,"laborHours");
+    const discounts=sumBy(o,"discounts"),refunds=sumBy(o,"refunds");
+    const seatHours=round2(o.filter(r=>!r.closed).reduce((a,r)=>a+num(r.seats)*num(r.openHours),0));
+    const deliverySales=sumBy(d,"delivery");
+    const remaining=round2(p.revenue-p.primeCost-p.commissions);
+    return{branch,revenue:p.revenue,orders,covers,laborHours:hours,discounts,refunds,seatHours,
+      avgCheck:orders?round2(p.revenue/orders):null,
+      spendPerCover:covers?round2(p.revenue/covers):null,
+      salesPerLaborHour:hours?round2(p.revenue/hours):null,
+      ordersPerLaborHour:hours?round2(orders/hours):null,
+      discountPct:p.revenue?round2(discounts/p.revenue*100):0,
+      refundPct:p.revenue?round2(refunds/p.revenue*100):0,
+      deliverySharePct:p.revenue?round2(deliverySales/p.revenue*100):0,
+      primeCostPct:p.primeCostPct,commissions:p.commissions,remaining,
+      remainingPct:p.revenue?round2(remaining/p.revenue*100):0,
+      salesPerSeatHour:seatHours?round2((p.revenue-deliverySales)/seatHours):null,
+      net:p.net,netMarginPct:p.netMarginPct,openDays:new Set(o.filter(r=>!r.closed).map(r=>r.date)).size,
+      closedDays:o.filter(r=>r.closed).length};
+  });
+}
+function v4ZeroChecks(state){
+  const st=settlementSummary(state.settlements||[],(state.settings||{}).settlementTolerance);
+  const bridge=round2(st.items.reduce((a,r)=>a+(r.commissionBase-r.commission-num(r.ads)-num(r.refunds)-num(r.otherDeductions)+num(r.credits)-r.expected),0));
+  const budgetCheck=round2((state.budgets||[]).reduce((a,r)=>{const b=budgetCalc(r);
+    return a+(b.targetSales-b.foodBudget-b.laborBudget-num(r.controllable)-num(r.fixed)-b.operatingBudget);},0));
+  const score=branchScorecard(state.ops||[],state.daily||[],state.expenses||[],state.settings,state.branches,"");
+  const scoreCheck=round2(score.reduce((a,r)=>a+(r.revenue-(r.remaining+r.commissions+
+    pnlFor(r.branch,(state.daily||[]).filter(x=>x.branch===r.branch),
+      (state.expenses||[]).filter(x=>x.branch===r.branch),state.settings).primeCost)),0));
+  return[{label:"جسر تسويات المنصات − المتوقع",value:bridge},
+    {label:"موازنة الفروع − ربح التشغيل المستهدف",value:budgetCheck},
+    {label:"بطاقة الفروع: مبيعات − متبقي وعمولات وPrime",value:scoreCheck}];
+}
+const V4_FIELDS={
+  settlements:{required:["branch","platform","period_from","period_to","gross"],
+    map:g=>({branch:g("branch"),platform:g("platform"),periodFrom:g("period_from"),periodTo:g("period_to"),
+      payoutDate:g("payout_date"),gross:parseAmount(g("gross")),restaurantDiscount:parseAmount(g("restaurant_discount")||"0"),
+      commissionPct:parseAmount(g("commission_pct")||"0"),ads:parseAmount(g("ads")||"0"),
+      refunds:parseAmount(g("refunds")||"0"),otherDeductions:parseAmount(g("other_deductions")||"0"),
+      credits:parseAmount(g("credits")||"0"),statementPayout:parseAmount(g("statement_payout")||"0"),
+      bankDeposit:parseAmount(g("bank_deposit")||"0"),status:g("status")||"بانتظار الكشف",
+      owner:g("owner"),dueDate:g("due_date"),note:g("note")||"مستورد CSV"}),
+    validate:(r,ex,id)=>validateSettlementRow(r,ex,id),prefix:"ST"},
+  budgets:{required:["month","branch","target_covers","avg_check"],
+    map:g=>({month:g("month"),branch:g("branch"),targetCovers:parseAmount(g("target_covers")),
+      avgCheck:parseAmount(g("avg_check")),foodPct:parseAmount(g("food_pct")||"0"),
+      laborHours:parseAmount(g("labor_hours")||"0"),wageRate:parseAmount(g("wage_rate")||"0"),
+      controllable:parseAmount(g("controllable")||"0"),fixed:parseAmount(g("fixed")||"0"),
+      otherVariablePct:parseAmount(g("other_variable_pct")||"0"),openDays:parseAmount(g("open_days")||"30"),
+      varianceReason:g("variance_reason"),nextAction:g("next_action"),actionOwner:g("action_owner"),
+      actionDue:g("action_due"),note:g("note")||"مستورد CSV"}),
+    validate:(r,ex,id)=>validateBudgetRow(r,ex,id),prefix:"BG"},
+  ops:{required:["date","branch","orders","covers","labor_hours"],
+    map:g=>({date:g("date"),branch:g("branch"),orders:parseAmount(g("orders")),covers:parseAmount(g("covers")),
+      laborHours:parseAmount(g("labor_hours")),discounts:parseAmount(g("discounts")||"0"),
+      refunds:parseAmount(g("refunds")||"0"),seats:parseAmount(g("seats")||"0"),
+      openHours:parseAmount(g("open_hours")||"0"),
+      closed:/^(1|true|yes|نعم|مغلق)$/i.test(String(g("closed")||"").trim()),note:g("note")||"مستورد CSV"}),
+    validate:(r,ex,id)=>validateOpsRow(r,ex,id),prefix:"OP"}
+};
+function parseV4CSV(kind,text,existing){
+  const cfg=V4_FIELDS[kind];
+  if(!cfg)return{rows:[],errors:["نوع استيراد غير معروف: "+kind],warnings:[]};
+  const{head,body}=csvTable(text);const errors=[],warnings=[],rows=[];
+  cfg.required.forEach(k=>{if(!head.includes(k))errors.push("عمود مفقود في ملف CSV: "+k);});
+  if(errors.length)return{rows,errors,warnings};
+  const get=(cells,k)=>{const i=head.indexOf(k);return i>=0?String(cells[i]==null?"":cells[i]).trim():"";};
+  body.forEach((cells,i)=>{
+    const row={id:cfg.prefix+"IMP"+Date.now()+"-"+(i+1),...cfg.map(k=>get(cells,k))};
+    const v=cfg.validate(row,(existing||[]).concat(rows),row.id);
+    v.errors.forEach(e=>errors.push("سطر "+(i+2)+": "+e));
+    v.warnings.forEach(w=>warnings.push("سطر "+(i+2)+": "+w));
+    if(v.ok)rows.push(row);});
+  return{rows,errors,warnings};
+}
+function toV4CSV(kind,rows){
+  const esc=v=>{const s=String(v==null?"":v);return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+  const defs={
+    settlements:["branch,platform,period_from,period_to,payout_date,gross,restaurant_discount,commission_pct,ads,refunds,other_deductions,credits,statement_payout,bank_deposit,status,owner,due_date,note",
+      r=>[r.branch,r.platform,r.periodFrom,r.periodTo,r.payoutDate,r.gross,r.restaurantDiscount,r.commissionPct,r.ads,r.refunds,r.otherDeductions,r.credits,r.statementPayout,r.bankDeposit,r.status,r.owner,r.dueDate,r.note]],
+    budgets:["month,branch,target_covers,avg_check,food_pct,labor_hours,wage_rate,controllable,fixed,other_variable_pct,open_days,variance_reason,next_action,action_owner,action_due,note",
+      r=>[r.month,r.branch,r.targetCovers,r.avgCheck,r.foodPct,r.laborHours,r.wageRate,r.controllable,r.fixed,r.otherVariablePct,r.openDays,r.varianceReason,r.nextAction,r.actionOwner,r.actionDue,r.note]],
+    ops:["date,branch,orders,covers,labor_hours,discounts,refunds,seats,open_hours,closed,note",
+      r=>[r.date,r.branch,r.orders,r.covers,r.laborHours,r.discounts,r.refunds,r.seats,r.openHours,r.closed?1:0,r.note]]};
+  const d=defs[kind];if(!d)return"";
+  return[d[0]].concat((rows||[]).map(r=>d[1](r).map(esc).join(","))).join("\n");
+}
+
 function buildSpreadsheetML(sheets,title){
   const escX=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   const cell=v=>{const n=typeof v==="number"?v:parseAmount(v);
@@ -862,7 +1172,7 @@ if(typeof module!=="undefined"&&module.exports){
     filterRows,sumBy,commissionsOf,pnlFor,zeroChecks,toCSV,parseCSV,round2,
     isValidISODate,isSettledStatus,isOpenDifference,varianceFlag,validateDailyRow,validateExpenseRow,
     parseDailyCSV,parseExpensesCSV,toExpensesCSV,makeBackup,validateBackup,prevMonth,
-    periodComparison,branchRanking,differenceAging,buildSpreadsheetML,parseAmount,CREDIT_STATUSES,CREDIT_REASONS,CHECKLIST_ITEMS,creditAmount,creditRemaining,isPendingCredit,validateCreditRow,creditSummary,ingredientChange,validateIngredientRow,ingredientAlerts,checklistProgress,validateChecklistRow,checklistSummary};
+    periodComparison,branchRanking,differenceAging,buildSpreadsheetML,parseAmount,CREDIT_STATUSES,CREDIT_REASONS,CHECKLIST_ITEMS,creditAmount,creditRemaining,isPendingCredit,validateCreditRow,creditSummary,ingredientChange,validateIngredientRow,ingredientAlerts,checklistProgress,validateChecklistRow,checklistSummary,SETTLEMENT_STATUSES,daysBetween,settlementCalc,validateSettlementRow,settlementSummary,budgetCalc,validateBudgetRow,daysInMonth,budgetVsActual,validateOpsRow,branchScorecard,v4ZeroChecks,parseV4CSV,toV4CSV};
 }
 /* CORE END */
 
@@ -872,10 +1182,10 @@ let state=loadState();
 let activeTab="dashboard";
 const TABS=[["dashboard","لوحة المؤشرات"],["daily","التسوية اليومية"],["commissions","العمولات"],
 ["differences","فروق النقدية"],["expenses","المصروفات"],["pnl","P&L الفروع"],
-["compare","مقارنة الفروع"],["control","رقابة يومية v3"],["report","التقرير الشهري"],["checks","الفحوصات الصفرية"],["guide","دليل الاستخدام"]];
+["compare","مقارنة الفروع"],["control","رقابة يومية v3"],["v4","تسويات وموازنة v4"],["report","التقرير الشهري"],["checks","الفحوصات الصفرية"],["guide","دليل الاستخدام"]];
 function cloneSeed(){const s=JSON.parse(JSON.stringify(SEED));
   s.branches=BRANCHES.slice();s.meta={mode:"demo"};return s;}
-function blankState(){return{daily:[],expenses:[],credits:[],ingredients:[],checklists:[],settings:{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10},
+function blankState(){return{daily:[],expenses:[],credits:[],ingredients:[],checklists:[],settlements:[],budgets:[],ops:[],settings:{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10,settlementTolerance:1},
   branches:BRANCHES.slice(),meta:{mode:"blank"}};}
 function loadState(){
   try{const raw=localStorage.getItem(LS_KEY);
@@ -883,25 +1193,27 @@ function loadState(){
       if(s&&Array.isArray(s.daily)&&Array.isArray(s.expenses)&&s.settings){
         /* preserve existing users' data exactly; only add v2 fields if missing */
         if(!Array.isArray(s.branches)||!s.branches.length)s.branches=BRANCHES.slice();
-        ["credits","ingredients","checklists"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];});
+        ["credits","ingredients","checklists","settlements","budgets","ops"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];});
         if(!num(s.settings.priceAlertPct))s.settings.priceAlertPct=10;
+        if(!num(s.settings.settlementTolerance))s.settings.settlementTolerance=1;
         if(!s.meta)s.meta={mode:(s.daily.some(r=>String(r.note||"").includes("SAMPLE"))?"demo":"real")};
         return s;}}}catch(e){}
   return blankState(); /* v2: first load starts EMPTY — demo is opt-in via button */
 }
 function branches(){return (state.branches&&state.branches.length)?state.branches:BRANCHES;}
 function isDemo(){return state.meta&&state.meta.mode==="demo";}
+function hasData(){return state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length||(state.settlements||[]).length||(state.budgets||[]).length||(state.ops||[]).length;}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
   const el=document.getElementById("stateNote");
   if(el)el.textContent="محفوظ محليًا في متصفحك فقط (localStorage) — "+state.daily.length+
-    " صف تسوية و"+state.expenses.length+" مصروف. لا يُرسل لأي خادم.";
+    " صف تسوية و"+state.expenses.length+" مصروف و"+(state.settlements||[]).length+" تسوية منصة و"+(state.budgets||[]).length+" موازنة و"+(state.ops||[]).length+" صف تشغيل. لا يرسل لاي خادم.";
   const badge=document.getElementById("modeBadge");
   if(badge)badge.textContent=isDemo()?"SAMPLE — بيانات تجريبية خيالية (وضع العرض)"
-    :(state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length)?"بياناتك الفعلية — محفوظة محليًا فقط":"v3 real-use — ابدأ فارغًا أو حمّل SAMPLE";
+    :hasData()?"بياناتك الفعلية — محفوظة محليًا فقط" :"v4 — ابدأ فارغا أو حمل SAMPLE";
   renderBanner();}
 function renderBanner(){
   const el=document.getElementById("welcomeBanner");if(!el)return;
-  if(state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length){el.innerHTML=isDemo()?
+  if(hasData()){el.innerHTML=isDemo()?
     `<div class="banner" role="note"><h2>أنت في وضع العرض — بيانات SAMPLE تجريبية خيالية</h2>
      <p class="note">هذه الأرقام للاستكشاف فقط وليست بيانات حقيقية. لبدء الاستخدام الفعلي: امسح كل البيانات من زر «إعادة تهيئة» ثم أدخل صفوفك، أو استورد CSV. خذ نسخة JSON احتياطية قبل المسح إن أردت الاحتفاظ بها.</p></div>`:"";
     return;}
@@ -915,7 +1227,7 @@ function renderBanner(){
   if(bg)bg.addEventListener("click",()=>{activeTab="guide";render();});
 }
 function loadDemo(){
-  if((state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length)&&
+  if(hasData()&&
      !confirm("تحميل بيانات SAMPLE التجريبية سيستبدل البيانات الحالية. متابعة؟ (خذ نسخة JSON أولًا إن احتجتها)"))return;
   state=cloneSeed();save();initFilters();render();
 }
@@ -927,8 +1239,8 @@ function filters(){return{branch:$("fBranch").value,month:$("fMonth").value,sear
 function view(){const f=filters();
   return{daily:filterRows(state.daily,f),expenses:filterRows(state.expenses,f),f};}
 function kpi(label,value,sub){return `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub||""}</div></div>`;}
-function checksHTML(daily,expenses){
-  return `<div class="checks">${zeroChecks(daily,expenses,state.settings,branches()).map(c=>{
+function checksHTML(daily,expenses){const all=zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state));
+  return `<div class="checks">${all.map(c=>{
     const ok=Math.abs(c.value)<0.005;
     return `<div class="check"><div>${esc(c.label)}</div><div class="val ${ok?"zero":"neg"}">${fmt(c.value)} ${ok?"✓":"⚠"}</div>
     <div class="note">${ok?"صفر — مترابط":"يوجد فرق يحتاج مراجعة"}</div></div>`;}).join("")}</div>`;
@@ -1195,6 +1507,162 @@ function checklistsHTML(){
   </section>`;
 }
 function controlHTML(){return creditsHTML()+ingredientsHTML()+checklistsHTML();}
+function branchOptions(sel){return branches().map(b=>`<option ${b===sel?"selected":""}>${esc(b)}</option>`).join("");}
+function settlementForm(){
+  return `<form class="crud" id="settlementForm" aria-label="تسوية منصة">
+  <input type="hidden" id="stId">
+  <div class="field"><label for="stBranch">الفرع</label><select id="stBranch">${branchOptions()}</select></div>
+  <div class="field"><label for="stPlatform">المنصة او بوابة الدفع</label><input id="stPlatform" required placeholder="اسم عام من كشفك"></div>
+  <div class="field"><label for="stFrom">من تاريخ</label><input id="stFrom" type="date" required></div>
+  <div class="field"><label for="stTo">الى تاريخ</label><input id="stTo" type="date" required></div>
+  <div class="field"><label for="stPayout">تاريخ الدفعة</label><input id="stPayout" type="date"></div>
+  <div class="field"><label for="stGross">اجمالي مؤهل ج.م</label><input id="stGross" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label for="stDiscount">خصم يتحمله المطعم</label><input id="stDiscount" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stPct">نسبة العمولة المتفق عليها %</label><input id="stPct" type="number" min="0" max="100" step="0.01" value="15"></div>
+  <div class="field"><label for="stAds">اعلانات</label><input id="stAds" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stRefunds">مرتجعات على المطعم</label><input id="stRefunds" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stOther">خصومات اخرى</label><input id="stOther" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stCredits">اضافات تسوية</label><input id="stCredits" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stStatement">دفعة الكشف</label><input id="stStatement" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stBank">ايداع البنك</label><input id="stBank" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="stStatus">الحالة</label><select id="stStatus">${SETTLEMENT_STATUSES.map(x=>`<option>${x}</option>`).join("")}</select></div>
+  <div class="field"><label for="stOwner">مسؤول المتابعة</label><input id="stOwner"></div>
+  <div class="field"><label for="stDue">تاريخ الاستحقاق</label><input id="stDue" type="date"></div>
+  <div class="field"><label for="stNote">ملاحظة</label><input id="stNote"></div>
+  <div class="actions"><button class="btn" type="submit">حفظ تسوية المنصة</button>
+  <button class="btn ghost" type="button" id="stReset">تفريغ النموذج</button></div></form>`;
+}
+function settlementsHTML(){
+  const s=settlementSummary(state.settlements||[],state.settings.settlementTolerance);
+  const rows=s.items.map(r=>`<tr><td>${esc(r.branch)}</td><td>${esc(r.platform)}</td>
+    <td>${esc(r.periodFrom)} الى ${esc(r.periodTo)}</td><td class="num">${fmt(r.gross)}</td>
+    <td class="num">${fmt(r.commission)}</td><td class="num">${fmt(r.expected)}</td>
+    <td class="num">${fmt(r.statement)}</td><td class="num ${Math.abs(r.statementVariance)>1?"neg":"pos"}">${fmt(r.statementVariance)}</td>
+    <td class="num">${fmt(r.bank)}</td><td class="num">${fmt(r.bankVariance)}</td>
+    <td class="num">${fmt(r.effectiveTakePct)}%</td><td class="num">${fmt(r.refundPct)}%</td>
+    <td class="num">${r.payoutLagDays==null?"—":r.payoutLagDays}</td>
+    <td><span class="chip ${r.open?"warn":"ok"}">${esc(r.status)}</span><br><span class="note">${esc(r.owner||"")} ${esc(r.dueDate||"")}</span></td>
+    <td><button class="btn ghost small" type="button" data-edit-settlement="${esc(r.id)}">تعديل</button>
+    <button class="btn danger small" type="button" data-del-settlement="${esc(r.id)}">حذف</button></td></tr>`).join("");
+  const plat=s.platforms.map(x=>`<tr><td>${esc(x.platform)}</td><td class="num">${x.count}</td>
+    <td class="num">${fmt(x.gross)}</td><td class="num">${fmt(x.expected)}</td>
+    <td class="num">${fmt(x.effectiveTakePct)}%</td><td class="num">${fmt(x.refundPct)}%</td>
+    <td class="num">${fmt(x.openVariance)}</td></tr>`).join("");
+  return `<section class="panel"><h2>تسوية دفعات المنصات وبوابات الدفع v4</h2>
+  <p class="note">المتوقع = الاجمالي المؤهل − خصم المطعم − العمولة المتفق عليها − اعلانات − مرتجعات − خصومات اخرى + اضافات. قارنه بدفعة الكشف ثم بايداع البنك، ولا تسجل صافي الدفعة كمبيعات. ادخال يدوي او استيراد من كشفك، بلا ربط خارجي.</p>
+  <div class="kpis">${kpi("اجمالي مؤهل",fmt(s.gross)+" ج.م",s.count+" تسوية")}
+  ${kpi("متوقع الدفعات",fmt(s.expected)+" ج.م","كشف "+fmt(s.statement)+" ج.م")}
+  ${kpi("فروق مفتوحة",fmt(s.openVariance)+" ج.م",s.openCount+" مفتوحة · "+s.overdue+" متاخرة")}
+  ${kpi("ايداعات بنك مسجلة",fmt(s.bank)+" ج.م","فرق البنك يظهر لكل صف")}</div>
+  <div class="field" style="max-width:280px;margin:14px 0"><label for="setTolerance">حد فرق التسوية المقبول ج.م</label>
+  <input id="setTolerance" type="number" min="0" step="0.01" value="${state.settings.settlementTolerance}"></div>
+  ${settlementForm()}
+  ${rows?`<div class="tablebox"><table aria-label="تسويات المنصات"><thead><tr><th>الفرع</th><th>المنصة</th><th>الفترة</th>
+  <th class="num">اجمالي مؤهل</th><th class="num">عمولة متوقعة</th><th class="num">متوقع</th><th class="num">كشف</th>
+  <th class="num">فرق كشف</th><th class="num">بنك</th><th class="num">فرق بنك</th><th class="num">اقتطاع فعلي %</th>
+  <th class="num">مرتجعات %</th><th class="num">ايام حتى الدفعة</th><th>حالة ومتابعة</th><th>اجراء</th></tr></thead>
+  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا تسويات بعد — ادخل اول كشف منصة او استورد CSV v4.</p>'}
+  ${plat?`<h3 style="margin-top:16px">مقارنة المنصات بالتكلفة الفعلية</h3><div class="tablebox"><table aria-label="مقارنة المنصات">
+  <thead><tr><th>المنصة</th><th class="num">تسويات</th><th class="num">اجمالي</th><th class="num">متوقع</th>
+  <th class="num">اقتطاع فعلي %</th><th class="num">مرتجعات %</th><th class="num">فروق مفتوحة</th></tr></thead>
+  <tbody>${plat}</tbody></table></div>`:""}</section>`;
+}
+function budgetForm(){
+  return `<form class="crud" id="budgetForm" aria-label="موازنة فرع">
+  <input type="hidden" id="bgId">
+  <div class="field"><label for="bgMonth">الشهر</label><input id="bgMonth" type="month" required value="${esc(filters().month||"")}"></div>
+  <div class="field"><label for="bgBranch">الفرع</label><select id="bgBranch">${branchOptions()}</select></div>
+  <div class="field"><label for="bgCovers">عملاء مستهدفون</label><input id="bgCovers" type="number" min="0" step="1" required></div>
+  <div class="field"><label for="bgCheck">متوسط فاتورة ج.م</label><input id="bgCheck" type="number" min="0" step="0.01" required></div>
+  <div class="field"><label for="bgFoodPct">تكلفة طعام %</label><input id="bgFoodPct" type="number" min="0" max="100" step="0.1" value="31"></div>
+  <div class="field"><label for="bgHours">ساعات عمل مخططة</label><input id="bgHours" type="number" min="0" step="0.5"></div>
+  <div class="field"><label for="bgWage">اجر ساعة ج.م</label><input id="bgWage" type="number" min="0" step="0.01"></div>
+  <div class="field"><label for="bgControllable">قابلة للتحكم ج.م</label><input id="bgControllable" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="bgFixed">ثابتة ج.م</label><input id="bgFixed" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="bgOtherVar">متغير اخر % (تغليف وعمولات)</label><input id="bgOtherVar" type="number" min="0" max="100" step="0.1" value="5"></div>
+  <div class="field"><label for="bgOpenDays">ايام فتح</label><input id="bgOpenDays" type="number" min="1" max="31" step="1" value="30"></div>
+  <div class="field"><label for="bgReason">سبب انحراف</label><input id="bgReason"></div>
+  <div class="field"><label for="bgAction">اجراء تال واحد</label><input id="bgAction"></div>
+  <div class="field"><label for="bgOwner">مسؤول الاجراء</label><input id="bgOwner"></div>
+  <div class="field"><label for="bgDue">تاريخ الاجراء</label><input id="bgDue" type="date"></div>
+  <div class="field"><label for="bgNote">ملاحظة</label><input id="bgNote"></div>
+  <div class="actions"><button class="btn" type="submit">حفظ موازنة الفرع</button>
+  <button class="btn ghost" type="button" id="bgReset">تفريغ النموذج</button></div></form>`;
+}
+function budgetsHTML(){
+  const month=filters().month;
+  const list=(state.budgets||[]).filter(r=>!month||r.month===month)
+    .map(r=>budgetVsActual(r,state.daily,state.expenses,state.settings));
+  const rows=list.map(r=>`<tr><td>${esc(r.branch)}<br><span class="note">${esc(r.month)}</span></td>
+    <td class="num">${fmt(r.targetSales)}</td><td class="num">${fmt(r.actual.revenue)}</td>
+    <td class="num">${fmt(r.salesAttainmentPct)}%</td><td class="num">${fmt(r.forecastSales)}</td>
+    <td class="num">${fmt(r.forecastAttainmentPct)}%</td><td class="num">${fmt(r.requiredDailySales)}</td>
+    <td class="num">${fmt(r.foodBudget)}<br><span class="note">فعلي ${fmt(r.actualFoodPct)}%</span></td>
+    <td class="num">${fmt(r.laborBudget)}<br><span class="note">${fmt(r.laborBudgetPct)}% هدف · فعلي ${fmt(r.actualLaborPct)}%</span></td>
+    <td class="num">${fmt(r.primeBudgetPct)}%</td><td class="num">${fmt(r.operatingBudget)}</td>
+    <td class="num">${r.breakEvenSales==null?"—":fmt(r.breakEvenSales)}<br><span class="note">${r.breakEvenCoversPerDay==null?"":fmt(r.breakEvenCoversPerDay)+" عميل يوميا"}</span></td>
+    <td>${esc(r.varianceReason||"—")}<br><span class="note">${esc(r.nextAction||"")} · ${esc(r.actionOwner||"")} ${esc(r.actionDue||"")}</span></td>
+    <td><button class="btn ghost small" type="button" data-edit-budget="${esc(r.id)}">تعديل</button>
+    <button class="btn danger small" type="button" data-del-budget="${esc(r.id)}">حذف</button></td></tr>`).join("");
+  return `<section class="panel"><h2>موازنة فرع بالمحركات وتوقع نهاية الشهر v4</h2>
+  <p class="note">المبيعات من عملاء × متوسط فاتورة، الطعام نسبة، والاجور ساعات × اجر ساعة. التوقع يمدد متوسط ايام الادخال الفعلية الى ايام الشهر، فهو تنبيه مبكر لا وعد. الموازنة ثابتة للمقارنة، والتوقع يتحرك مع الادخال.</p>
+  ${budgetForm()}
+  ${rows?`<div class="tablebox"><table aria-label="موازنة مقابل فعلي"><thead><tr><th>فرع وشهر</th>
+  <th class="num">هدف مبيعات</th><th class="num">فعلي حتى الان</th><th class="num">تحقق %</th>
+  <th class="num">توقع شهر</th><th class="num">توقع تحقق %</th><th class="num">مطلوب يوميا لباقي الشهر</th>
+  <th class="num">طعام مستهدف</th><th class="num">اجور مستهدفة</th><th class="num">Prime هدف %</th>
+  <th class="num">ربح تشغيل مستهدف</th><th class="num">مبيعات تعادل</th><th>سبب واجراء</th><th>اجراء</th></tr></thead>
+  <tbody>${rows}</tbody></table></div>`:'<p class="note">لا موازنة لهذا الشهر بعد — ادخل هدف فرع واحد اولا.</p>'}</section>`;
+}
+function opsForm(){
+  return `<form class="crud" id="opsForm" aria-label="تشغيل يومي">
+  <input type="hidden" id="opId">
+  <div class="field"><label for="opDate">التاريخ</label><input id="opDate" type="date" required></div>
+  <div class="field"><label for="opBranch">الفرع</label><select id="opBranch">${branchOptions()}</select></div>
+  <div class="field"><label for="opOrders">طلبات مدفوعة</label><input id="opOrders" type="number" min="0" step="1" required></div>
+  <div class="field"><label for="opCovers">عدد عملاء</label><input id="opCovers" type="number" min="0" step="1" required></div>
+  <div class="field"><label for="opHours">ساعات عمل فعلية</label><input id="opHours" type="number" min="0" step="0.25" required></div>
+  <div class="field"><label for="opDiscounts">خصومات ج.م</label><input id="opDiscounts" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="opRefunds">مرتجعات ج.م</label><input id="opRefunds" type="number" min="0" step="0.01" value="0"></div>
+  <div class="field"><label for="opSeats">مقاعد</label><input id="opSeats" type="number" min="0" step="1" value="0"></div>
+  <div class="field"><label for="opOpenHours">ساعات فتح</label><input id="opOpenHours" type="number" min="0" max="24" step="0.25" value="12"></div>
+  <div class="field"><label><input id="opClosed" type="checkbox"> يوم مغلق</label></div>
+  <div class="field"><label for="opNote">ملاحظة</label><input id="opNote"></div>
+  <div class="actions"><button class="btn" type="submit">حفظ تشغيل اليوم</button>
+  <button class="btn ghost" type="button" id="opReset">تفريغ النموذج</button></div></form>`;
+}
+function scorecardHTML(month){
+  const cards=branchScorecard(state.ops||[],state.daily,state.expenses,state.settings,branches(),month||filters().month);
+  const show=v=>v==null?"—":fmt(v);
+  return `<div class="score-grid">${cards.map(r=>`<article class="score-card"><h3>${esc(r.branch)}</h3>
+    <span class="chip ${r.remainingPct>=30?"ok":r.remainingPct>=20?"warn":"bad"}">متبقي بعد Prime وعمولات ${fmt(r.remainingPct)}%</span>
+    <dl><dt>مبيعات</dt><dd>${fmt(r.revenue)}</dd><dt>متوسط فاتورة</dt><dd>${show(r.avgCheck)}</dd>
+    <dt>انفاق عميل</dt><dd>${show(r.spendPerCover)}</dd><dt>مبيعات ساعة عمل</dt><dd>${show(r.salesPerLaborHour)}</dd>
+    <dt>طلبات ساعة عمل</dt><dd>${show(r.ordersPerLaborHour)}</dd><dt>Prime Cost %</dt><dd>${fmt(r.primeCostPct)}%</dd>
+    <dt>حصة توصيل %</dt><dd>${fmt(r.deliverySharePct)}%</dd><dt>خصومات %</dt><dd>${fmt(r.discountPct)}%</dd>
+    <dt>مرتجعات %</dt><dd>${fmt(r.refundPct)}%</dd><dt>مبيعات مقعد ساعة</dt><dd>${show(r.salesPerSeatHour)}</dd>
+    <dt>صافي تقديري</dt><dd>${fmt(r.net)}</dd><dt>ايام مفتوحة / مغلقة</dt><dd>${r.openDays} / ${r.closedDays}</dd></dl></article>`).join("")}</div>`;
+}
+function opsHTML(){
+  const month=filters().month;
+  const list=(state.ops||[]).filter(r=>!month||String(r.date).slice(0,7)===month)
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const rows=list.map(r=>`<tr><td>${esc(r.date)}</td><td>${esc(r.branch)}</td>
+    <td class="num">${fmt0(r.orders)}</td><td class="num">${fmt0(r.covers)}</td><td class="num">${fmt(r.laborHours)}</td>
+    <td class="num">${fmt(r.discounts)}</td><td class="num">${fmt(r.refunds)}</td>
+    <td>${r.closed?'<span class="chip warn">مغلق</span>':'<span class="chip ok">مفتوح</span>'}</td>
+    <td><button class="btn ghost small" type="button" data-edit-ops="${esc(r.id)}">تعديل</button>
+    <button class="btn danger small" type="button" data-del-ops="${esc(r.id)}">حذف</button></td></tr>`).join("");
+  return `<section class="panel"><h2>تشغيل يومي وبطاقة فروع عادلة v4</h2>
+  <p class="note">عرف الطلب والعميل وساعة العمل بنفس الطريقة في كل فرع. البطاقة تقسم على الطلبات وساعات العمل والمقاعد وتخصم تكلفة قناة التوصيل، فتظهر جودة التشغيل لا حجم الفرع فقط.</p>
+  ${scorecardHTML(month)}<h3 style="margin-top:18px">ادخال تشغيل يومي</h3>${opsForm()}
+  ${rows?`<div class="tablebox"><table aria-label="تشغيل يومي"><thead><tr><th>تاريخ</th><th>فرع</th>
+  <th class="num">طلبات</th><th class="num">عملاء</th><th class="num">ساعات عمل</th><th class="num">خصومات</th>
+  <th class="num">مرتجعات</th><th>حالة</th><th>اجراء</th></tr></thead><tbody>${rows}</tbody></table></div>`
+  :'<p class="note">لا صفوف تشغيل لهذا الشهر بعد.</p>'}</section>`;
+}
+function v4HTML(){return settlementsHTML()+budgetsHTML()+opsHTML();}
+
 function guideHTML(){
   return `<section class="panel guide"><h2>دليل الاستخدام — سير العمل الحقيقي خطوة بخطوة</h2>
   <p class="note">هذا النظام أداة تسوية وتقارير محلية في متصفحك: لا حسابات، لا خادم، لا إرسال بيانات. احفظ نسخة JSON احتياطية بانتظام لأن مسح بيانات المتصفح يمسح البيانات المحلية.</p>
@@ -1225,6 +1693,12 @@ function guideHTML(){
     <li>ائتمان مورد منتظر: سجل نقص او تالف او سعر اعلى من المتفق يوم الاستلام، برقم فاتورة ومرجع تسليم ومسؤول وتاريخ متابعة، وحدث المخصوم ورقم فاتورة الخصم حتى لا يدفع كاملا مرتين.</li>
     <li>اسعار مكونات: حدث اعلى مكونات تكلفة اسبوعيا من فواتير المورد، وراجع التنبيهات عند حد النسبة والاثر الشهري قبل تغيير وصفة او سعر طبق.</li>
     <li>اغلاق فرع ويوم: اكمل البنود الثمانية ووقع كاشير ومدير وسجل مرجع ايداع وتفسير فرق في نفس الليلة.</li></ul>
+  <h3>٨) تسويات وموازنة وبطاقة فروع v4</h3><ul>
+    <li>تسوية منصة: ادخل لكل فرع ومنصة وفترة الاجمالي المؤهل وخصم المطعم ونسبة العمولة المتفق عليها والاعلانات والمرتجعات والخصومات الاخرى والاضافات، ثم دفعة الكشف وايداع البنك. المتوقع لا يساوي المبيعات، وفرق الكشف وفرق البنك يظهران منفصلين مع مسؤول وتاريخ استحقاق.</li>
+    <li>موازنة فرع: المبيعات المستهدفة من عدد العملاء × متوسط الفاتورة، تكلفة الطعام نسبة من المبيعات، والاجور من ساعات مخططة × اجر الساعة. راجع الفعلي والتوقع حسب ايام الادخال والمطلوب يوميا في باقي الشهر، واكتب سبب الانحراف واجراء واحدا بمسؤول وتاريخ.</li>
+    <li>تشغيل يومي: طلبات وعملاء وساعات عمل فعلية وخصومات ومرتجعات ومقاعد وساعات فتح. البطاقة تقارن متوسط الفاتورة ومبيعات ساعة العمل وحصة التوصيل والمتبقي بعد Prime Cost والعمولات، فلا يفوز الفرع الاكبر لمجرد حجمه.</li>
+    <li>نقطة التعادل تقدير: عبء ثابت يشمل الاجور المخططة والمصروفات القابلة للتحكم والثابتة، مقسوما على نسبة المساهمة بعد تكلفة الطعام والمتغير الاخر. راجع الافتراضات قبل اي قرار.</li>
+    <li>استيراد v4 من الزر اعلى الصفحة: اكتب في اول سطر من الملف نوعا واحدا من settlements او budgets او ops ثم العناوين في السطر الثاني، وستظهر معاينة باخطاء مرقمة قبل الحفظ. التصدير يخرج 3 ملفات CSV منفصلة.</li></ul>
   <h3>حدود صريحة</h3>
   <p class="note">أداة تسوية وتقارير تقديرية، ليست نظام تشغيل مطاعم ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب، ولا تُعدّ إقرارات. الصافي تقديري لأنه يعتمد على اكتمال إدخالك ونسب العمولات التي تدخلها.</p>
   <h3>إعادة تسمية الفروع</h3>
@@ -1254,6 +1728,9 @@ function reportHTML(daily,expenses,month){
     <section class="panel"><h3>الفروق المفتوحة وأعمارها</h3>${agingHTML(daily)}</section>
     <section class="panel"><h3>رقابة v3: ائتمان مورد واسعار واغلاق يوم</h3>
     <p class="note">ائتمان مورد منتظر ${fmt(creditSummary(state.credits||[]).pendingAmount)} ج.م في ${creditSummary(state.credits||[]).pendingCount} مطالبة، تنبيهات اسعار مفتوحة ${ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).alertCount} باثر شهري ${fmt(ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).monthlyImpact)} ج.م، واغلاقات يوم غير مكتملة ${checklistSummary(state.checklists||[]).incomplete}.</p></section>
+    <section class="panel"><h3>v4: تسويات منصات وموازنة وبطاقة فروع</h3>
+    <p class="note">تسويات مفتوحة ${settlementSummary(state.settlements||[],state.settings.settlementTolerance).openCount} بفروق كشف ${fmt(settlementSummary(state.settlements||[],state.settings.settlementTolerance).openVariance)} ج.م، وموازنات فروع ${(state.budgets||[]).length} بهدف مبيعات ${fmt((state.budgets||[]).reduce((a,r)=>a+budgetCalc(r).targetSales,0))} ج.م، وصفوف تشغيل ${(state.ops||[]).length}.</p>
+    ${scorecardHTML(month)}</section>
     <section class="panel"><h3>الفحوصات الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
 }
 
@@ -1276,6 +1753,9 @@ function render(){
       ${kpi("ائتمان مورد منتظر",fmt(creditSummary(state.credits||[]).pendingAmount)+" ج.م",creditSummary(state.credits||[]).pendingCount+" مطالبة مفتوحة")}
       ${kpi("تنبيهات اسعار مكونات",ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).alertCount,"اثر شهري "+fmt(ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).monthlyImpact)+" ج.م")}
       ${kpi("اغلاق يوم غير مكتمل",checklistSummary(state.checklists||[]).incomplete,"من "+checklistSummary(state.checklists||[]).total+" اغلاق")}
+      ${kpi("فروق تسويات منصات مفتوحة",fmt(settlementSummary(state.settlements||[],state.settings.settlementTolerance).openVariance)+" ج.م",settlementSummary(state.settlements||[],state.settings.settlementTolerance).openCount+" تسوية مفتوحة")}
+      ${kpi("موازنات فروع v4",(state.budgets||[]).length,"هدف مبيعات "+fmt((state.budgets||[]).reduce((a,r)=>a+budgetCalc(r).targetSales,0))+" ج.م")}
+      ${kpi("صفوف تشغيل يومية",(state.ops||[]).length,"طلبات وعملاء وساعات عمل للبطاقة العادلة")}
       </div></section>
       <div class="grid2">
         <section class="panel"><h3>مبيعات الفروع</h3>${branchBars(daily)}</section>
@@ -1349,6 +1829,8 @@ function render(){
       <section class="panel"><h3>مقارنة الفترة بالشهر السابق</h3>${periodHTML(filters().month)}</section>`;
   }else if(activeTab==="control"){
     html=controlHTML();
+  }else if(activeTab==="v4"){
+    html=v4HTML();
   }else if(activeTab==="report"){
     html=reportHTML(daily,expenses,filters().month);
   }else if(activeTab==="guide"){
@@ -1423,6 +1905,9 @@ function bindDynamic(){
     state.expenses.forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
     (state.credits||[]).forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
     (state.checklists||[]).forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
+    (state.settlements||[]).forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
+    (state.budgets||[]).forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
+    (state.ops||[]).forEach(r=>{if(rename[r.branch])r.branch=rename[r.branch];});
     state.branches=names;save();initFilters();render();
     alert("تم حفظ أسماء الفروع وتحديث الصفوف الحالية.");});
 
@@ -1485,6 +1970,60 @@ function bindDynamic(){
   if(pr)pr.addEventListener("click",printReport);
   const rx=$("btnReportXls");
   if(rx)rx.addEventListener("click",exportReportXls);
+  /* v4 forms */
+  saveRow("settlementForm",()=>({id:$("stId").value||("ST"+Date.now()),branch:$("stBranch").value,
+    platform:$("stPlatform").value.trim(),periodFrom:$("stFrom").value,periodTo:$("stTo").value,
+    payoutDate:$("stPayout").value,gross:num($("stGross").value),restaurantDiscount:num($("stDiscount").value),
+    commissionPct:num($("stPct").value),ads:num($("stAds").value),refunds:num($("stRefunds").value),
+    otherDeductions:num($("stOther").value),credits:num($("stCredits").value),
+    statementPayout:num($("stStatement").value),bankDeposit:num($("stBank").value),
+    status:$("stStatus").value,owner:$("stOwner").value.trim(),dueDate:$("stDue").value,
+    note:$("stNote").value.trim()}),
+    r=>validateSettlementRow(r,state.settlements||[],r.id),"settlements");
+  saveRow("budgetForm",()=>({id:$("bgId").value||("BG"+Date.now()),month:$("bgMonth").value,
+    branch:$("bgBranch").value,targetCovers:num($("bgCovers").value),avgCheck:num($("bgCheck").value),
+    foodPct:num($("bgFoodPct").value),laborHours:num($("bgHours").value),wageRate:num($("bgWage").value),
+    controllable:num($("bgControllable").value),fixed:num($("bgFixed").value),
+    otherVariablePct:num($("bgOtherVar").value),openDays:num($("bgOpenDays").value),
+    varianceReason:$("bgReason").value.trim(),nextAction:$("bgAction").value.trim(),
+    actionOwner:$("bgOwner").value.trim(),actionDue:$("bgDue").value,note:$("bgNote").value.trim()}),
+    r=>validateBudgetRow(r,state.budgets||[],r.id),"budgets");
+  saveRow("opsForm",()=>({id:$("opId").value||("OP"+Date.now()),date:$("opDate").value,
+    branch:$("opBranch").value,orders:num($("opOrders").value),covers:num($("opCovers").value),
+    laborHours:num($("opHours").value),discounts:num($("opDiscounts").value),
+    refunds:num($("opRefunds").value),seats:num($("opSeats").value),
+    openHours:num($("opOpenHours").value),closed:$("opClosed").checked,note:$("opNote").value.trim()}),
+    r=>validateOpsRow(r,state.ops||[],r.id),"ops");
+  [["stReset"],["bgReset"],["opReset"]].forEach(([id])=>{const b=$(id);if(b)b.addEventListener("click",()=>render());});
+  const stol=$("setTolerance");
+  if(stol)stol.addEventListener("change",()=>{state.settings.settlementTolerance=Math.max(0,num(stol.value));save();render();});
+  const editV4=(attr,list,fill,form)=>document.querySelectorAll("["+attr+"]").forEach(b=>
+    b.addEventListener("click",()=>{const r=(state[list]||[]).find(x=>x.id===b.dataset[attr.replace("data-","").replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]);
+      if(!r)return;fill(r);$(form).scrollIntoView({behavior:"smooth"});}));
+  const delV4=(attr,list,label)=>document.querySelectorAll("["+attr+"]").forEach(b=>
+    b.addEventListener("click",()=>{const key=attr.replace("data-","").replace(/-([a-z])/g,(_,c)=>c.toUpperCase());
+      if(confirm("حذف "+label+"؟")){state[list]=(state[list]||[]).filter(x=>x.id!==b.dataset[key]);save();render();}}));
+  editV4("data-edit-settlement","settlements",r=>{$("stId").value=r.id;$("stBranch").value=r.branch;
+    $("stPlatform").value=r.platform;$("stFrom").value=r.periodFrom;$("stTo").value=r.periodTo;
+    $("stPayout").value=r.payoutDate||"";$("stGross").value=r.gross;$("stDiscount").value=r.restaurantDiscount;
+    $("stPct").value=r.commissionPct;$("stAds").value=r.ads;$("stRefunds").value=r.refunds;
+    $("stOther").value=r.otherDeductions;$("stCredits").value=r.credits;$("stStatement").value=r.statementPayout;
+    $("stBank").value=r.bankDeposit;$("stStatus").value=r.status;$("stOwner").value=r.owner||"";
+    $("stDue").value=r.dueDate||"";$("stNote").value=r.note||"";},"settlementForm");
+  editV4("data-edit-budget","budgets",r=>{$("bgId").value=r.id;$("bgMonth").value=r.month;
+    $("bgBranch").value=r.branch;$("bgCovers").value=r.targetCovers;$("bgCheck").value=r.avgCheck;
+    $("bgFoodPct").value=r.foodPct;$("bgHours").value=r.laborHours;$("bgWage").value=r.wageRate;
+    $("bgControllable").value=r.controllable;$("bgFixed").value=r.fixed;$("bgOtherVar").value=r.otherVariablePct;
+    $("bgOpenDays").value=r.openDays;$("bgReason").value=r.varianceReason||"";$("bgAction").value=r.nextAction||"";
+    $("bgOwner").value=r.actionOwner||"";$("bgDue").value=r.actionDue||"";$("bgNote").value=r.note||"";},"budgetForm");
+  editV4("data-edit-ops","ops",r=>{$("opId").value=r.id;$("opDate").value=r.date;$("opBranch").value=r.branch;
+    $("opOrders").value=r.orders;$("opCovers").value=r.covers;$("opHours").value=r.laborHours;
+    $("opDiscounts").value=r.discounts;$("opRefunds").value=r.refunds;$("opSeats").value=r.seats;
+    $("opOpenHours").value=r.openHours;$("opClosed").checked=!!r.closed;$("opNote").value=r.note||"";},"opsForm");
+  delV4("data-del-settlement","settlements","تسوية المنصة هذه");
+  delV4("data-del-budget","budgets","موازنة الفرع هذه");
+  delV4("data-del-ops","ops","صف التشغيل هذا");
+
 }
 function printReport(){
   if(activeTab!=="report"){activeTab="report";render();}
@@ -1520,8 +2059,16 @@ function exportReportXls(){
      rows:ingredientAlerts(state.ingredients||[],state.settings.priceAlertPct).items.map(r=>[r.name,r.unit,r.supplier,r.prevPrice,r.currPrice,r.pct,r.monthlyQty,r.monthlyImpact,r.updatedDate,r.owner,r.action,r.status])},
     {name:"اغلاق فرع ويوم",headers:["التاريخ","الفرع","اكتمال %","مقفل وموقع","الناقص","كاشير","مدير","مرجع ايداع","تفسير فرق","تسليم"],
      rows:(state.checklists||[]).map(r=>{const pr=checklistProgress(r);return[r.date,r.branch,pr.pct,pr.canClose?"نعم":"لا",pr.missing.join("، "),r.cashier,r.manager,r.depositRef,r.varianceNote,r.note];})},
+    {name:"تسويات منصات v4",headers:["فرع","منصة","من","الى","اجمالي مؤهل","عمولة متوقعة","متوقع","كشف","فرق كشف","بنك","فرق بنك","اقتطاع فعلي %","مرتجعات %","حالة","مسؤول","استحقاق"],
+     rows:settlementSummary(state.settlements||[],state.settings.settlementTolerance).items.map(r=>[r.branch,r.platform,r.periodFrom,r.periodTo,r.gross,r.commission,r.expected,r.statement,r.statementVariance,r.bank,r.bankVariance,r.effectiveTakePct,r.refundPct,r.status,r.owner,r.dueDate])},
+    {name:"موازنة وتوقع v4",headers:["شهر","فرع","هدف مبيعات","فعلي","تحقق %","توقع شهر","مطلوب يوميا","طعام هدف","اجور هدف","Prime هدف %","ربح تشغيل هدف","مبيعات تعادل","عملاء تعادل يوميا","سبب","اجراء","مسؤول","تاريخ"],
+     rows:(state.budgets||[]).map(r=>{const b=budgetVsActual(r,state.daily,state.expenses,state.settings);
+       return[b.month,b.branch,b.targetSales,b.actual.revenue,b.salesAttainmentPct,b.forecastSales,b.requiredDailySales,b.foodBudget,b.laborBudget,b.primeBudgetPct,b.operatingBudget,b.breakEvenSales,b.breakEvenCoversPerDay,b.varianceReason,b.nextAction,b.actionOwner,b.actionDue];})},
+    {name:"بطاقة فروع v4",headers:["فرع","مبيعات","طلبات","عملاء","ساعات عمل","متوسط فاتورة","مبيعات ساعة عمل","Prime %","حصة توصيل %","خصومات %","مرتجعات %","متبقي بعد Prime وعمولات","متبقي %","صافي تقديري"],
+     rows:branchScorecard(state.ops||[],state.daily,state.expenses,state.settings,branches(),month==="all"?"":month)
+       .map(r=>[r.branch,r.revenue,r.orders,r.covers,r.laborHours,r.avgCheck,r.salesPerLaborHour,r.primeCostPct,r.deliverySharePct,r.discountPct,r.refundPct,r.remaining,r.remainingPct,r.net])},
     {name:"فحوصات صفرية",headers:["الفحص","القيمة"],
-     rows:zeroChecks(daily,expenses,state.settings,branches()).map(c=>[c.label,c.value])}];
+     rows:zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state)).map(c=>[c.label,c.value])}];
   downloadFile("\uFEFF"+buildSpreadsheetML(sheets,"التقرير الشهري "+month),
     "restaurant-monthly-report-"+month+".xls","application/vnd.ms-excel;charset=utf-8");
 }
@@ -1529,7 +2076,7 @@ function initFilters(){
   const sel=$("fBranch");const cur=sel.value;
   sel.innerHTML='<option value="">كل الفروع</option>'+branches().map(b=>
     `<option ${b===cur?"selected":""}>${esc(b)}</option>`).join("");
-  const months=[...state.daily,...state.expenses].map(r=>String(r.date||"").slice(0,7))
+  const months=[...state.daily,...state.expenses,...(state.ops||[])].map(r=>String(r.date||"").slice(0,7)).concat((state.budgets||[]).map(r=>r.month))
     .filter(m=>/^\d{4}-\d{2}$/.test(m)).sort();
   $("fMonth").value=months.length?months[months.length-1]:new Date().toISOString().slice(0,7);
 }
@@ -1538,10 +2085,10 @@ $("btnPrint").addEventListener("click",()=>window.print());
 $("btnMonthlyPrint").addEventListener("click",printReport);
 $("btnLoadDemo").addEventListener("click",loadDemo);
 $("btnClear").addEventListener("click",()=>{
-  if(!state.daily.length&&!state.expenses.length&&!(state.credits||[]).length&&!(state.ingredients||[]).length&&!(state.checklists||[]).length){alert("لا توجد بيانات لمسحها — أنت تبدأ فارغًا بالفعل.");return;}
+  if(!hasData()){alert("لا توجد بيانات لمسحها — انت تبدأ فارغا بالفعل.");return;}
   if(!confirm("إعادة تهيئة / مسح كل البيانات؟ سيُحذف "+state.daily.length+" صف تسوية و"+
       state.expenses.length+" مصروف من هذا المتصفح. خذ نسخة JSON احتياطية أولًا إن احتجتها."))return;
-  if(!confirm("تأكيد أخير: المسح لا يمكن التراجع عنه من داخل التطبيق. متابعة؟"))return;
+  if(prompt("تاكيد اخير: اكتب كلمة مسح لحذف كل البيانات المحلية")!=="مسح"){alert("لم يتم المسح.");return;}
   const keepSettings=state.settings,keepBranches=branches().slice();
   state=blankState();state.settings=keepSettings;state.branches=keepBranches;
   save();initFilters();render();});
@@ -1557,7 +2104,8 @@ function showImportPreview(kind,result){
   pendingImport={kind,rows:result.rows};
   const el=$("importPreview");
   const list=(items,cls)=>items.length?`<ul class="${cls}">${items.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
-  el.innerHTML=`<div class="preview" role="alert"><h3>معاينة استيراد ${kind==="daily"?"التسوية اليومية":"المصروفات"} — لم يُحفظ شيء بعد</h3>
+  const kindLabel={daily:"التسوية اليومية",expenses:"المصروفات",settlements:"تسويات منصات v4",budgets:"موازنة فروع v4",ops:"تشغيل يومي v4"}[kind]||kind;
+  el.innerHTML=`<div class="preview" role="alert"><h3>معاينة استيراد ${kindLabel} — لم يحفظ شيء بعد</h3>
     <p>صفوف صالحة: <strong>${result.rows.length}</strong> · أخطاء: <strong>${result.errors.length}</strong> (تُستبعد صفوفها) · تحذيرات: <strong>${result.warnings.length}</strong></p>
     ${list(result.errors,"err")}${list(result.warnings,"warn-t")}
     ${result.rows.length?`<div class="actions">
@@ -1570,7 +2118,8 @@ function showImportPreview(kind,result){
   const done=mode=>{
     if(mode&&pendingImport){
       if(kind==="daily")state.daily=mode==="replace"?pendingImport.rows:state.daily.concat(pendingImport.rows);
-      else state.expenses=mode==="replace"?pendingImport.rows:state.expenses.concat(pendingImport.rows);
+      else if(kind==="expenses")state.expenses=mode==="replace"?pendingImport.rows:state.expenses.concat(pendingImport.rows);
+      else state[kind]=mode==="replace"?pendingImport.rows:(state[kind]||[]).concat(pendingImport.rows);
       if(isDemo())state.meta={mode:"real"};
       save();initFilters();render();}
     pendingImport=null;el.innerHTML="";};
@@ -1582,12 +2131,32 @@ function showImportPreview(kind,result){
 function handleImportFile(kind,file){
   if(!file)return;
   file.text().then(text=>{
-    const result=kind==="daily"?parseDailyCSV(text,state.daily):parseExpensesCSV(text);
+    const result=kind==="daily"?parseDailyCSV(text,state.daily)
+      :kind==="expenses"?parseExpensesCSV(text)
+      :parseV4CSV(kind,text,state[kind]||[]);
     showImportPreview(kind,result);
-  }).catch(()=>alert("تعذّرت قراءة الملف."));
+  }).catch(()=>alert("تعذرت قراءة الملف."));
+}
+function handleImportV4File(file){
+  if(!file)return;
+  file.text().then(text=>{
+    const lines=String(text||"").replace(/^\uFEFF/,"").split(/\r?\n/);
+    const kind=String(lines[0]||"").trim().toLowerCase();
+    if(!["settlements","budgets","ops"].includes(kind)){
+      alert("اول سطر في ملف v4 يجب ان يكون نوعا واحدا: settlements او budgets او ops، ثم العناوين في السطر الثاني.");return;}
+    const result=parseV4CSV(kind,lines.slice(1).join("\n"),state[kind]||[]);
+    result.errors=result.errors.map(e=>e.replace(/^سطر (\d+):/,(m,n)=>"سطر "+(Number(n)+1)+":"));
+    result.warnings=result.warnings.map(e=>e.replace(/^سطر (\d+):/,(m,n)=>"سطر "+(Number(n)+1)+":"));
+    showImportPreview(kind,result);
+  }).catch(()=>alert("تعذرت قراءة الملف."));
 }
 $("fileImport").addEventListener("change",e=>{handleImportFile("daily",e.target.files[0]);e.target.value="";});
 $("fileImportExp").addEventListener("change",e=>{handleImportFile("expenses",e.target.files[0]);e.target.value="";});
+$("fileImportV4").addEventListener("change",e=>{handleImportV4File(e.target.files[0]);e.target.value="";});
+$("btnExportV4").addEventListener("click",()=>{
+  [["settlements",state.settlements||[]],["budgets",state.budgets||[]],["ops",state.ops||[]]].forEach(([kind,rows],i)=>{
+    setTimeout(()=>downloadFile("\uFEFF"+kind+"\n"+toV4CSV(kind,rows),
+      "restaurant-v4-"+kind+".csv","text/csv;charset=utf-8"),i*350);});});
 $("fileRestore").addEventListener("change",e=>{
   const file=e.target.files[0];e.target.value="";if(!file)return;
   file.text().then(text=>{
@@ -1595,7 +2164,7 @@ $("fileRestore").addEventListener("change",e=>{
     const v=validateBackup(obj);
     if(!v.ok){alert("النسخة الاحتياطية غير صالحة — لم يتغير شيء:\n"+v.errors.slice(0,20).join("\n"));return;}
     if(!confirm("استعادة النسخة الاحتياطية؟ ستستبدل البيانات الحالية بـ "+v.state.daily.length+
-        " صف تسوية و"+v.state.expenses.length+" مصروف و"+v.state.credits.length+" مطالبة مورد و"+v.state.ingredients.length+" مكون و"+v.state.checklists.length+" اغلاق يوم."))return;
+        " صف تسوية و"+v.state.expenses.length+" مصروف و"+v.state.credits.length+" مطالبة مورد و"+v.state.ingredients.length+" مكون و"+v.state.checklists.length+" اغلاق يوم و"+v.state.settlements.length+" تسوية منصة و"+v.state.budgets.length+" موازنة و"+v.state.ops.length+" صف تشغيل."))return;
     state=v.state;save();initFilters();render();alert("تمت الاستعادة بنجاح ✓");
   }).catch(()=>alert("تعذّرت قراءة الملف."));});
 initFilters();
@@ -1696,7 +2265,7 @@ function buildXml(sheets,dateStr){
       out+='<Column ss:Width="'+(w*7.5)+'"/>';
     }
     out+='<Row ss:Height="26"><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="title"><Data ss:Type="String">'+esc(APP_NAME+" — "+sh.name)+'</Data></Cell></Row>';
-    out+='<Row><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="sub"><Data ss:Type="String">'+esc(dateStr+" | Ahmed Ezzat Ahmed — v3 real-use")+'</Data></Cell></Row>';
+    out+='<Row><Cell ss:MergeAcross="'+(cols-1)+'" ss:StyleID="sub"><Data ss:Type="String">'+esc(dateStr+" | Ahmed Ezzat Ahmed — v4")+'</Data></Cell></Row>';
     out+='<Row ss:Height="30">'+sh.headers.map(function(h){return '<Cell ss:StyleID="head"><Data ss:Type="String">'+esc(h)+'</Data></Cell>'}).join("")+'</Row>';
     sh.rows.forEach(function(r,ri){
       var isTot=ri===sh.totalRow,band=ri%2===1;

@@ -52,12 +52,14 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
             "المصروفات", "P&L الفروع", "مقارنة الفروع", "التقرير الشهري",
-            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3"]:
+            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3", "تسويات وموازنة v4"]:
     check(f"module present: {tab}", tab in html)
 for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
              "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
              "إعادة تهيئة / مسح كل البيانات", "تحميل بيانات تجريبية SAMPLE",
-             "v3 real-use 2026-12-27", "blankState", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
+             "v4 2026-12-29", "blankState", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
+             "settlementSummary", "budgetVsActual", "branchScorecard", "parseV4CSV", "fileImportV4", "btnExportV4",
+             "tabular-nums", "min-height:44px", "prefers-reduced-motion", "يقرأ داخل متصفحك فقط",
              "مفتوح — بانتظار التسوية", "تمت التسوية",
              "@media print", "dailyForm", "expForm", "branchForm"]:
     check(f"feature present: {feat}", feat in html)
@@ -115,6 +117,19 @@ const restored = C.validateBackup(JSON.parse(JSON.stringify(backup)));
 const badBackup = C.validateBackup({{x:1}});
 const dupWarn = C.validateDailyRow({{date:"2026-12-01",branch:"فرع أ",sales:100,cash:100,card:0,gateway:0,delivery:0,followStatus:"مطابقة — لا يوجد فرق"}}, d, "NEW");
 const varFlag = C.varianceFlag({{sales:10000,cash:0,card:0,gateway:0,delivery:0}});
+const settle = C.settlementSummary(C.SEED.settlements, 1, "2026-12-29");
+const budgets = C.SEED.budgets.map(b=>C.budgetVsActual(b,d,e,s));
+const score = C.branchScorecard(C.SEED.ops,d,e,s,C.BRANCHES,"2026-12");
+const v4checks = C.v4ZeroChecks({{...C.SEED,branches:C.BRANCHES}});
+const settleCsv = C.parseV4CSV("settlements", C.toV4CSV("settlements",C.SEED.settlements), []);
+const budgetCsv = C.parseV4CSV("budgets", C.toV4CSV("budgets",C.SEED.budgets), []);
+const opsCsv = C.parseV4CSV("ops", C.toV4CSV("ops",C.SEED.ops), []);
+const badV4 = C.parseV4CSV("ops","date,branch,orders,covers,labor_hours\\n2026-13-01,فرع أ,-1,2,3\\n2026-12-01,فرع أ,1,2,3", C.SEED.ops);
+const dupSettle = C.validateSettlementRow(C.SEED.settlements[0], C.SEED.settlements, "NEW");
+const dupBudget = C.validateBudgetRow(C.SEED.budgets[0], C.SEED.budgets, "NEW");
+const dupOps = C.validateOpsRow(C.SEED.ops[0], C.SEED.ops, "NEW");
+const backupV4 = C.makeBackup({{...C.SEED,branches:C.BRANCHES,meta:{{mode:"demo"}}}});
+const restoredV4 = C.validateBackup(JSON.parse(JSON.stringify(backupV4)));
 const xml = C.buildSpreadsheetML([{{name:"t",headers:["a"],rows:[[1]]}}], "T");
 console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch,
   comm, checks, filtered:filtered.length, searched:searched.length,
@@ -136,7 +151,23 @@ console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch
   badCreditOk:badCredit.ok, dupCheckOk:dupCheck.ok,
   badBackupOk:badBackup.ok, dupWarnings:dupWarn.warnings.length,
   varFlag:!!varFlag, xmlOk:xml.includes("Excel.Sheet")&&xml.includes("urn:schemas-microsoft-com:office:spreadsheet"),
-  validDate:C.isValidISODate("2026-02-29"), validDate2:C.isValidISODate("2024-02-29")}}));
+  validDate:C.isValidISODate("2026-02-29"), validDate2:C.isValidISODate("2024-02-29"),
+  settleCount:settle.count,settleOpen:settle.openCount,settleGross:settle.gross,
+  settleExpected:settle.expected,settleOpenVariance:settle.openVariance,
+  settleTopPlatform:settle.platforms[0].platform,settleTopTake:settle.platforms[0].effectiveTakePct,
+  budgetTargets:budgets.map(b=>b.targetSales),budgetPrime:budgets.map(b=>b.primeBudgetPct),
+  budgetForecast:budgets.map(b=>b.forecastAttainmentPct),budgetBE:budgets.map(b=>b.breakEvenSales),
+  budgetRequired:budgets.map(b=>b.requiredDailySales),
+  scoreAvg:score.map(r=>r.avgCheck),scoreSPLH:score.map(r=>r.salesPerLaborHour),
+  scoreRemainingPct:score.map(r=>r.remainingPct),scoreOrders:score.map(r=>r.orders),
+  v4checks:v4checks.map(c=>c.value),
+  settleCsvRows:settleCsv.rows.length,budgetCsvRows:budgetCsv.rows.length,opsCsvRows:opsCsv.rows.length,
+  badV4Rows:badV4.rows.length,badV4Errors:badV4.errors,
+  dupSettleOk:dupSettle.ok,dupBudgetOk:dupBudget.ok,dupOpsOk:dupOps.ok,
+  restoredV4Ok:restoredV4.ok,restoredSettle:restoredV4.ok?restoredV4.state.settlements.length:0,
+  restoredBudgets:restoredV4.ok?restoredV4.state.budgets.length:0,
+  restoredOps:restoredV4.ok?restoredV4.state.ops.length:0,
+  oldSettle:oldBackup.ok?oldBackup.state.settlements.length:-1}}));
 """, encoding="utf-8")
         r = subprocess.run([node, str(runner)], capture_output=True, text=True)
         check("node core runner executes", r.returncode == 0, r.stderr[:300])
@@ -174,7 +205,7 @@ if results:
     check("CSV round-trip sales preserved", approx(results["reparsedSales"], 425000))
     check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 435000))
     check("live-entry: difference moves to 510", approx(results["editedDiff"], 510))
-    check("v3 version marker", results["version"] == "v3 real-use 2026-12-27")
+    check("v4 version marker", results["version"] == "v4 2026-12-29")
     check("branch ranking by margin A>B>C",
           [r[1] for r in results["ranking"]] == ["فرع أ", "فرع ب", "فرع ج"]
           and [r[0] for r in results["ranking"]] == [1, 2, 3], str(results["ranking"]))
@@ -203,6 +234,33 @@ if results:
     check("v3 duplicate branch-day checklist rejected", results["dupCheckOk"] is False)
     check("v3 backup carries credits", results["backupCredits"]==3)
     check("v2 backup migrates with empty v3 lists", results["oldBackupOk"] and results["oldCredits"]==0)
+    check("v4 settlements 4 gross 102300 expected 87472",
+          results["settleCount"]==4 and approx(results["settleGross"],102300) and approx(results["settleExpected"],87472), str(results))
+    check("v4 settlements open 2 variance 250",
+          results["settleOpen"]==2 and approx(results["settleOpenVariance"],250))
+    check("v4 platform take-rate ranking",
+          "SAMPLE ب" in results["settleTopPlatform"] and approx(results["settleTopTake"],20.25))
+    check("v4 budget targets A/B/C",
+          results["budgetTargets"]==[1014000,684000,476000], str(results["budgetTargets"]))
+    check("v4 budget prime % A 63.61", approx(results["budgetPrime"][0],63.61))
+    check("v4 budget forecast attainment A 102.39", approx(results["budgetForecast"][0],102.39))
+    check("v4 budget break-even A 827586.21", approx(results["budgetBE"][0],827586.21))
+    check("v4 budget required daily A 32522", approx(results["budgetRequired"][0],32522))
+    check("v4 scorecard orders A/B/C", results["scoreOrders"]==[518,374,265], str(results["scoreOrders"]))
+    check("v4 scorecard avg check A 387.93", approx(results["scoreAvg"][0],387.93))
+    check("v4 scorecard sales per labor hour A 626.01", approx(results["scoreSPLH"][0],626.01))
+    check("v4 scorecard remaining % C 32.57", approx(results["scoreRemainingPct"][2],32.57))
+    check("v4 zero checks all zero", len(results["v4checks"])==3 and all(abs(v)<0.005 for v in results["v4checks"]), str(results["v4checks"]))
+    check("v4 CSV round-trips settlements/budgets/ops",
+          results["settleCsvRows"]==4 and results["budgetCsvRows"]==3 and results["opsCsvRows"]==18)
+    check("v4 CSV numbered row errors + duplicate rejected",
+          results["badV4Rows"]==0 and any("سطر 2" in e for e in results["badV4Errors"])
+          and any("سطر 3" in e for e in results["badV4Errors"]), str(results["badV4Errors"]))
+    check("v4 duplicates rejected",
+          results["dupSettleOk"] is False and results["dupBudgetOk"] is False and results["dupOpsOk"] is False)
+    check("v4 JSON backup carries settlements/budgets/ops",
+          results["restoredV4Ok"] and results["restoredSettle"]==4 and results["restoredBudgets"]==3 and results["restoredOps"]==18)
+    check("old backup migrates with empty v4 lists", results["oldSettle"]==0)
     check("date validation leap years",
           results["validDate"] is False and results["validDate2"] is True)
 
@@ -219,10 +277,11 @@ check("sample-data.csv collections+difference = sales",
 # ---------- workbook structure ----------
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
-expected_sheets = ["شرح", "إعدادات", "تسوية يومية", "مصروفات",
-                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "دليل الاستخدام", "تقرير شهري",
-                   "ائتمان مورد", "اسعار مكونات", "اغلاق يوم"]
-check("workbook sheets (12, Arabic RTL names, v3)", wb.sheetnames == expected_sheets,
+expected_sheets = ["الرئيسية", "إعدادات", "تسوية يومية", "مصروفات",
+                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "تقرير شهري",
+                   "ائتمان مورد", "اسعار مكونات", "اغلاق يوم", "تسويات منصات",
+                   "موازنة وتوقع", "تشغيل يومي", "بطاقة فروع", "دليل الاستخدام"]
+check("workbook sheets (16, Home first, guide last, v4)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
 daily_ws = wb["تسوية يومية"]
@@ -241,7 +300,13 @@ check("workbook live formulas > 150", formula_count > 150, str(formula_count))
 ext_links = [c.value for ws in wb.worksheets for row in ws.iter_rows() for c in row
              if isinstance(c.value, str) and ("http" in c.value or "[" in c.value)]
 check("workbook no external links", not ext_links, str(ext_links[:3]))
-check("workbook v3 title", "v3" in str(wb.properties.title))
+check("workbook v4 title", "v4" in str(wb.properties.title))
+check("workbook Home active", wb.active.title == "الرئيسية")
+check("workbook back-to-home links", all(wb[s]["A3"].hyperlink for s in wb.sheetnames[1:]))
+check("v4 settlement expected formula", "F5-G5-I5" in str(wb["تسويات منصات"]["N5"].value))
+check("v4 budget target formula", "C5*D5" in str(wb["موازنة وتوقع"]["Q5"].value))
+check("v4 budget actual month-aware formula", "TEXT" in str(wb["موازنة وتوقع"]["X5"].value))
+check("v4 scorecard remaining formula", "B5-B5*I5-M5" in str(wb["بطاقة فروع"]["N5"].value))
 check("v3 credit remaining formula", "MAX" in str(wb["ائتمان مورد"]["P5"].value))
 check("v3 ingredient alert formula uses settings", "إعدادات" in str(wb["اسعار مكونات"]["M5"].value))
 check("v3 checklist close formula", "مقفل وموقع" in str(wb["اغلاق يوم"]["L5"].value))
@@ -264,10 +329,10 @@ if soffice:
         if converted.is_file():
             wb2 = load_workbook(converted, data_only=True)
             chk = wb2["فحوصات"]
-            vals = [chk.cell(row=r, column=2).value for r in range(5, 11)]
-            check("LibreOffice: all 6 check cells = 0",
+            vals = [chk.cell(row=r, column=2).value for r in range(5, 14)]
+            check("LibreOffice: all 9 check cells = 0",
                   all(v is not None and abs(float(v)) < 0.01 for v in vals), str(vals))
-            status = [chk.cell(row=r, column=3).value for r in range(5, 11)]
+            status = [chk.cell(row=r, column=3).value for r in range(5, 14)]
             check("LibreOffice: check statuses green ✓",
                   all(s and "✓" in str(s) for s in status), str(status))
             pnl2 = wb2["P&L فروع"]
@@ -293,6 +358,16 @@ if soffice:
             check("LibreOffice: v3 pending credit = 1410", approx(wb2["ائتمان مورد"]["P26"].value,1410), str(wb2["ائتمان مورد"]["P26"].value))
             check("LibreOffice: v3 ingredient alert impact = 8100", approx(wb2["اسعار مكونات"]["H26"].value,8100), str(wb2["اسعار مكونات"]["H26"].value))
             check("LibreOffice: v3 incomplete checklists = 1", approx(wb2["اغلاق يوم"]["L26"].value,1), str(wb2["اغلاق يوم"]["L26"].value))
+            check("LibreOffice: v4 settlement expected total = 87472",
+                  approx(wb2["تسويات منصات"]["N26"].value,87472), str(wb2["تسويات منصات"]["N26"].value))
+            check("LibreOffice: v4 open settlement variance = 250",
+                  approx(wb2["تسويات منصات"]["P27"].value,250), str(wb2["تسويات منصات"]["P27"].value))
+            check("LibreOffice: v4 budget target total = 2174000",
+                  approx(wb2["موازنة وتوقع"]["Q26"].value,2174000), str(wb2["موازنة وتوقع"]["Q26"].value))
+            check("LibreOffice: v4 budget actual A month-aware = 200950",
+                  approx(wb2["موازنة وتوقع"]["X5"].value,200950), str(wb2["موازنة وتوقع"]["X5"].value))
+            check("LibreOffice: v4 scorecard avg check A = 387.93",
+                  approx(wb2["بطاقة فروع"]["F5"].value,387.93), str(wb2["بطاقة فروع"]["F5"].value))
             check("LibreOffice: report open amount = 180",
                   approx(rep_ws["B21"].value, 180), str(rep_ws["B21"].value))
 else:

@@ -4,6 +4,15 @@
 
 > **وعد واحد:** كل يوم تعرف مبيعات كل فرع، ما تم تحصيله فعلًا بكل وسيلة، أين الفرق ومن يتابعه غدًا، وكم ربح كل فرع — بأرقام مترابطة تثبتها فحوصات صفرية.
 
+## الاصدار v4 — تسويات وموازنة وبطاقة فروع (2026-12-29)
+
+- **تسوية دفعات منصات التوصيل وبوابات الدفع:** لكل فرع ومنصة وفترة، جسر واضح من الاجمالي المؤهل وخصم المطعم ونسبة العمولة المتفق عليها والاعلانات والمرتجعات والخصومات الاخرى والاضافات الى المتوقع، ثم مقارنة بدفعة الكشف وايداع البنك منفصلين. اقتطاع فعلي ومرتجعات لكل منصة، ايام حتى الدفعة، حالة ومسؤول وتاريخ استحقاق، وحد فرق مقبول قابل للتعديل. ادخال يدوي او استيراد من كشفك، بلا ربط خارجي وبلا ادعاء خبرة باي منصة.
+- **موازنة فرع بالمحركات وتوقع:** هدف مبيعات من عدد عملاء × متوسط فاتورة، تكلفة طعام نسبة، اجور من ساعات مخططة × اجر ساعة، قابلة للتحكم وثابتة كمبالغ. فعلي وتحقق وتوقع نهاية شهر حسب ايام الادخال ومطلوب يوميا لباقي الشهر ونقطة تعادل مبيعات وعملاء يوميا، مع سبب انحراف واجراء واحد بمسؤول وتاريخ.
+- **تشغيل يومي وبطاقة فروع عادلة:** طلبات وعملاء وساعات عمل فعلية وخصومات ومرتجعات ومقاعد وساعات فتح ويوم مغلق. متوسط فاتورة وانفاق عميل ومبيعات وطلبات لكل ساعة عمل وPrime Cost وحصة توصيل والمتبقي بعد Prime Cost والعمولات ومبيعات مقعد ساعة، حتى لا يفوز الفرع الاكبر لمجرد حجمه.
+- **استخدام فعلي:** بيانات v1-v3 المحلية ونسخ JSON القديمة تترحل كما هي وتضاف قوائم v4 فارغة عند غيابها. استيراد CSV v4 بمعاينة واخطاء مرقمة (اول سطر نوع الملف)، تصدير 3 ملفات CSV، تصدير Excel محلي، نسخة JSON متحقق منها، مسح بكتابة كلمة مسح، ورفع الملفات يقرأ داخل متصفحك فقط.
+- **شكل وتجاوب:** هوية داكنة نحاسية، تركيز واضح بلوحة المفاتيح، ارقام tabular، اهداف لمس 44px، وتخطيط متجاوب للهاتف والتابلت والكمبيوتر مع جداول تنزلق داخل حاويتها.
+- ملف Excel اصبح **16 شيتا**: الرئيسية اولا بروابط لكل الشيتات، عودة الى الرئيسية في كل شيت، ودليل الاستخدام اخيرا، مع شيتات تسويات منصات وموازنة وتوقع وتشغيل يومي وبطاقة فروع بمعادلات حية وفحوصات صفرية موسعة.
+
 ## الاصدار v3 — رقابة يومية (2026-12-27)
 
 - **ائتمان مورد منتظر:** مطالبة نقص او صنف خاطئ او تالف او سعر اعلى من المتفق، مرتبطة بفرع ومورد وفاتورة ومرجع تسليم وصنف وسبب وكمية وسعر متفق ومسؤول وتاريخ متابعة. القيمة والمنتظر واعمار المطالبات تحسب تلقائيا، والمخصوم يربط برقم فاتورة الخصم حتى لا يدفع كاملا مرتين.
@@ -32,7 +41,7 @@
 **SAMPLE — البيانات التجريبية خيالية بالكامل** (فرع أ / ب / ج، لا أسماء شركات أو أرقام حقيقية) وهي اختيارية ومُعلَّمة. التصميم المحاسبي من محاسب، ونموذج الويب بُني بمساعدة الذكاء الاصطناعي.
 
 - 🌐 **العرض الحي:** https://ahmedezzat72.github.io/restaurant-multi-branch-finance-erp/
-- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (12 شيتا عربيا RTL، بدون ماكرو أو روابط خارجية)
+- 📊 **ملف Excel:** `restaurant-multi-branch-finance-erp.xlsx` (16 شيتا عربيا RTL، بدون ماكرو أو روابط خارجية)
 - 👤 **المؤلف:** Ahmed Ezzat Ahmed — محاسب تقارير مالية وP&L وتسوية إيرادات وأنظمة Excel — Cairo & Remote
 - 🔗 **المعرض:** https://ahmedezzat72.github.io/ · **GitHub:** https://github.com/ahmedezzat72
 
@@ -57,7 +66,8 @@
 | **مقارنة الفروع** | حصة الإيراد، Prime Cost %، العمولات، الصافي والهامش، وفرق التحصيل + **ترتيب بالهامش ومقارنة الشهر السابق** |
 | **التقرير الشهري** | تقرير طباعة نظيف + تصدير Excel (.xls) محلي بلا مكتبات |
 | **دليل الاستخدام** | سير العمل الحقيقي خطوة بخطوة + إعادة تسمية الفروع |
-| **الفحوصات الصفرية** | 5 فحوصات في الويب و6 في Excel، كلها يجب أن تساوي **0.00 ✓** |
+| **تسويات وموازنة v4** | تسوية دفعات منصات، موازنة بالمحركات وتوقع وتعادل، تشغيل يومي وبطاقة فروع عادلة |
+| **الفحوصات الصفرية** | 8 فحوصات في الويب و9 في Excel، كلها يجب أن تساوي **0.00 ✓** |
 
 مزايا عامة: تصفية بالفرع والشهر والبحث تحدّث المؤشرات والرسوم والجداول معًا · بدء فارغ أو SAMPLE اختياري مُعلَّم · استيراد CSV بمعاينة أخطاء وتصدير CSV/Excel · نسخة JSON احتياطية واستعادة متحقق منها · حفظ محلي `localStorage` · إعادة تهيئة بتأكيد مزدوج · طباعة نظيفة وتقرير شهري · عربي RTL متجاوب بالكامل · ملف واحد `index.html` بدون أي مكتبات أو CDN.
 
@@ -106,14 +116,18 @@ python3 tests/run_tests.py           # الاختبارات
 
 | الشيت | المحتوى |
 |---|---|
-| شرح | الهدف، قاعدة الأصفر/الأزرق، حدود النموذج، بداية شهر جديد |
+| الرئيسية | الهدف وروابط كل الشيتات، قاعدة الاصفر والازرق، حدود النموذج، بداية شهر جديد |
 | إعدادات | نسبتا العمولة (أصفر، قابلة للتعديل)، الشهر، العملة، أسماء الفروع |
 | تسوية يومية | 18 صف SAMPLE + صفوف احتياطية بمعادلات جاهزة، قوائم منسدلة، تنسيق شرطي للفروق، تجميد وفلاتر |
 | مصروفات | 12 صف SAMPLE + احتياطي، قوائم فرع/تصنيف |
 | P&L فروع | SUMIFS لكل فرع + مجمّع، Prime Cost % وهامش |
 | لوحة المؤشرات | KPI حية + جدول إيراد الفروع + رسم أعمدة |
-| فحوصات | 6 فحوصات صفرية مع حالة ✓/⚠ |
-| دليل الاستخدام | سير العمل الحقيقي خطوة بخطوة (v2) |
+| فحوصات | 9 فحوصات صفرية مع حالة ✓/⚠ |
+| تسويات منصات | جسر متوقع وكشف وبنك لكل منصة وفترة (v4) |
+| موازنة وتوقع | هدف بالمحركات وفعلي وتوقع وتعادل (v4) |
+| تشغيل يومي | طلبات وعملاء وساعات عمل وخصومات ومرتجعات (v4) |
+| بطاقة فروع | مؤشرات عادلة لكل طلب وساعة عمل ومقعد (v4) |
+| دليل الاستخدام | سير العمل الحقيقي خطوة بخطوة، اخر شيت دائما |
 | تقرير شهري | مؤشرات حية + ترتيب فروع بالهامش + فروق مفتوحة، جاهز للطباعة (v2) |
 
 كل الشيتات عربية RTL، إعداد طباعة A4 (عرض صفحة واحدة، عناوين مكررة، تذييل)، بدون ماكرو وبدون روابط خارجية.
@@ -129,7 +143,7 @@ python3 tests/run_tests.py           # الاختبارات
 
 ## النطاق الصادق — ما هذا وما ليس هذا
 
-**هذا:** أداة تسوية وتقارير محلية للاستخدام الفعلي (v3) توضح منهج محاسب في تسوية المبيعات والتحصيل اليومية وP&L الفروع، بنسختين متطابقتين منطقيًا (ويب + Excel)، مع بيانات SAMPLE خيالية اختيارية للاستكشاف. الصافي تقديري ويعتمد على اكتمال إدخالك.
+**هذا:** اداة تسوية وتقارير محلية للاستخدام الفعلي (v4) توضح منهج محاسب في تسوية المبيعات والتحصيل اليومية وP&L الفروع، بنسختين متطابقتين منطقيًا (ويب + Excel)، مع بيانات SAMPLE خيالية اختيارية للاستكشاف. الصافي تقديري ويعتمد على اكتمال إدخالك.
 
 **ليس هذا:** ليس نظام تشغيل مطاعم أو نقاط بيع، ولا بديلًا عن نظام محاسبي كامل أو مكتب ضرائب، ولا يقدم إقرارات ضريبية، ولا يدّعي خبرة برمجية — نموذج الويب بُني بمساعدة الذكاء الاصطناعي، والتصميم المحاسبي ومنطق التسوية من المؤلف. نسب العمولات افتراضات عرض قابلة للتعديل وليست أسعار أي بوابة دفع أو منصة توصيل.
 
@@ -146,7 +160,7 @@ python3 tests/run_tests.py           # الاختبارات
 
 ## English summary
 
-**Restaurant Multi-Branch Finance ERP v3 (real-use, 2026-12-27)** adds pending supplier-credit claims linked to invoice and delivery, ingredient price alerts with monthly impact, and a signed branch day-close checklist, preserving v2 data and backups. is an original tool designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web app (zero dependencies, no CDN; built with AI assistance) with a 12-sheet Arabic RTL Excel workbook (no macros, no external links) sharing the same logic. It starts empty for real data; the fictional SAMPLE seed (generic Branch A/B/C) is optional and clearly labelled.
+**Restaurant Multi-Branch Finance ERP v4 (2026-12-29)** adds delivery-platform and payment-gateway payout reconciliation (expected vs statement vs bank), driver-based branch budgets with month-end forecast and break-even, and daily operating metrics with a fair branch scorecard, preserving v1-v3 data and backups. Earlier v3 added pending supplier-credit claims, ingredient price alerts, and a signed branch day-close checklist. is an original tool designed by accountant **Ahmed Ezzat Ahmed** (financial reporting, P&L & revenue reconciliation, Excel systems; Cairo & Remote). It pairs a single-file Arabic RTL web app (zero dependencies, no CDN; built with AI assistance) with a 16-sheet Arabic RTL Excel workbook (Home first, guide last) (no macros, no external links) sharing the same logic. It starts empty for real data; the fictional SAMPLE seed (generic Branch A/B/C) is optional and clearly labelled.
 
 Modules: dashboard KPIs and CSS/SVG charts; daily sales vs collections reconciliation (cash/card/payment gateway/delivery); editable gateway/delivery commission assumptions; cash-difference log with next-day follow-up status; expenses; monthly P&L per branch plus combined; prime cost (food + labor) %; branch comparison; and a zero-difference checks panel (every check must read 0.00). Filters (branch/month/search) update KPIs, charts and tables together; daily and expense rows support add/edit/delete with validation (valid dates, non-negative, duplicate branch+date and large-variance warnings); CSV import with error preview for daily rows and expenses, CSV export, local SpreadsheetML Excel (.xls) export, JSON backup/restore with validation, a printable monthly report, an in-app Arabic usage guide, branch ranking, previous-month comparison, open-difference aging, `localStorage`-only persistence, opt-in SAMPLE demo, and double-confirmed reset are included.
 
