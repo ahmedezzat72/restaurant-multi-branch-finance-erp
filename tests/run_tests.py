@@ -51,8 +51,8 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
                "شيبين", "Odoo", "SAP", "QuickBooks", "Xero", "Power BI"]:
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
-            "المصروفات", "P&L الفروع", "مقارنة الفروع", "التقرير الشهري",
-            "الفحوصات الصفرية", "دليل الاستخدام", "رقابة يومية v3", "تسويات وموازنة v4", "بطاقة اسبوعية v5"]:
+            "المصروفات", "أرباح وخسائر الفروع", "مقارنة الفروع", "التقرير الشهري",
+            "فحص الفروق", "دليل الاستخدام", "الرقابة اليومية", "تسويات المنصات والموازنة", "بطاقة الفروع الأسبوعية"]:
     check(f"module present: {tab}", tab in html)
 for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
              "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
@@ -323,7 +323,7 @@ if results:
           len(results["weeklyCheckValues"]) == 2
           and all(abs(v) < 0.005 for v in results["weeklyCheckValues"]))
     check("v5 weekly export sheet present with 6 branch-weeks + alert text",
-          results["weeklySheetName"] == "بطاقة اسبوعية v5"
+          results["weeklySheetName"] == "بطاقة الفروع الأسبوعية"
           and results["weeklySheetRows"] == 6 and results["weeklySheetHeaders"] == 20
           and "تنبيه" in results["weeklySheetAlert"], str(results["weeklySheetAlert"]))
     check("v5 weekly zero-sales ratios are null not zero", results["zeroSalesPrime"] is None)
@@ -349,9 +349,9 @@ check("sample-data.csv collections+difference = sales",
 from openpyxl import load_workbook
 wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
 expected_sheets = ["الرئيسية", "إعدادات", "تسوية يومية", "مصروفات",
-                   "P&L فروع", "لوحة المؤشرات", "فحوصات", "تقرير شهري",
-                   "ائتمان مورد", "اسعار مكونات", "اغلاق يوم", "تسويات منصات",
-                   "موازنة وتوقع", "تشغيل يومي", "بطاقة فروع", "بطاقة اسبوعية", "دليل الاستخدام"]
+                   "أرباح وخسائر الفروع", "لوحة المؤشرات", "فحص الفروق", "تقرير شهري",
+                   "مبالغ منتظرة من الموردين", "أسعار مكونات", "إغلاق يوم", "تسويات منصات التوصيل",
+                   "موازنة وتوقع", "تشغيل يومي", "بطاقة مقارنة الفروع", "بطاقة أسبوعية", "دليل الاستخدام"]
 check("workbook sheets (17, Home first, guide last, v5)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
@@ -360,9 +360,9 @@ check("daily collection formula H5", str(daily_ws["H5"].value).startswith("=IF")
 check("daily difference formula I5", "$C5-$H5" in str(daily_ws["I5"].value))
 check("daily frozen panes", daily_ws.freeze_panes == "C5")
 check("daily auto-filter", bool(daily_ws.auto_filter.ref))
-pnl_ws = wb["P&L فروع"]
-check("P&L revenue uses SUMIFS", "SUMIFS" in str(pnl_ws["B5"].value))
-check("P&L commission uses settings %", "إعدادات" in str(pnl_ws["B12"].value))
+pnl_ws = wb["أرباح وخسائر الفروع"]
+check("أرباح وخسائر revenue uses SUMIFS", "SUMIFS" in str(pnl_ws["B5"].value))
+check("أرباح وخسائر commission uses settings %", "إعدادات" in str(pnl_ws["B12"].value))
 check("settings gateway % = 2.5%", approx(wb["إعدادات"]["B5"].value, 0.025))
 check("settings delivery % = 15%", approx(wb["إعدادات"]["B6"].value, 0.15))
 formula_count = sum(1 for ws in wb.worksheets for row in ws.iter_rows()
@@ -374,23 +374,23 @@ check("workbook no external links", not ext_links, str(ext_links[:3]))
 check("workbook v5 title", "v5" in str(wb.properties.title))
 check("workbook Home active", wb.active.title == "الرئيسية")
 check("workbook back-to-home links", all(wb[s]["A3"].hyperlink for s in wb.sheetnames[1:]))
-check("v4 settlement expected formula", "F5-G5-I5" in str(wb["تسويات منصات"]["N5"].value))
+check("v4 settlement expected formula", "F5-G5-I5" in str(wb["تسويات منصات التوصيل"]["N5"].value))
 check("v4 budget target formula", "C5*D5" in str(wb["موازنة وتوقع"]["Q5"].value))
 check("v4 budget actual month-aware formula", "TEXT" in str(wb["موازنة وتوقع"]["X5"].value))
-check("v4 scorecard remaining formula", "B5-B5*I5-M5" in str(wb["بطاقة فروع"]["N5"].value))
-check("v3 credit remaining formula", "MAX" in str(wb["ائتمان مورد"]["P5"].value))
-check("v3 ingredient alert formula uses settings", "إعدادات" in str(wb["اسعار مكونات"]["M5"].value))
-check("v3 checklist close formula", "مقفل وموقع" in str(wb["اغلاق يوم"]["L5"].value))
+check("v4 scorecard remaining formula", "B5-B5*I5-M5" in str(wb["بطاقة مقارنة الفروع"]["N5"].value))
+check("v3 credit remaining formula", "MAX" in str(wb["مبالغ منتظرة من الموردين"]["P5"].value))
+check("v3 ingredient alert formula uses settings", "إعدادات" in str(wb["أسعار مكونات"]["M5"].value))
+check("v3 checklist close formula", "مقفل وموقع" in str(wb["إغلاق يوم"]["L5"].value))
 check("monthly report sheet has live P&L links",
-      "P&L فروع" in str(wb["تقرير شهري"]["B5"].value))
+      "أرباح وخسائر الفروع" in str(wb["تقرير شهري"]["B5"].value))
 check("settings weekly prime threshold = 65%", approx(wb["إعدادات"]["B11"].value, 0.65))
 check("settings weekly sales-drop threshold = 10%", approx(wb["إعدادات"]["B12"].value, 0.10))
 check("settings weekly collections threshold = 99%", approx(wb["إعدادات"]["B13"].value, 0.99))
-check("v5 weekly sales SUMIFS formula", "SUMIFS" in str(wb["بطاقة اسبوعية"]["D5"].value))
+check("v5 weekly sales SUMIFS formula", "SUMIFS" in str(wb["بطاقة أسبوعية"]["D5"].value))
 check("v5 weekly alert formula uses settings thresholds",
-      "إعدادات" in str(wb["بطاقة اسبوعية"]["R5"].value)
-      and "$B$11" in str(wb["بطاقة اسبوعية"]["R5"].value))
-check("v5 weekly ranking RANK formula", "RANK" in str(wb["بطاقة اسبوعية"]["E21"].value))
+      "إعدادات" in str(wb["بطاقة أسبوعية"]["R5"].value)
+      and "$B$11" in str(wb["بطاقة أسبوعية"]["R5"].value))
+check("v5 weekly ranking RANK formula", "RANK" in str(wb["بطاقة أسبوعية"]["E21"].value))
 check("monthly report open-difference count formula",
       "COUNTIF" in str(wb["تقرير شهري"]["B20"].value))
 
@@ -407,14 +407,14 @@ if soffice:
               (r.stdout + r.stderr)[:300])
         if converted.is_file():
             wb2 = load_workbook(converted, data_only=True)
-            chk = wb2["فحوصات"]
+            chk = wb2["فحص الفروق"]
             vals = [chk.cell(row=r, column=2).value for r in range(5, 16)]
             check("LibreOffice: all 11 check cells = 0",
                   all(v is not None and abs(float(v)) < 0.01 for v in vals), str(vals))
             status = [chk.cell(row=r, column=3).value for r in range(5, 16)]
             check("LibreOffice: check statuses green ✓",
                   all(s and "✓" in str(s) for s in status), str(status))
-            pnl2 = wb2["P&L فروع"]
+            pnl2 = wb2["أرباح وخسائر الفروع"]
             check("LibreOffice: P&L revenue E5 = 854000", approx(pnl2["E5"].value, 854000),
                   str(pnl2["E5"].value))
             check("LibreOffice: P&L net E17 = 206006.75", approx(pnl2["E17"].value, 206006.75),
@@ -434,20 +434,20 @@ if soffice:
                   approx(rep_ws["B5"].value, 380950), str(rep_ws["B5"].value))
             check("LibreOffice: report open differences = 2",
                   approx(rep_ws["B20"].value, 2), str(rep_ws["B20"].value))
-            check("LibreOffice: v3 pending credit = 1410", approx(wb2["ائتمان مورد"]["P26"].value,1410), str(wb2["ائتمان مورد"]["P26"].value))
-            check("LibreOffice: v3 ingredient alert impact = 8100", approx(wb2["اسعار مكونات"]["H26"].value,8100), str(wb2["اسعار مكونات"]["H26"].value))
-            check("LibreOffice: v3 incomplete checklists = 1", approx(wb2["اغلاق يوم"]["L26"].value,1), str(wb2["اغلاق يوم"]["L26"].value))
+            check("LibreOffice: v3 pending credit = 1410", approx(wb2["مبالغ منتظرة من الموردين"]["P26"].value,1410), str(wb2["مبالغ منتظرة من الموردين"]["P26"].value))
+            check("LibreOffice: v3 ingredient alert impact = 8100", approx(wb2["أسعار مكونات"]["H26"].value,8100), str(wb2["أسعار مكونات"]["H26"].value))
+            check("LibreOffice: v3 incomplete checklists = 1", approx(wb2["إغلاق يوم"]["L26"].value,1), str(wb2["إغلاق يوم"]["L26"].value))
             check("LibreOffice: v4 settlement expected total = 87472",
-                  approx(wb2["تسويات منصات"]["N26"].value,87472), str(wb2["تسويات منصات"]["N26"].value))
+                  approx(wb2["تسويات منصات التوصيل"]["N26"].value,87472), str(wb2["تسويات منصات التوصيل"]["N26"].value))
             check("LibreOffice: v4 open settlement variance = 250",
-                  approx(wb2["تسويات منصات"]["P27"].value,250), str(wb2["تسويات منصات"]["P27"].value))
+                  approx(wb2["تسويات منصات التوصيل"]["P27"].value,250), str(wb2["تسويات منصات التوصيل"]["P27"].value))
             check("LibreOffice: v4 budget target total = 2174000",
                   approx(wb2["موازنة وتوقع"]["Q26"].value,2174000), str(wb2["موازنة وتوقع"]["Q26"].value))
             check("LibreOffice: v4 budget actual A month-aware = 200950",
                   approx(wb2["موازنة وتوقع"]["X5"].value,200950), str(wb2["موازنة وتوقع"]["X5"].value))
             check("LibreOffice: v4 scorecard avg check A = 388.72 (two weeks)",
-                  approx(wb2["بطاقة فروع"]["F5"].value,388.72), str(wb2["بطاقة فروع"]["F5"].value))
-            wk = wb2["بطاقة اسبوعية"]
+                  approx(wb2["بطاقة مقارنة الفروع"]["F5"].value,388.72), str(wb2["بطاقة مقارنة الفروع"]["F5"].value))
+            wk = wb2["بطاقة أسبوعية"]
             check("LibreOffice: v5 weekly sales total D17 = 854000",
                   approx(wk["D17"].value, 854000), str(wk["D17"].value))
             check("LibreOffice: v5 weekly prime total K17 = 549400",
@@ -459,7 +459,7 @@ if soffice:
                   wk["F9"].value is not None and approx(wk["F9"].value * 100, -12.29, 0.05),
                   str(wk["F9"].value))
             check("LibreOffice: v5 weekly alert text C prior week",
-                  "تنبيه Prime" in str(wk["R7"].value) and "تحصيل" in str(wk["R7"].value),
+                  "تنبيه: تكلفة الطعام والأجور" in str(wk["R7"].value) and "تحصيل" in str(wk["R7"].value),
                   str(wk["R7"].value))
             check("LibreOffice: v5 weekly ranking A first C third",
                   approx(wk["E21"].value, 1) and approx(wk["E23"].value, 3),
@@ -468,6 +468,109 @@ if soffice:
                   approx(rep_ws["B21"].value, 180), str(rep_ws["B21"].value))
 else:
     check("LibreOffice available for recalc test", False, "soffice not found")
+
+
+# ---------- dates + Excel/CSV round-trip (export -> re-import, totals) ----------
+check("no Arabic diacritics (shadda/tanween) in app text",
+      not re.search(r"[\u064b-\u0652\u0670]", html))
+check("plain tab labels, no version tags in tabs",
+      all(x in html for x in ["أرباح وخسائر الفروع", "الرقابة اليومية",
+                              "بطاقة الفروع الأسبوعية", "فحص الفروق"])
+      and "رقابة يومية v3" not in html and "بطاقة اسبوعية v5" not in html)
+if node and core_js:
+    rt_js = core_js + """
+const out={};
+out.fmt=fmtDMY("2026-12-05"); out.fmtMonth=fmtMonth("2026-12");
+out.parseDMY=parseAnyDate("05/12/2026"); out.parseISO=parseAnyDate("2026-12-05");
+out.parseSerial=parseAnyDate(46361); out.parseDateTime=parseAnyDate("2026-12-05T00:00:00.000");
+out.parseBad=parseAnyDate("31/02/2026");
+const daily=SEED.daily, exp=SEED.expenses;
+const sum=(rows,k)=>Math.round(rows.reduce((a,r)=>a+Number(r[k]||0),0)*100)/100;
+out.before={rows:daily.length,sales:sum(daily,"sales"),cash:sum(daily,"cash"),
+  card:sum(daily,"card"),gateway:sum(daily,"gateway"),delivery:sum(daily,"delivery")};
+const csv=toCSV(daily);
+out.csvHead=csv.split("\\n")[0]; out.csvFirstDate=csv.split("\\n")[1].split(",")[0];
+const back=parseDailyCSV(csv,[]);
+out.after={rows:back.rows.length,errors:back.errors.length,sales:sum(back.rows,"sales"),
+  cash:sum(back.rows,"cash"),card:sum(back.rows,"card"),
+  gateway:sum(back.rows,"gateway"),delivery:sum(back.rows,"delivery")};
+const expCsv=toExpensesCSV(exp); const expBack=parseExpensesCSV(expCsv);
+out.expBefore={rows:exp.length,amount:sum(exp,"amount")};
+out.expAfter={rows:expBack.rows.length,errors:expBack.errors.length,amount:sum(expBack.rows,"amount")};
+// English headers + ISO + Excel serial date still accepted
+const en=parseDailyCSV("date,branch,sales,cash,card,gateway,delivery,follow_status,note\\n"+
+  "2026-12-05,فرع أ,1000,400,300,100,200,مطابقة — لا يوجد فرق,SAMPLE\\n"+
+  "46361,فرع ب,2000,800,600,200,400,مطابقة — لا يوجد فرق,SAMPLE",[]);
+out.english={rows:en.rows.length,errors:en.errors,dates:en.rows.map(r=>r.date),sales:sum(en.rows,"sales")};
+// Excel (.xls SpreadsheetML) export -> re-import
+const sheet={name:"التسوية اليومية",
+  headers:["التاريخ","الفرع","المبيعات","نقدي","بطاقات","بوابة الدفع","التوصيل","حالة المتابعة","ملاحظة"],
+  rows:daily.map(r=>[r.date,r.branch,r.sales,r.cash,r.card,r.gateway,r.delivery,r.followStatus,r.note])};
+const xml=buildSpreadsheetML([sheet],"التقرير الشهري 12/2026");
+out.xmlDateTime=(xml.match(/ss:Type="DateTime"/g)||[]).length;
+out.xmlDateFmt=xml.includes('ss:Format="dd/mm/yyyy"');
+out.xmlNumbers=(xml.match(/ss:Type="Number"/g)||[]).length;
+const sheets=spreadsheetMLToSheets(xml);
+const xlBack=parseDailyCSV(rowsToCSVText(sheets[0].rows.slice(1)),[]);
+out.excelAfter={rows:xlBack.rows.length,errors:xlBack.errors.length,sales:sum(xlBack.rows,"sales"),
+  cash:sum(xlBack.rows,"cash"),firstDate:xlBack.rows[0]&&xlBack.rows[0].date};
+// V4 settlements CSV round-trip (Arabic headers, DMY)
+const st=[{branch:"فرع أ",platform:"منصة SAMPLE",periodFrom:"2026-12-01",periodTo:"2026-12-05",
+  payoutDate:"2026-12-08",gross:10000,restaurantDiscount:500,commissionPct:15,ads:200,refunds:100,
+  otherDeductions:50,credits:0,statementPayout:7600,bankDeposit:7600,status:"بانتظار الكشف",
+  owner:"محاسب",dueDate:"2026-12-10",note:"SAMPLE"}];
+const stBack=parseV4CSV("settlements",toV4CSV("settlements",st),[]);
+out.settle={rows:stBack.rows.length,errors:stBack.errors,gross:sum(stBack.rows,"gross"),
+  from:stBack.rows[0]&&stBack.rows[0].periodFrom,to:stBack.rows[0]&&stBack.rows[0].periodTo};
+console.log(JSON.stringify(out));
+"""
+    with tempfile.TemporaryDirectory() as td:
+        f = Path(td) / "rt.js"; f.write_text(rt_js, encoding="utf-8")
+        r = subprocess.run([node, str(f)], capture_output=True, text=True)
+    check("round-trip script runs", r.returncode == 0, r.stderr[:300])
+    if r.returncode == 0:
+        o = json.loads(r.stdout.strip().splitlines()[-1])
+        print("ROUND-TRIP restaurant:", json.dumps(o, ensure_ascii=False))
+        check("date display DD/MM/YYYY + month MM/YYYY",
+              o["fmt"] == "05/12/2026" and o["fmtMonth"] == "12/2026")
+        check("import accepts DMY + ISO + Excel serial + DateTime, rejects 31/02",
+              o["parseDMY"] == o["parseISO"] == o["parseSerial"] == o["parseDateTime"] == "2026-12-05"
+              and o["parseBad"] == "", str(o))
+        check("CSV export Arabic headers + DMY dates",
+              o["csvHead"].startswith("التاريخ,الفرع,المبيعات")
+              and re.fullmatch(r"\d{2}/\d{2}/\d{4}", o["csvFirstDate"]) is not None, o["csvHead"])
+        check("CSV round-trip daily totals match",
+              o["after"]["rows"] == o["before"]["rows"] and o["after"]["errors"] == 0
+              and all(approx(o["after"][k], o["before"][k]) for k in
+                      ["sales", "cash", "card", "gateway", "delivery"]),
+              f'{o["before"]} -> {o["after"]}')
+        check("CSV round-trip expenses totals match",
+              o["expAfter"]["rows"] == o["expBefore"]["rows"] and o["expAfter"]["errors"] == 0
+              and approx(o["expAfter"]["amount"], o["expBefore"]["amount"]))
+        check("English headers + ISO + serial dates import",
+              o["english"]["rows"] == 2 and o["english"]["dates"] == ["2026-12-05", "2026-12-05"]
+              and approx(o["english"]["sales"], 3000), str(o["english"]))
+        check("Excel export real date cells dd/mm/yyyy + number cells",
+              o["xmlDateTime"] == o["before"]["rows"] and o["xmlDateFmt"]
+              and o["xmlNumbers"] >= o["before"]["rows"] * 5, str(o))
+        check("Excel export -> re-import totals match",
+              o["excelAfter"]["rows"] == o["before"]["rows"] and o["excelAfter"]["errors"] == 0
+              and approx(o["excelAfter"]["sales"], o["before"]["sales"])
+              and approx(o["excelAfter"]["cash"], o["before"]["cash"]), str(o["excelAfter"]))
+        check("settlements CSV round-trip DMY",
+              o["settle"]["rows"] == 1 and approx(o["settle"]["gross"], 10000)
+              and o["settle"]["from"] == "2026-12-01" and o["settle"]["to"] == "2026-12-05",
+              str(o["settle"]))
+# workbook date cells are real dates formatted dd/mm/yyyy, no text dates
+_date_cells = [c for s in wb.sheetnames for row in wb[s].iter_rows() for c in row
+               if c.data_type == "d"]
+_text_dates = [c for s in wb.sheetnames for row in wb[s].iter_rows() for c in row
+               if isinstance(c.value, str)
+               and re.fullmatch(r"\d{4}-\d{2}-\d{2}", c.value.strip())]
+check("workbook real date cells dd/mm/yyyy, no ISO text dates",
+      len(_date_cells) >= 100 and not _text_dates
+      and all(c.number_format == "dd/mm/yyyy" for c in _date_cells),
+      f"dates={len(_date_cells)} text={len(_text_dates)}")
 
 print(f"\n{PASS} passed, {FAIL} failed")
 if FAILURES:
