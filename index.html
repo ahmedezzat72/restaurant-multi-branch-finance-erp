@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>نظام مالية المطاعم متعددة الفروع — v5 | Ahmed Ezzat Ahmed</title>
+<title>نظام مالية المطاعم متعددة الفروع — v6 | Ahmed Ezzat Ahmed</title>
 <meta name="description" content="نظام للاستخدام الفعلي: تسوية مبيعات وتحصيل يومية، بطاقة فروع أسبوعية بتنبيهات وترتيب، تسوية دفعات منصات التوصيل، موازنة فروع وتوقع، أرباح وخسائر لكل فرع، استيراد وتصدير ونسخ احتياطي محلي — من تصميم محاسب. بيانات SAMPLE اختيارية ومعلمة بوضوح.">
 <style>
 :root{--bg:#171310;--panel:#221b15;--panel2:#2a2119;--cream:#f6ead9;--muted:#d8c3a5;--copper:#9a5a24;--amber:#e0a458;--line:#4a3826;--green:#9ed6a5;--red:#f0a08a;--radius:16px}
@@ -138,7 +138,7 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
     <span>أعدها المحاسب: <strong>Ahmed Ezzat Ahmed</strong> — تقارير مالية وأرباح وخسائر وتسوية إيرادات وأنظمة Excel</span>
     <span>نموذج ويب تفاعلي للعرض والتعلم، تم بناؤه بمساعدة الذكاء الاصطناعي</span>
     <span>الفروع أسماء عامة: فرع أ / ب / ج — لا توجد أسماء شركات أو أرقام حقيقية</span>
-    <span>Cairo &amp; Remote</span><span>الإصدار: v5 · 29/12/2026</span>
+    <span>Cairo &amp; Remote</span><span>الإصدار: v6 · 01/01/2027</span>
   </div>
 </header>
 
@@ -158,8 +158,8 @@ html[data-theme="dark"] input[type="date"],html[data-theme="dark"] input[type="m
   <input class="sr" id="fileImport" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
   <label class="btn ghost" for="fileImportExp" style="cursor:pointer">استيراد مصروفات (CSV أو Excel)</label>
   <input class="sr" id="fileImportExp" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-  <button class="btn ghost" id="btnExportV4" type="button">تصدير CSV (تسويات وموازنة وتشغيل v4)</button>
-  <label class="btn ghost" for="fileImportV4" style="cursor:pointer">استيراد تسويات وموازنة وتشغيل (CSV أو Excel)</label>
+  <button class="btn ghost" id="btnExportV4" type="button">تصدير CSV (تسويات وموازنة وتشغيل واستهلاك وهالك وتحويلات)</button>
+  <label class="btn ghost" for="fileImportV4" style="cursor:pointer">استيراد تسويات وموازنة وتشغيل واستهلاك وهالك وتحويلات (CSV أو Excel)</label>
   <input class="sr" id="fileImportV4" type="file" accept=".csv,.xls,.xlsx,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
   <button class="btn ghost" id="btnBackup" type="button">نسخة احتياطية JSON</button>
   <label class="btn ghost" for="fileRestore" style="cursor:pointer">استعادة نسخة JSON</label>
@@ -188,7 +188,9 @@ const CREDIT_STATUSES=["بانتظار رد المورد","معتمد وبانت
 const CREDIT_REASONS=["نقص تسليم","صنف خاطئ","تالف أو منتهي الصلاحية","سعر أعلى من المتفق","مرتجع","أخرى"];
 const CHECKLIST_ITEMS=[["salesSaved","حفظ تقرير مبيعات اليوم"],["cashCounted","عد النقدية ومقارنتها بالمتوقع"],["cardSettled","مطابقة تسوية البطاقات"],["gatewayDelivery","مطابقة بوابة الدفع والتوصيل عددا وقيمة"],["expensesRefunds","مراجعة مصروفات ومرتجعات وخصومات اليوم"],["diffsNoted","تسجيل الفروق المفتوحة ومسؤول متابعتها"],["depositReady","تجهيز الإيداع أو التسليم وتسجيل مرجعه"],["handover","ملحوظة تسليم للوردية أو اليوم التالي"]];
 const FOLLOW_STATUSES=["مطابقة — لا يوجد فرق","مفتوح — بانتظار التسوية","قيد المتابعة — اليوم التالي","تمت التسوية","تمت التسوية في اليوم التالي"];
-const APP_VERSION="v5 2026-12-29";
+const APP_VERSION="v6 2027-01-01";
+const WASTE_REASONS=["انتهاء صلاحية","تلف تخزين","تحضير زائد","خطأ تحضير","مرتجع عميل","كسر أو سكب","أخرى"];
+const TRANSFER_STATUSES=["في الطريق","تم الاستلام كاملا","تم الاستلام بنقص","مرفوض عند الاستلام"];
 const SEED={
  "daily": [
   {
@@ -881,6 +883,21 @@ const SEED={
   {"id":"OP35","date":"2026-12-06","branch":"فرع ب","orders":65,"covers":76,"laborHours":43,"discounts":440,"refunds":100,"seats":55,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"},
   {"id":"OP36","date":"2026-12-06","branch":"فرع ج","orders":46,"covers":54,"laborHours":35,"discounts":290,"refunds":220,"seats":45,"openHours":12,"closed":false,"note":"تشغيل تجريبي SAMPLE"}
  ],
+ "usages": [
+  {"id":"US01","month":"2026-12","branch":"فرع أ","item":"لحم بقري","unit":"كجم","theoreticalQty":150,"actualQty":162,"unitCost":365,"owner":"الشيف","action":"مراجعة حصص التحضير والجرد","status":"قيد المتابعة","note":"استهلاك تجريبي SAMPLE"},
+  {"id":"US02","month":"2026-12","branch":"فرع ب","item":"زيت قلي","unit":"لتر","theoreticalQty":180,"actualQty":186,"unitCost":72,"owner":"مدير الفرع","action":"متابعة تغيير الزيت","status":"قيد المتابعة","note":"استهلاك تجريبي SAMPLE"},
+  {"id":"US03","month":"2026-12","branch":"فرع ج","item":"جبن موتزاريلا","unit":"كجم","theoreticalQty":70,"actualQty":66,"unitCost":198,"owner":"الشيف","action":"تثبيت الحصة الحالية","status":"تمت المراجعة","note":"استهلاك تجريبي SAMPLE"}
+ ],
+ "wastes": [
+  {"id":"WA01","date":"2026-12-04","branch":"فرع أ","item":"خضار محضر","unit":"كجم","qty":6,"unitCost":55,"reason":"تحضير زائد","owner":"الشيف","action":"خفض تحضير الفترة الهادئة","status":"قيد المتابعة","note":"هالك تجريبي SAMPLE"},
+  {"id":"WA02","date":"2026-12-05","branch":"فرع ب","item":"ألبان","unit":"لتر","qty":4,"unitCost":70,"reason":"انتهاء صلاحية","owner":"مدير الفرع","action":"ترتيب الأقدم أولا","status":"قيد المتابعة","note":"هالك تجريبي SAMPLE"},
+  {"id":"WA03","date":"2026-12-05","branch":"فرع ج","item":"عجين","unit":"كجم","qty":3,"unitCost":40,"reason":"خطأ تحضير","owner":"الشيف","action":"تدريب وردية المساء","status":"تمت المراجعة","note":"هالك تجريبي SAMPLE"}
+ ],
+ "transfers": [
+  {"id":"TR01","dispatchDate":"2026-12-05","receiveDate":"","fromBranch":"فرع أ","toBranch":"فرع ب","item":"جبن موتزاريلا","unit":"كجم","dispatchedQty":20,"receivedQty":0,"unitCost":198,"status":"في الطريق","owner":"مدير فرع ب","note":"تحويل تجريبي SAMPLE"},
+  {"id":"TR02","dispatchDate":"2026-12-04","receiveDate":"2026-12-04","fromBranch":"فرع أ","toBranch":"فرع ج","item":"زيت قلي","unit":"لتر","dispatchedQty":30,"receivedQty":29,"unitCost":72,"status":"تم الاستلام بنقص","owner":"مدير فرع ج","note":"نقص استلام تجريبي SAMPLE"},
+  {"id":"TR03","dispatchDate":"2026-12-03","receiveDate":"2026-12-03","fromBranch":"فرع ب","toBranch":"فرع أ","item":"خضار","unit":"كجم","dispatchedQty":15,"receivedQty":15,"unitCost":55,"status":"تم الاستلام كاملا","owner":"مدير فرع أ","note":"تحويل تجريبي SAMPLE"}
+ ],
  "settings": {
   "gatewayPct": 2.5,
   "deliveryPct": 15,
@@ -1035,7 +1052,13 @@ const CSV_ALIASES={date:["date","التاريخ"],branch:["branch","الفرع"]
   variance_reason:["variance_reason","سبب الانحراف","سبب الآنحراف"],next_action:["next_action","الإجراء التالي","الإجراء التالي"],
   action_owner:["action_owner","مسؤول الإجراء","مسؤول الإجراء"],action_due:["action_due","تاريخ الإجراء","تاريخ الإجراء"],
   orders:["orders","الطلبات"],covers:["covers","عدد العملاء"],discounts:["discounts","خصومات"],
-  seats:["seats","المقاعد"],open_hours:["open_hours","ساعات الفتح"],closed:["closed","مغلق"]};
+  seats:["seats","المقاعد"],open_hours:["open_hours","ساعات الفتح"],closed:["closed","مغلق"],
+  item:["item","الصنف","المكون"],unit:["unit","الوحدة"],theoretical_qty:["theoretical_qty","الكمية النظرية"],
+  actual_qty:["actual_qty","الكمية الفعلية"],unit_cost:["unit_cost","تكلفة الوحدة"],qty:["qty","الكمية"],
+  reason:["reason","سبب الهالك","السبب"],action:["action","الإجراء","الاجراء"],
+  from_branch:["from_branch","من فرع"],to_branch:["to_branch","إلى فرع","الى فرع"],
+  dispatched_qty:["dispatched_qty","الكمية المرسلة"],received_qty:["received_qty","الكمية المستلمة"],
+  dispatch_date:["dispatch_date","تاريخ الإرسال","تاريخ الارسال"],receive_date:["receive_date","تاريخ الاستلام"]};
 function normCsvHead(h){return String(h||"").replace(/^\uFEFF/,"").trim().toLowerCase()
   .replace(/[\u064b-\u0652]/g,"").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/\s+/g," ");}
 function csvTable(text){
@@ -1098,7 +1121,7 @@ function toExpensesCSV(expenses){
 function makeBackup(state,nowISO){
   return{app:"restaurant-multi-branch-finance-erp",version:APP_VERSION,
     exportedAt:nowISO||new Date().toISOString(),
-    state:{daily:state.daily||[],expenses:state.expenses||[],credits:state.credits||[],ingredients:state.ingredients||[],checklists:state.checklists||[],settlements:state.settlements||[],budgets:state.budgets||[],ops:state.ops||[],
+    state:{daily:state.daily||[],expenses:state.expenses||[],credits:state.credits||[],ingredients:state.ingredients||[],checklists:state.checklists||[],settlements:state.settlements||[],budgets:state.budgets||[],ops:state.ops||[],usages:state.usages||[],wastes:state.wastes||[],transfers:state.transfers||[],
       settings:Object.assign({gatewayPct:2.5,deliveryPct:15,priceAlertPct:10,settlementTolerance:1},
         state.settings||{},normalizeWeeklySettings(state.settings)),
       branches:state.branches||BRANCHES.slice(),meta:state.meta||{mode:"real"}}};
@@ -1114,7 +1137,7 @@ function validateBackup(obj){
     v.errors.forEach(e=>errors.push("تسوية #"+(i+1)+": "+e));});
   s.expenses.forEach((r,i)=>{const v=validateExpenseRow(r,[],r&&r.id);
     v.errors.forEach(e=>errors.push("مصروف #"+(i+1)+": "+e));});
-  ["credits","ingredients","checklists","settlements","budgets","ops"].forEach(k=>{
+  ["credits","ingredients","checklists","settlements","budgets","ops","usages","wastes","transfers"].forEach(k=>{
     if(s[k]!=null&&!Array.isArray(s[k]))errors.push("قائمة "+k+" في النسخة ليست قائمة صالحة");});
   (s.credits||[]).forEach((r,i)=>{validateCreditRow(r).errors.forEach(e=>errors.push("ائتمان مورد #"+(i+1)+": "+e));});
   (s.ingredients||[]).forEach((r,i)=>{validateIngredientRow(r).errors.forEach(e=>errors.push("مكون #"+(i+1)+": "+e));});
@@ -1122,13 +1145,16 @@ function validateBackup(obj){
   (s.settlements||[]).forEach((r,i)=>{validateSettlementRow(r,s.settlements,r&&r.id).errors.forEach(e=>errors.push("تسوية منصة #"+(i+1)+": "+e));});
   (s.budgets||[]).forEach((r,i)=>{validateBudgetRow(r,s.budgets,r&&r.id).errors.forEach(e=>errors.push("موازنة #"+(i+1)+": "+e));});
   (s.ops||[]).forEach((r,i)=>{validateOpsRow(r,s.ops,r&&r.id).errors.forEach(e=>errors.push("تشغيل #"+(i+1)+": "+e));});
-  ["settlements","budgets","ops"].forEach(k=>{const ids=(s[k]||[]).map(r=>r&&r.id);
+  (s.usages||[]).forEach((r,i)=>{validateUsageRow(r,s.usages,r&&r.id).errors.forEach(e=>errors.push("استهلاك #"+(i+1)+": "+e));});
+  (s.wastes||[]).forEach((r,i)=>{validateWasteRow(r).errors.forEach(e=>errors.push("هالك #"+(i+1)+": "+e));});
+  (s.transfers||[]).forEach((r,i)=>{validateTransferRow(r).errors.forEach(e=>errors.push("تحويل #"+(i+1)+": "+e));});
+  ["settlements","budgets","ops","usages","wastes","transfers"].forEach(k=>{const ids=(s[k]||[]).map(r=>r&&r.id);
     if(new Set(ids).size!==ids.length)errors.push("معرفات مكررة في قائمة "+k);});
   const settings=s.settings||{};
   if(!Number.isFinite(Number(settings.gatewayPct))||!Number.isFinite(Number(settings.deliveryPct)))
     errors.push("نسب العمولات في النسخة غير رقمية");
   if(errors.length)return{ok:false,errors};
-  return{ok:true,errors:[],state:{daily:s.daily,expenses:s.expenses,credits:s.credits||[],ingredients:s.ingredients||[],checklists:s.checklists||[],settlements:s.settlements||[],budgets:s.budgets||[],ops:s.ops||[],
+  return{ok:true,errors:[],state:{daily:s.daily,expenses:s.expenses,credits:s.credits||[],ingredients:s.ingredients||[],checklists:s.checklists||[],settlements:s.settlements||[],budgets:s.budgets||[],ops:s.ops||[],usages:s.usages||[],wastes:s.wastes||[],transfers:s.transfers||[],
     settings:Object.assign({gatewayPct:num(settings.gatewayPct),deliveryPct:num(settings.deliveryPct),priceAlertPct:num(settings.priceAlertPct)||10,settlementTolerance:num(settings.settlementTolerance)||1},
       normalizeWeeklySettings(settings)),
     branches:(Array.isArray(s.branches)&&s.branches.length?s.branches:BRANCHES).slice(0,6),
@@ -1473,7 +1499,27 @@ const V4_FIELDS={
       refunds:parseAmount(g("refunds")||"0"),seats:parseAmount(g("seats")||"0"),
       openHours:parseAmount(g("open_hours")||"0"),
       closed:/^(1|true|yes|نعم|مغلق)$/i.test(String(g("closed")||"").trim()),note:g("note")||"تم استيراده من ملف CSV"}),
-    validate:(r,ex,id)=>validateOpsRow(r,ex,id),prefix:"OP"}
+    validate:(r,ex,id)=>validateOpsRow(r,ex,id),prefix:"OP"},
+  usages:{required:["month","branch","item","theoretical_qty","actual_qty","unit_cost"],
+    map:g=>({month:parseAnyPeriod(g("month"))||g("month"),branch:g("branch"),item:g("item"),unit:g("unit")||"وحدة",
+      theoreticalQty:parseAmount(g("theoretical_qty")),actualQty:parseAmount(g("actual_qty")),
+      unitCost:parseAmount(g("unit_cost")),owner:g("owner"),action:g("action"),
+      status:g("status")||"قيد المتابعة",note:g("note")||"تم استيراده من ملف CSV"}),
+    validate:(r,ex,id)=>validateUsageRow(r,ex,id),prefix:"US"},
+  wastes:{required:["date","branch","item","qty","unit_cost","reason"],
+    map:g=>({date:parseAnyDate(g("date"))||g("date"),branch:g("branch"),item:g("item"),unit:g("unit")||"وحدة",
+      qty:parseAmount(g("qty")),unitCost:parseAmount(g("unit_cost")),reason:g("reason"),
+      owner:g("owner"),action:g("action"),status:g("status")||"قيد المتابعة",
+      note:g("note")||"تم استيراده من ملف CSV"}),
+    validate:(r,ex,id)=>validateWasteRow(r),prefix:"WA"},
+  transfers:{required:["dispatch_date","from_branch","to_branch","item","dispatched_qty","unit_cost"],
+    map:g=>({dispatchDate:parseAnyDate(g("dispatch_date"))||g("dispatch_date"),
+      receiveDate:parseAnyDate(g("receive_date"))||g("receive_date"),fromBranch:g("from_branch"),
+      toBranch:g("to_branch"),item:g("item"),unit:g("unit")||"وحدة",
+      dispatchedQty:parseAmount(g("dispatched_qty")),receivedQty:parseAmount(g("received_qty")||"0"),
+      unitCost:parseAmount(g("unit_cost")),status:g("status")||"في الطريق",owner:g("owner"),
+      note:g("note")||"تم استيراده من ملف CSV"}),
+    validate:(r,ex,id)=>validateTransferRow(r),prefix:"TR"}
 };
 function parseV4CSV(kind,text,existing){
   const cfg=V4_FIELDS[kind];
@@ -1498,10 +1544,107 @@ function toV4CSV(kind,rows){
     budgets:["الشهر,الفرع,عملاء مستهدفون,متوسط الفاتورة,نسبة تكلفة الطعام,ساعات العمل,أجر الساعة,مصروفات قابلة للتحكم,مصروفات ثابتة,نسبة متغير آخر,أيام الفتح,سبب الانحراف,الإجراء التالي,مسؤول الإجراء,تاريخ الإجراء,ملاحظة",
       r=>[fmtMonth(r.month),r.branch,r.targetCovers,r.avgCheck,r.foodPct,r.laborHours,r.wageRate,r.controllable,r.fixed,r.otherVariablePct,r.openDays,r.varianceReason,r.nextAction,r.actionOwner,r.actionDue?fmtDMY(r.actionDue):"",r.note]],
     ops:["التاريخ,الفرع,الطلبات,عدد العملاء,ساعات العمل,خصومات,مرتجعات,المقاعد,ساعات الفتح,مغلق,ملاحظة",
-      r=>[fmtDMY(r.date),r.branch,r.orders,r.covers,r.laborHours,r.discounts,r.refunds,r.seats,r.openHours,r.closed?1:0,r.note]]};
+      r=>[fmtDMY(r.date),r.branch,r.orders,r.covers,r.laborHours,r.discounts,r.refunds,r.seats,r.openHours,r.closed?1:0,r.note]],
+    usages:["الشهر,الفرع,الصنف,الوحدة,الكمية النظرية,الكمية الفعلية,تكلفة الوحدة,المسؤول,الإجراء,الحالة,ملاحظة",
+      r=>[fmtMonth(r.month),r.branch,r.item,r.unit,r.theoreticalQty,r.actualQty,r.unitCost,r.owner,r.action,r.status,r.note]],
+    wastes:["التاريخ,الفرع,الصنف,الوحدة,الكمية,تكلفة الوحدة,سبب الهالك,المسؤول,الإجراء,الحالة,ملاحظة",
+      r=>[fmtDMY(r.date),r.branch,r.item,r.unit,r.qty,r.unitCost,r.reason,r.owner,r.action,r.status,r.note]],
+    transfers:["تاريخ الإرسال,تاريخ الاستلام,من فرع,إلى فرع,الصنف,الوحدة,الكمية المرسلة,الكمية المستلمة,تكلفة الوحدة,الحالة,المسؤول,ملاحظة",
+      r=>[fmtDMY(r.dispatchDate),r.receiveDate?fmtDMY(r.receiveDate):"",r.fromBranch,r.toBranch,r.item,r.unit,r.dispatchedQty,r.receivedQty,r.unitCost,r.status,r.owner,r.note]]};
   const d=defs[kind];if(!d)return"";
   return[d[0]].concat((rows||[]).map(r=>d[1](r).map(esc).join(","))).join("\n");
 }
+
+
+/* ---------- v6: theoretical vs actual usage, waste log, inter-branch transfers ---------- */
+function usageCalc(r){
+  const theoreticalValue=round2(num(r.theoreticalQty)*num(r.unitCost));
+  const actualValue=round2(num(r.actualQty)*num(r.unitCost));
+  const varianceQty=round2(num(r.actualQty)-num(r.theoreticalQty));
+  const varianceValue=round2(actualValue-theoreticalValue);
+  return{...r,theoreticalValue,actualValue,varianceQty,varianceValue,
+    variancePct:num(r.theoreticalQty)?round2(varianceQty/num(r.theoreticalQty)*100):null};}
+function validateUsageRow(row,existing,id){
+  const errors=[],warnings=[];
+  if(!/^\d{4}-\d{2}$/.test(String(row.month||"")))errors.push("الشهر مطلوب بصيغة شهر/سنة مثل 12/2026");
+  if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
+  if(!String(row.item||"").trim())errors.push("الصنف مطلوب");
+  ["theoreticalQty","actualQty","unitCost"].forEach(k=>{
+    if(!Number.isFinite(Number(row[k]))||row[k]===""||row[k]==null)errors.push("قيمة غير رقمية في: "+k);
+    else if(Number(row[k])<0)errors.push("قيمة سالبة غير مسموحة في: "+k);});
+  const dup=(existing||[]).find(x=>x.id!==id&&x.month===row.month&&x.branch===row.branch&&x.item===row.item);
+  if(dup)warnings.push("تكرار محتمل: نفس الشهر والفرع والصنف موجود");
+  const c=usageCalc(row);
+  if(c.variancePct!=null&&Math.abs(c.variancePct)>10)
+    warnings.push("فرق استهلاك كبير "+c.variancePct+"% بقيمة "+c.varianceValue.toFixed(2)+" ج.م — راجع الحصة والجرد والهالك");
+  return{errors,warnings,ok:errors.length===0};}
+function wasteValue(r){return round2(num(r.qty)*num(r.unitCost));}
+function validateWasteRow(row){
+  const errors=[],warnings=[];
+  if(!isValidISODate(row.date))errors.push("التاريخ غير مفهوم: "+(row.date||"فارغ"));
+  if(!String(row.branch||"").trim())errors.push("الفرع مطلوب");
+  if(!String(row.item||"").trim())errors.push("الصنف مطلوب");
+  ["qty","unitCost"].forEach(k=>{
+    if(!Number.isFinite(Number(row[k]))||row[k]===""||row[k]==null)errors.push("قيمة غير رقمية في: "+k);
+    else if(Number(row[k])<0)errors.push("قيمة سالبة غير مسموحة في: "+k);});
+  if(row.reason&&!WASTE_REASONS.includes(row.reason))warnings.push("سبب هالك خارج القائمة: "+row.reason);
+  if(!String(row.action||"").trim())warnings.push("اكتب إجراء تصحيحيا حتى لا يتكرر الهالك");
+  return{errors,warnings,ok:errors.length===0};}
+function transferCalc(r,asOfISO){
+  const dispatchedValue=round2(num(r.dispatchedQty)*num(r.unitCost));
+  const receivedValue=round2(num(r.receivedQty)*num(r.unitCost));
+  const shortageQty=round2(Math.max(0,num(r.dispatchedQty)-num(r.receivedQty)));
+  const inTransit=r.status==="في الطريق";
+  const asOf=isValidISODate(asOfISO)?asOfISO:new Date().toISOString().slice(0,10);
+  const ageDays=inTransit&&isValidISODate(r.dispatchDate)?Math.max(0,daysBetween(r.dispatchDate,asOf)):0;
+  return{...r,dispatchedValue,receivedValue,shortageQty,
+    shortageValue:round2(shortageQty*num(r.unitCost)),
+    inTransitValue:inTransit?dispatchedValue:0,ageDays};}
+function validateTransferRow(row){
+  const errors=[],warnings=[];
+  if(!isValidISODate(row.dispatchDate))errors.push("تاريخ الإرسال غير مفهوم: "+(row.dispatchDate||"فارغ"));
+  if(row.receiveDate&&!isValidISODate(row.receiveDate))errors.push("تاريخ الاستلام غير مفهوم");
+  if(row.receiveDate&&isValidISODate(row.dispatchDate)&&row.receiveDate<row.dispatchDate)
+    errors.push("تاريخ الاستلام قبل تاريخ الإرسال");
+  if(!String(row.fromBranch||"").trim()||!String(row.toBranch||"").trim())errors.push("فرع الإرسال وفرع الاستلام مطلوبان");
+  if(row.fromBranch&&row.fromBranch===row.toBranch)errors.push("فرع الإرسال هو نفسه فرع الاستلام");
+  if(!String(row.item||"").trim())errors.push("الصنف مطلوب");
+  ["dispatchedQty","receivedQty","unitCost"].forEach(k=>{
+    if(!Number.isFinite(Number(row[k]))||row[k]===""||row[k]==null)errors.push("قيمة غير رقمية في: "+k);
+    else if(Number(row[k])<0)errors.push("قيمة سالبة غير مسموحة في: "+k);});
+  if(num(row.receivedQty)>num(row.dispatchedQty))warnings.push("المستلم أكبر من المرسل — راجع الكميات");
+  if(row.status&&!TRANSFER_STATUSES.includes(row.status))warnings.push("حالة تحويل خارج القائمة: "+row.status);
+  return{errors,warnings,ok:errors.length===0};}
+function v6Summary(state,asOfISO){
+  const usages=(state.usages||[]).map(usageCalc);
+  const wastes=(state.wastes||[]).map(r=>({...r,value:wasteValue(r)}));
+  const transfers=(state.transfers||[]).map(r=>transferCalc(r,asOfISO));
+  const byReason={};wastes.forEach(r=>{byReason[r.reason||"أخرى"]=round2((byReason[r.reason||"أخرى"]||0)+r.value);});
+  return{usages,wastes,transfers,byReason,
+    usageVarianceValue:round2(usages.reduce((a,r)=>a+r.varianceValue,0)),
+    overUsageValue:round2(usages.filter(r=>r.varianceValue>0).reduce((a,r)=>a+r.varianceValue,0)),
+    wasteTotal:round2(wastes.reduce((a,r)=>a+r.value,0)),
+    inTransitValue:round2(transfers.reduce((a,r)=>a+r.inTransitValue,0)),
+    inTransitCount:transfers.filter(r=>r.status==="في الطريق").length,
+    shortageValue:round2(transfers.filter(r=>r.status!=="في الطريق").reduce((a,r)=>a+r.shortageValue,0))};}
+function v6ZeroChecks(state){
+  const s=v6Summary(state);
+  const usageCheck=round2(s.usages.reduce((a,r)=>a+(r.actualValue-r.theoreticalValue-r.varianceValue),0));
+  const wasteCheck=round2(Object.values(s.byReason).reduce((a,v)=>a+v,0)-s.wasteTotal);
+  const transferCheck=round2(s.transfers.reduce((a,r)=>a+(r.dispatchedValue-r.receivedValue
+    -(r.status==="في الطريق"?r.dispatchedValue-r.receivedValue:r.shortageValue
+      +(num(r.receivedQty)>num(r.dispatchedQty)?round2((num(r.receivedQty)-num(r.dispatchedQty))*num(r.unitCost)):0))),0));
+  return[{label:"استهلاك v6: فعلي − نظري − فرق القيمة",value:usageCheck},
+    {label:"هالك v6: مجموع الأسباب − إجمالي الهالك",value:wasteCheck},
+    {label:"تحويلات v6: مرسل − مستلم − في الطريق والنقص",value:transferCheck}];}
+function v6ExportSheets(state){
+  const s=v6Summary(state);
+  return[{name:"فرق الاستهلاك",headers:["الشهر","الفرع","الصنف","الوحدة","نظرية","فعلية","فرق كمية","فرق %","تكلفة الوحدة","قيمة نظرية","قيمة فعلية","فرق قيمة","مسؤول","إجراء","حالة"],
+    rows:s.usages.map(r=>[r.month,r.branch,r.item,r.unit,r.theoreticalQty,r.actualQty,r.varianceQty,r.variancePct,r.unitCost,r.theoreticalValue,r.actualValue,r.varianceValue,r.owner,r.action,r.status])},
+   {name:"سجل الهالك",headers:["التاريخ","الفرع","الصنف","الوحدة","الكمية","تكلفة الوحدة","القيمة","السبب","مسؤول","إجراء","حالة"],
+    rows:s.wastes.map(r=>[r.date,r.branch,r.item,r.unit,r.qty,r.unitCost,r.value,r.reason,r.owner,r.action,r.status])},
+   {name:"تحويلات الفروع",headers:["إرسال","استلام","من فرع","إلى فرع","الصنف","الوحدة","مرسلة","مستلمة","نقص","تكلفة الوحدة","قيمة مرسلة","قيمة مستلمة","في الطريق","أيام في الطريق","حالة","مسؤول"],
+    rows:s.transfers.map(r=>[r.dispatchDate,r.receiveDate,r.fromBranch,r.toBranch,r.item,r.unit,r.dispatchedQty,r.receivedQty,r.shortageQty,r.unitCost,r.dispatchedValue,r.receivedValue,r.inTransitValue,r.ageDays,r.status,r.owner])}];}
 
 /* ---------- v5: weekly branch scorecard (Monday-Sunday, from dated rows) ---------- */
 function weekStartOf(dateISO){
@@ -1742,7 +1885,7 @@ if(typeof module!=="undefined"&&module.exports){
     filterRows,sumBy,commissionsOf,pnlFor,zeroChecks,toCSV,parseCSV,round2,
     isValidISODate,isSettledStatus,isOpenDifference,varianceFlag,validateDailyRow,validateExpenseRow,
     parseDailyCSV,parseExpensesCSV,toExpensesCSV,makeBackup,validateBackup,prevMonth,
-    periodComparison,branchRanking,differenceAging,buildSpreadsheetML,parseAmount,CREDIT_STATUSES,CREDIT_REASONS,CHECKLIST_ITEMS,creditAmount,creditRemaining,isPendingCredit,validateCreditRow,creditSummary,ingredientChange,validateIngredientRow,ingredientAlerts,checklistProgress,validateChecklistRow,checklistSummary,SETTLEMENT_STATUSES,daysBetween,settlementCalc,validateSettlementRow,settlementSummary,budgetCalc,validateBudgetRow,daysInMonth,budgetVsActual,validateOpsRow,branchScorecard,v4ZeroChecks,parseV4CSV,toV4CSV,WEEKLY_DEFAULTS,normalizeWeeklySettings,weekStartOf,addDaysISO,weeklyScorecard,weeklyAlertText,weeklyZeroChecks,weeklyExportSheet,parseAnyDate,fmtDMY,fmtMonth,parseAnyPeriod,spreadsheetMLToSheets,rowsToCSVText};
+    periodComparison,branchRanking,differenceAging,buildSpreadsheetML,parseAmount,CREDIT_STATUSES,CREDIT_REASONS,CHECKLIST_ITEMS,creditAmount,creditRemaining,isPendingCredit,validateCreditRow,creditSummary,ingredientChange,validateIngredientRow,ingredientAlerts,checklistProgress,validateChecklistRow,checklistSummary,SETTLEMENT_STATUSES,daysBetween,settlementCalc,validateSettlementRow,settlementSummary,budgetCalc,validateBudgetRow,daysInMonth,budgetVsActual,validateOpsRow,branchScorecard,v4ZeroChecks,parseV4CSV,toV4CSV,WEEKLY_DEFAULTS,normalizeWeeklySettings,weekStartOf,addDaysISO,weeklyScorecard,weeklyAlertText,weeklyZeroChecks,weeklyExportSheet,WASTE_REASONS,TRANSFER_STATUSES,usageCalc,validateUsageRow,wasteValue,validateWasteRow,transferCalc,validateTransferRow,v6Summary,v6ZeroChecks,v6ExportSheets,parseAnyDate,fmtDMY,fmtMonth,parseAnyPeriod,spreadsheetMLToSheets,rowsToCSVText};
 }
 /* CORE END */
 
@@ -1752,10 +1895,10 @@ let state=loadState();
 let activeTab="dashboard";
 const TABS=[["dashboard","لوحة المؤشرات"],["daily","التسوية اليومية"],["commissions","العمولات"],
 ["differences","فروق النقدية"],["expenses","المصروفات"],["pnl","أرباح وخسائر الفروع"],
-["compare","مقارنة الفروع"],["control","الرقابة اليومية"],["v4","تسويات المنصات والموازنة"],["weekly","بطاقة الفروع الأسبوعية"],["report","التقرير الشهري"],["checks","فحص الفروق"],["guide","دليل الاستخدام"]];
+["compare","مقارنة الفروع"],["control","الرقابة اليومية"],["v4","تسويات المنصات والموازنة"],["weekly","بطاقة الفروع الأسبوعية"],["v6","استهلاك وهالك وتحويلات"],["report","التقرير الشهري"],["checks","فحص الفروق"],["guide","دليل الاستخدام"]];
 function cloneSeed(){const s=JSON.parse(JSON.stringify(SEED));
   s.branches=BRANCHES.slice();s.meta={mode:"demo"};return s;}
-function blankState(){return{daily:[],expenses:[],credits:[],ingredients:[],checklists:[],settlements:[],budgets:[],ops:[],settings:{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10,settlementTolerance:1,weeklyPrimeMaxPct:65,weeklySalesDropPct:10,weeklyCollectionsMinPct:99},
+function blankState(){return{daily:[],expenses:[],credits:[],ingredients:[],checklists:[],settlements:[],budgets:[],ops:[],usages:[],wastes:[],transfers:[],settings:{gatewayPct:2.5,deliveryPct:15,priceAlertPct:10,settlementTolerance:1,weeklyPrimeMaxPct:65,weeklySalesDropPct:10,weeklyCollectionsMinPct:99},
   branches:BRANCHES.slice(),meta:{mode:"blank"}};}
 function loadState(){
   try{const raw=localStorage.getItem(LS_KEY);
@@ -1763,7 +1906,7 @@ function loadState(){
       if(s&&Array.isArray(s.daily)&&Array.isArray(s.expenses)&&s.settings){
         /* preserve existing users' data exactly; only add v2 fields if missing */
         if(!Array.isArray(s.branches)||!s.branches.length)s.branches=BRANCHES.slice();
-        ["credits","ingredients","checklists","settlements","budgets","ops"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];});
+        ["credits","ingredients","checklists","settlements","budgets","ops","usages","wastes","transfers"].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[];});
         if(!num(s.settings.priceAlertPct))s.settings.priceAlertPct=10;
         if(!num(s.settings.settlementTolerance))s.settings.settlementTolerance=1;
         Object.assign(s.settings,normalizeWeeklySettings(s.settings));
@@ -1773,14 +1916,14 @@ function loadState(){
 }
 function branches(){return (state.branches&&state.branches.length)?state.branches:BRANCHES;}
 function isDemo(){return state.meta&&state.meta.mode==="demo";}
-function hasData(){return state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length||(state.settlements||[]).length||(state.budgets||[]).length||(state.ops||[]).length;}
+function hasData(){return state.daily.length||state.expenses.length||(state.credits||[]).length||(state.ingredients||[]).length||(state.checklists||[]).length||(state.settlements||[]).length||(state.budgets||[]).length||(state.ops||[]).length||(state.usages||[]).length||(state.wastes||[]).length||(state.transfers||[]).length;}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}
   const el=document.getElementById("stateNote");
   if(el)el.textContent="محفوظ محليا في متصفحك فقط (localStorage) — "+state.daily.length+
     " صف تسوية و"+state.expenses.length+" مصروف و"+(state.settlements||[]).length+" تسوية منصة و"+(state.budgets||[]).length+" موازنة و"+(state.ops||[]).length+" صف تشغيل. لا يرسل لاي خادم.";
   const badge=document.getElementById("modeBadge");
   if(badge)badge.textContent=isDemo()?"SAMPLE — بيانات تجريبية خيالية (وضع العرض)"
-    :hasData()?"بياناتك الفعلية — محفوظة محليا فقط" :"v5 — ابدأ بصفحة فارغة أو حمل بيانات SAMPLE";
+    :hasData()?"بياناتك الفعلية — محفوظة محليا فقط" :"v6 — ابدأ بصفحة فارغة أو حمل بيانات SAMPLE";
   renderBanner();}
 function renderBanner(){
   const el=document.getElementById("welcomeBanner");if(!el)return;
@@ -1810,7 +1953,7 @@ function filters(){return{branch:$("fBranch").value,month:$("fMonth").value,sear
 function view(){const f=filters();
   return{daily:filterRows(state.daily,f),expenses:filterRows(state.expenses,f),f};}
 function kpi(label,value,sub){return `<div class="kpi"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub||""}</div></div>`;}
-function checksHTML(daily,expenses){const all=zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state)).concat(weeklyZeroChecks(daily,expenses,state.settings,branches()));
+function checksHTML(daily,expenses){const all=zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state)).concat(weeklyZeroChecks(daily,expenses,state.settings,branches())).concat(v6ZeroChecks(state));
   return `<div class="checks">${all.map(c=>{
     const ok=Math.abs(c.value)<0.005;
     return `<div class="check"><div>${esc(c.label)}</div><div class="val ${ok?"zero":"neg"}">${fmt(c.value)} ${ok?"✓":"⚠"}</div>
@@ -2320,6 +2463,114 @@ function weeklySummaryHTML(){
   ${weeklyLatestTable(w)}<h4>تنبيهات الانحراف (${w.alerts.length})</h4>${weeklyAlertsHTML(w)}</section>`;
 }
 
+
+function branchOptions(sel){return branches().map(b=>`<option ${b===sel?"selected":""}>${esc(b)}</option>`).join("");}
+function v6HTML(){
+  const s=v6Summary(state);
+  const usageRows=s.usages.slice().sort((a,b)=>b.varianceValue-a.varianceValue).map(r=>`<tr>
+    <td>${esc(fmtMonth(r.month))}</td><td>${esc(r.branch)}</td><td>${esc(r.item)}</td>
+    <td class="num">${fmt(r.theoreticalQty)} ${esc(r.unit)}</td><td class="num">${fmt(r.actualQty)}</td>
+    <td class="num ${r.varianceQty>0?"neg":r.varianceQty<0?"pos":""}">${fmt(r.varianceQty)}${r.variancePct==null?"":" ("+fmt(r.variancePct)+"%)"}</td>
+    <td class="num ${r.varianceValue>0?"neg":r.varianceValue<0?"pos":""}"><strong>${fmt(r.varianceValue)}</strong></td>
+    <td>${esc(r.owner||"")}<br><span class="note">${esc(r.action||"")}</span></td><td>${esc(r.status||"")}</td>
+    <td><button class="btn small ghost" data-edit-usage="${esc(r.id)}" type="button">تعديل</button>
+    <button class="btn small danger" data-del-usage="${esc(r.id)}" type="button">حذف</button></td></tr>`).join("");
+  const wasteRows=s.wastes.slice().sort((a,b)=>b.value-a.value).map(r=>`<tr>
+    <td>${esc(fmtDMY(r.date))}</td><td>${esc(r.branch)}</td><td>${esc(r.item)}</td>
+    <td class="num">${fmt(r.qty)} ${esc(r.unit)}</td><td class="num">${fmt(r.unitCost)}</td>
+    <td class="num"><strong>${fmt(r.value)}</strong></td><td>${esc(r.reason)}</td>
+    <td>${esc(r.owner||"")}<br><span class="note">${esc(r.action||"")}</span></td><td>${esc(r.status||"")}</td>
+    <td><button class="btn small ghost" data-edit-waste="${esc(r.id)}" type="button">تعديل</button>
+    <button class="btn small danger" data-del-waste="${esc(r.id)}" type="button">حذف</button></td></tr>`).join("");
+  const transferRows=s.transfers.map(r=>`<tr>
+    <td>${esc(fmtDMY(r.dispatchDate))}${r.receiveDate?"<br><span class=\"note\">استلام "+esc(fmtDMY(r.receiveDate))+"</span>":""}</td>
+    <td>${esc(r.fromBranch)} ← ${esc(r.toBranch)}</td><td>${esc(r.item)}</td>
+    <td class="num">${fmt(r.dispatchedQty)} ${esc(r.unit)}</td><td class="num">${fmt(r.receivedQty)}</td>
+    <td class="num ${r.shortageQty>0?"neg":""}">${fmt(r.shortageQty)} (${fmt(r.shortageValue)} ج.م)</td>
+    <td class="num">${fmt(r.inTransitValue)}${r.status==="في الطريق"?"<br><span class=\"note\">"+r.ageDays+" يوم في الطريق</span>":""}</td>
+    <td><span class="chip ${r.status==="تم الاستلام كاملا"?"ok":r.status==="في الطريق"?"warn":"bad"}">${esc(r.status)}</span></td>
+    <td>${esc(r.owner||"")}</td>
+    <td><button class="btn small ghost" data-edit-transfer="${esc(r.id)}" type="button">تعديل</button>
+    <button class="btn small danger" data-del-transfer="${esc(r.id)}" type="button">حذف</button></td></tr>`).join("");
+  const reasonList=Object.entries(s.byReason).sort((a,b)=>b[1]-a[1])
+    .map(([k,v])=>`<span class="chip warn">${esc(k)}: ${fmt(v)} ج.م</span>`).join(" ")||'<span class="note">لا هالك مسجل بعد</span>';
+  return `<section class="panel"><h2>استهلاك وهالك وتحويلات بين الفروع v6${isDemo()?" — SAMPLE":""}</h2>
+  <p class="note">ثلاث رقابات تكمل تكلفة الطعام: الاستهلاك النظري (من مبيعات الأصناف × حصة الوصفة، تدخله يدويا أو بالاستيراد — لا ربط بنقطة بيع) مقابل الفعلي من الجرد، والهالك بأسباب وإجراء تصحيحي، والتحويلات بين الفروع حتى يؤكد الفرع المستلم الاستلام. الفرق الموجب في الاستهلاك يعني فعليا أعلى من النظري ويحتاج تفسيرا: حصة، هالك، جرد، أو سعر.</p>
+  <div class="kpis">
+  ${kpi("فرق استهلاك زائد",fmt(s.overUsageValue)+" ج.م","أصناف فعلها أعلى من النظري")}
+  ${kpi("صافي فرق الاستهلاك",fmt(s.usageVarianceValue)+" ج.م","بعد خصم الأصناف الأقل من النظري")}
+  ${kpi("إجمالي الهالك",fmt(s.wasteTotal)+" ج.م",s.wastes.length+" واقعة")}
+  ${kpi("تحويلات في الطريق",fmt(s.inTransitValue)+" ج.م",s.inTransitCount+" تحويل بلا تأكيد استلام")}
+  ${kpi("نقص استلام تحويلات",fmt(s.shortageValue)+" ج.م","بعد الاستلام فقط")}
+  </div><p>${reasonList}</p></section>
+  <section class="panel"><h3>فرق الاستهلاك النظري مقابل الفعلي</h3>
+  <form class="crud" id="usageForm" aria-label="إضافة فرق استهلاك"><input type="hidden" id="usId">
+    <div class="field"><label for="usMonth">الشهر</label><input id="usMonth" type="month" required></div>
+    <div class="field"><label for="usBranch">الفرع</label><select id="usBranch">${branchOptions()}</select></div>
+    <div class="field"><label for="usItem">الصنف</label><input id="usItem" type="text" required></div>
+    <div class="field"><label for="usUnit">الوحدة</label><input id="usUnit" type="text" value="كجم"></div>
+    <div class="field"><label for="usTheo">الكمية النظرية</label><input id="usTheo" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="usActual">الكمية الفعلية (جرد)</label><input id="usActual" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="usCost">تكلفة الوحدة ج.م</label><input id="usCost" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="usOwner">المسؤول</label><input id="usOwner" type="text"></div>
+    <div class="field"><label for="usAction">الإجراء</label><input id="usAction" type="text"></div>
+    <div class="field"><label for="usStatus">الحالة</label><select id="usStatus"><option>قيد المتابعة</option><option>تمت المراجعة</option></select></div>
+    <div class="field"><label for="usNote">ملاحظة</label><input id="usNote" type="text"></div>
+    <div class="actions"><button class="btn" type="submit">حفظ فرق الاستهلاك</button>
+    <button class="btn ghost" type="button" id="usReset">إلغاء التعديل</button></div></form>
+  ${s.usages.length?`<div class="tablebox"><table aria-label="فرق الاستهلاك"><thead><tr><th>الشهر</th><th>الفرع</th><th>الصنف</th>
+  <th class="num">نظرية</th><th class="num">فعلية</th><th class="num">فرق كمية</th><th class="num">فرق قيمة ج.م</th>
+  <th>مسؤول وإجراء</th><th>حالة</th><th>إجراءات</th></tr></thead><tbody>${usageRows}</tbody></table></div>`
+  :'<p class="note">لا صفوف استهلاك بعد. أدخل صنفا واحدا في كل مرة أو استورد ملف CSV من أعلى الصفحة.</p>'}</section>
+  <section class="panel"><h3>سجل الهالك بأسباب</h3>
+  <form class="crud" id="wasteForm" aria-label="إضافة هالك"><input type="hidden" id="waId">
+    <div class="field"><label for="waDate">التاريخ</label><input id="waDate" type="date" required></div>
+    <div class="field"><label for="waBranch">الفرع</label><select id="waBranch">${branchOptions()}</select></div>
+    <div class="field"><label for="waItem">الصنف</label><input id="waItem" type="text" required></div>
+    <div class="field"><label for="waUnit">الوحدة</label><input id="waUnit" type="text" value="كجم"></div>
+    <div class="field"><label for="waQty">الكمية</label><input id="waQty" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="waCost">تكلفة الوحدة ج.م</label><input id="waCost" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="waReason">سبب الهالك</label><select id="waReason">${WASTE_REASONS.map(x=>`<option>${x}</option>`).join("")}</select></div>
+    <div class="field"><label for="waOwner">المسؤول</label><input id="waOwner" type="text"></div>
+    <div class="field"><label for="waAction">إجراء تصحيحي</label><input id="waAction" type="text"></div>
+    <div class="field"><label for="waStatus">الحالة</label><select id="waStatus"><option>قيد المتابعة</option><option>تمت المراجعة</option></select></div>
+    <div class="field"><label for="waNote">ملاحظة</label><input id="waNote" type="text"></div>
+    <div class="actions"><button class="btn" type="submit">حفظ الهالك</button>
+    <button class="btn ghost" type="button" id="waReset">إلغاء التعديل</button></div></form>
+  ${s.wastes.length?`<div class="tablebox"><table aria-label="سجل الهالك"><thead><tr><th>التاريخ</th><th>الفرع</th><th>الصنف</th>
+  <th class="num">كمية</th><th class="num">تكلفة وحدة</th><th class="num">قيمة ج.م</th><th>سبب</th>
+  <th>مسؤول وإجراء</th><th>حالة</th><th>إجراءات</th></tr></thead><tbody>${wasteRows}</tbody></table></div>`
+  :'<p class="note">لا هالك مسجل بعد.</p>'}</section>
+  <section class="panel"><h3>تحويلات بين الفروع</h3>
+  <p class="note">التحويل يبقى «في الطريق» بقيمته حتى يدخل الفرع المستلم الكمية المستلمة وتاريخ الاستلام، فلا يختفي مخزون بين فرعين.</p>
+  <form class="crud" id="transferForm" aria-label="إضافة تحويل بين فروع"><input type="hidden" id="trId">
+    <div class="field"><label for="trDispatch">تاريخ الإرسال</label><input id="trDispatch" type="date" required></div>
+    <div class="field"><label for="trReceive">تاريخ الاستلام</label><input id="trReceive" type="date"></div>
+    <div class="field"><label for="trFrom">من فرع</label><select id="trFrom">${branchOptions()}</select></div>
+    <div class="field"><label for="trTo">إلى فرع</label><select id="trTo">${branchOptions(branches()[1])}</select></div>
+    <div class="field"><label for="trItem">الصنف</label><input id="trItem" type="text" required></div>
+    <div class="field"><label for="trUnit">الوحدة</label><input id="trUnit" type="text" value="كجم"></div>
+    <div class="field"><label for="trSent">كمية مرسلة</label><input id="trSent" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="trGot">كمية مستلمة</label><input id="trGot" type="number" min="0" step="0.01" value="0"></div>
+    <div class="field"><label for="trCost">تكلفة الوحدة ج.م</label><input id="trCost" type="number" min="0" step="0.01" required></div>
+    <div class="field"><label for="trStatus">الحالة</label><select id="trStatus">${TRANSFER_STATUSES.map(x=>`<option>${x}</option>`).join("")}</select></div>
+    <div class="field"><label for="trOwner">مسؤول الاستلام</label><input id="trOwner" type="text"></div>
+    <div class="field"><label for="trNote">ملاحظة</label><input id="trNote" type="text"></div>
+    <div class="actions"><button class="btn" type="submit">حفظ التحويل</button>
+    <button class="btn ghost" type="button" id="trReset">إلغاء التعديل</button></div></form>
+  ${s.transfers.length?`<div class="tablebox"><table aria-label="تحويلات بين الفروع"><thead><tr><th>إرسال واستلام</th><th>من ← إلى</th><th>الصنف</th>
+  <th class="num">مرسلة</th><th class="num">مستلمة</th><th class="num">نقص</th><th class="num">في الطريق ج.م</th>
+  <th>حالة</th><th>مسؤول</th><th>إجراءات</th></tr></thead><tbody>${transferRows}</tbody></table></div>`
+  :'<p class="note">لا تحويلات بعد.</p>'}</section>`;
+}
+function v6SummaryHTML(){
+  const s=v6Summary(state);
+  return `<section class="panel"><h3>استهلاك وهالك وتحويلات v6</h3>
+  <p class="note">فرق استهلاك زائد ${fmt(s.overUsageValue)} ج.م وصافي فرق ${fmt(s.usageVarianceValue)} ج.م،
+  هالك ${fmt(s.wasteTotal)} ج.م في ${s.wastes.length} واقعة، تحويلات في الطريق ${fmt(s.inTransitValue)} ج.م
+  في ${s.inTransitCount} تحويل، ونقص استلام ${fmt(s.shortageValue)} ج.م.</p></section>`;
+}
+
 function guideHTML(){
   return `<section class="panel guide"><h2>دليل الاستخدام — خطوات العمل الفعلية خطوة بخطوة</h2>
   <p class="note">هذا النظام أداة تسوية وتقارير تعمل محليا في متصفحك: لا يحتاج إلى حساب، ولا يرسل بياناتك إلى أي خادم. احتفظ بنسخة احتياطية بصيغة JSON بانتظام، لأن مسح بيانات المتصفح يمسح البيانات المحلية.</p>
@@ -2362,6 +2613,11 @@ function guideHTML(){
     <li>أدخل تكلفة الطعام والأجور أسبوعيا أو بحصة الفترة، لأن مبلغا شهريا مجمعا بتاريخ يوم واحد سيظهر كله في أسبوع ذلك اليوم ويشوه نسبته. الإيجار وباقي المصروفات تدخل في هامش صافي الربح في أسبوع تاريخها.</li>
     <li>عدل حدود التنبيه الثلاثة في تبويب البطاقة الأسبوعية بما يناسب فروعك: تكلفة الطعام والأجور أعلى من حد معين، أو نسبة التحصيل أقل من حد معين، أو انخفاض متوسط مبيعات اليوم عن الأسبوع السابق بأكثر من حد معين. الترتيب بهامش المساهمة لا بحجم المبيعات.</li>
     <li>المقارنة تكون بالأسبوع السابق في التقويم مباشرة، فإن غاب أسبوع كامل من الإدخال فلن تقارن البطاقة بأسبوع أبعد منه. تصدير التقرير الشهري إلى Excel يضم ورقة البطاقة الأسبوعية بكل الأسابيع وتنبيهاتها.</li></ul>
+  <h3>١٠) استهلاك وهالك وتحويلات v6</h3><ul>
+    <li>فرق الاستهلاك: الكمية النظرية من مبيعات الأصناف × حصة الوصفة تدخل يدويا أو بالاستيراد (لا ربط بنقطة بيع)، والفعلية من الجرد الفعلي. فرق موجب كبير يفسر بالحصة أو الهالك أو الجرد قبل اتهام أي شخص.</li>
+    <li>الهالك يسجل يوم حدوثه بسبب من القائمة وإجراء تصحيحي ومسؤول، ويراجع مجموع كل سبب أسبوعيا.</li>
+    <li>التحويل بين الفروع يبقى في الطريق بقيمته حتى يؤكد المستلم الكمية والتاريخ؛ النقص يظهر منفصلا ولا يرحل صامتا.</li>
+    <li>استيراد وتصدير v6 من أزرار أعلى الصفحة مع تسويات وموازنة وتشغيل، بمعاينة أخطاء مرقمة قبل الحفظ.</li></ul>
   <h3>حدود صريحة</h3>
   <p class="note">أداة تسوية وتقارير تقديرية، ليست نظام تشغيل مطاعم ولا بديلا عن نظام محاسبي كامل أو مكتب ضرائب، ولا تعد إقرارات ضريبية. صافي الربح تقديري لأنه يعتمد على اكتمال إدخالك ونسب العمولات التي تدخلها.</p>
   <h3>إعادة تسمية الفروع</h3>
@@ -2395,6 +2651,7 @@ function reportHTML(daily,expenses,month){
     <p class="note">تسويات مفتوحة ${settlementSummary(state.settlements||[],state.settings.settlementTolerance).openCount} بفروق كشف ${fmt(settlementSummary(state.settlements||[],state.settings.settlementTolerance).openVariance)} ج.م، وموازنات فروع ${(state.budgets||[]).length} بهدف مبيعات ${fmt((state.budgets||[]).reduce((a,r)=>a+budgetCalc(r).targetSales,0))} ج.م، وصفوف تشغيل ${(state.ops||[]).length}.</p>
     ${scorecardHTML(month)}</section>
     ${weeklySummaryHTML()}
+    ${v6SummaryHTML()}
     <section class="panel"><h3>فحوصات الفروق الصفرية</h3>${checksHTML(daily,expenses)}</section>`;
 }
 
@@ -2420,6 +2677,9 @@ function render(){
       ${kpi("فروق تسويات منصات مفتوحة",fmt(settlementSummary(state.settlements||[],state.settings.settlementTolerance).openVariance)+" ج.م",settlementSummary(state.settlements||[],state.settings.settlementTolerance).openCount+" تسوية مفتوحة")}
       ${kpi("موازنات فروع v4",(state.budgets||[]).length,"هدف مبيعات "+fmt((state.budgets||[]).reduce((a,r)=>a+budgetCalc(r).targetSales,0))+" ج.م")}
       ${kpi("صفوف تشغيل يومية",(state.ops||[]).length,"طلبات وعملاء وساعات عمل للبطاقة العادلة")}
+      ${kpi("فرق استهلاك زائد v6",fmt(v6Summary(state).overUsageValue)+" ج.م","فعلي أعلى من النظري في "+(state.usages||[]).length+" صنف")}
+      ${kpi("هالك مسجل v6",fmt(v6Summary(state).wasteTotal)+" ج.م",(state.wastes||[]).length+" واقعة هالك بأسباب")}
+      ${kpi("تحويلات في الطريق v6",fmt(v6Summary(state).inTransitValue)+" ج.م",v6Summary(state).inTransitCount+" تحويل لم يؤكد استلامه")}
       ${kpi("تنبيهات بطاقة الفروع الأسبوعية",weeklyScorecard(state.daily,state.expenses,state.settings,branches()).alerts.length,"تنبيهات تكلفة الطعام والأجور والتحصيل وانخفاض متوسط اليوم بحدود قابلة للتعديل")}
       </div></section>
       <div class="grid2">
@@ -2498,6 +2758,8 @@ function render(){
     html=v4HTML();
   }else if(activeTab==="weekly"){
     html=weeklyHTML();
+  }else if(activeTab==="v6"){
+    html=v6HTML();
   }else if(activeTab==="report"){
     html=reportHTML(daily,expenses,filters().month);
   }else if(activeTab==="guide"){
@@ -2697,6 +2959,39 @@ function bindDynamic(){
   delV4("data-del-settlement","settlements","تسوية المنصة هذه");
   delV4("data-del-budget","budgets","موازنة الفرع هذه");
   delV4("data-del-ops","ops","صف التشغيل هذا");
+  saveRow("usageForm",()=>({id:$("usId").value||("US"+Date.now()),month:$("usMonth").value,
+    branch:$("usBranch").value,item:$("usItem").value.trim(),unit:$("usUnit").value.trim()||"وحدة",
+    theoreticalQty:num($("usTheo").value),actualQty:num($("usActual").value),unitCost:num($("usCost").value),
+    owner:$("usOwner").value.trim(),action:$("usAction").value.trim(),status:$("usStatus").value,
+    note:$("usNote").value.trim()}),r=>validateUsageRow(r,state.usages||[],r.id),"usages");
+  saveRow("wasteForm",()=>({id:$("waId").value||("WA"+Date.now()),date:$("waDate").value,
+    branch:$("waBranch").value,item:$("waItem").value.trim(),unit:$("waUnit").value.trim()||"وحدة",
+    qty:num($("waQty").value),unitCost:num($("waCost").value),reason:$("waReason").value,
+    owner:$("waOwner").value.trim(),action:$("waAction").value.trim(),status:$("waStatus").value,
+    note:$("waNote").value.trim()}),r=>validateWasteRow(r),"wastes");
+  saveRow("transferForm",()=>({id:$("trId").value||("TR"+Date.now()),dispatchDate:$("trDispatch").value,
+    receiveDate:$("trReceive").value,fromBranch:$("trFrom").value,toBranch:$("trTo").value,
+    item:$("trItem").value.trim(),unit:$("trUnit").value.trim()||"وحدة",
+    dispatchedQty:num($("trSent").value),receivedQty:num($("trGot").value),unitCost:num($("trCost").value),
+    status:$("trStatus").value,owner:$("trOwner").value.trim(),note:$("trNote").value.trim()}),
+    r=>validateTransferRow(r),"transfers");
+  [["usReset"],["waReset"],["trReset"]].forEach(([id])=>{const b=$(id);if(b)b.addEventListener("click",()=>render());});
+  editV4("data-edit-usage","usages",r=>{$("usId").value=r.id;$("usMonth").value=r.month;$("usBranch").value=r.branch;
+    $("usItem").value=r.item;$("usUnit").value=r.unit;$("usTheo").value=r.theoreticalQty;$("usActual").value=r.actualQty;
+    $("usCost").value=r.unitCost;$("usOwner").value=r.owner||"";$("usAction").value=r.action||"";
+    $("usStatus").value=r.status;$("usNote").value=r.note||"";},"usageForm");
+  editV4("data-edit-waste","wastes",r=>{$("waId").value=r.id;$("waDate").value=r.date;$("waBranch").value=r.branch;
+    $("waItem").value=r.item;$("waUnit").value=r.unit;$("waQty").value=r.qty;$("waCost").value=r.unitCost;
+    $("waReason").value=r.reason;$("waOwner").value=r.owner||"";$("waAction").value=r.action||"";
+    $("waStatus").value=r.status;$("waNote").value=r.note||"";},"wasteForm");
+  editV4("data-edit-transfer","transfers",r=>{$("trId").value=r.id;$("trDispatch").value=r.dispatchDate;
+    $("trReceive").value=r.receiveDate||"";$("trFrom").value=r.fromBranch;$("trTo").value=r.toBranch;
+    $("trItem").value=r.item;$("trUnit").value=r.unit;$("trSent").value=r.dispatchedQty;$("trGot").value=r.receivedQty;
+    $("trCost").value=r.unitCost;$("trStatus").value=r.status;$("trOwner").value=r.owner||"";
+    $("trNote").value=r.note||"";},"transferForm");
+  delV4("data-del-usage","usages","صف الاستهلاك هذا");
+  delV4("data-del-waste","wastes","واقعة الهالك هذه");
+  delV4("data-del-transfer","transfers","التحويل هذا");
 
 }
 function printReport(){
@@ -2746,8 +3041,9 @@ function exportReportXls(){
      rows:branchScorecard(state.ops||[],state.daily,state.expenses,state.settings,branches(),month==="all"?"":month)
        .map(r=>[r.branch,r.revenue,r.orders,r.covers,r.laborHours,r.avgCheck,r.salesPerLaborHour,r.primeCostPct,r.deliverySharePct,r.discountPct,r.refundPct,r.remaining,r.remainingPct,r.net])},
     weeklyExportSheet(state.daily,state.expenses,state.settings,branches()),
+    ...v6ExportSheets(state),
     {name:"فحص الفروق",headers:["الفحص","القيمة"],
-     rows:zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state)).concat(weeklyZeroChecks(daily,expenses,state.settings,branches())).map(c=>[c.label,c.value])}];
+     rows:zeroChecks(daily,expenses,state.settings,branches()).concat(v4ZeroChecks(state)).concat(weeklyZeroChecks(daily,expenses,state.settings,branches())).concat(v6ZeroChecks(state)).map(c=>[c.label,c.value])}];
   downloadFile("\uFEFF"+buildSpreadsheetML(sheets,"التقرير الشهري "+(month==="all"?"كل الفترات":fmtMonth(month))),
     "restaurant-monthly-report-"+month+".xls","application/vnd.ms-excel;charset=utf-8");
 }
@@ -2880,7 +3176,7 @@ function showImportPreview(kind,result){
   pendingImport={kind,rows:result.rows};
   const el=$("importPreview");
   const list=(items,cls)=>items.length?`<ul class="${cls}">${items.slice(0,30).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
-  const kindLabel={daily:"التسوية اليومية",expenses:"المصروفات",settlements:"تسويات منصات التوصيل",budgets:"موازنة الفروع",ops:"التشغيل اليومي"}[kind]||kind;
+  const kindLabel={daily:"التسوية اليومية",expenses:"المصروفات",settlements:"تسويات منصات التوصيل",budgets:"موازنة الفروع",ops:"التشغيل اليومي",usages:"فرق الاستهلاك",wastes:"سجل الهالك",transfers:"تحويلات الفروع"}[kind]||kind;
   el.innerHTML=`<div class="preview" role="alert"><h3>معاينة الاستيراد من ملف ${kindLabel} — لم يتم حفظ أي شيء بعد</h3>
     <p>صفوف صالحة: <strong>${result.rows.length}</strong> · أخطاء: <strong>${result.errors.length}</strong> (سيتم استبعاد صفوفها) · تحذيرات: <strong>${result.warnings.length}</strong></p>
     ${list(result.errors,"err")}${list(result.warnings,"warn-t")}
@@ -2922,9 +3218,9 @@ function handleImportV4File(file){
     cands.forEach(text=>{
       const lines=String(text||"").replace(/^\uFEFF/,"").split(/\r?\n/);
       const first=String(lines[0]||"").trim().toLowerCase();
-      const kinds=["settlements","budgets","ops"].includes(first)?[first]:["settlements","budgets","ops"];
+      const kinds=["settlements","budgets","ops","usages","wastes","transfers"].includes(first)?[first]:["settlements","budgets","ops","usages","wastes","transfers"];
       kinds.forEach(kind=>{
-        const body=["settlements","budgets","ops"].includes(first)?lines.slice(1).join("\n"):text;
+        const body=["settlements","budgets","ops","usages","wastes","transfers"].includes(first)?lines.slice(1).join("\n"):text;
         const result=parseV4CSV(kind,body,state[kind]||[]);
         const score=result.rows.length*1000-result.errors.length;
         if(score>bestScore){bestScore=score;best=result;bestKind=kind;}
@@ -2939,9 +3235,9 @@ $("fileImport").addEventListener("change",e=>{handleImportFile("daily",e.target.
 $("fileImportExp").addEventListener("change",e=>{handleImportFile("expenses",e.target.files[0]);e.target.value="";});
 $("fileImportV4").addEventListener("change",e=>{handleImportV4File(e.target.files[0]);e.target.value="";});
 $("btnExportV4").addEventListener("click",()=>{
-  [["settlements",state.settlements||[]],["budgets",state.budgets||[]],["ops",state.ops||[]]].forEach(([kind,rows],i)=>{
+  [["settlements",state.settlements||[]],["budgets",state.budgets||[]],["ops",state.ops||[]],["usages",state.usages||[]],["wastes",state.wastes||[]],["transfers",state.transfers||[]]].forEach(([kind,rows],i)=>{
     setTimeout(()=>downloadFile("\uFEFF"+kind+"\n"+toV4CSV(kind,rows),
-      "restaurant-v4-"+kind+".csv","text/csv;charset=utf-8"),i*350);});});
+      "restaurant-"+kind+".csv","text/csv;charset=utf-8"),i*350);});});
 $("fileRestore").addEventListener("change",e=>{
   const file=e.target.files[0];e.target.value="";if(!file)return;
   file.text().then(text=>{
@@ -2949,7 +3245,7 @@ $("fileRestore").addEventListener("change",e=>{
     const v=validateBackup(obj);
     if(!v.ok){alert("النسخة الاحتياطية غير صالحة — لم يتغير شيء:\n"+v.errors.slice(0,20).join("\n"));return;}
     if(!confirm("استعادة النسخة الاحتياطية؟ ستستبدل البيانات الحالية بـ "+v.state.daily.length+
-        " صف تسوية و"+v.state.expenses.length+" مصروف و"+v.state.credits.length+" مطالبة مورد و"+v.state.ingredients.length+" مكون و"+v.state.checklists.length+" إغلاق يوم و"+v.state.settlements.length+" تسوية منصة و"+v.state.budgets.length+" موازنة و"+v.state.ops.length+" صف تشغيل."))return;
+        " صف تسوية و"+v.state.expenses.length+" مصروف و"+v.state.credits.length+" مطالبة مورد و"+v.state.ingredients.length+" مكون و"+v.state.checklists.length+" إغلاق يوم و"+v.state.settlements.length+" تسوية منصة و"+v.state.budgets.length+" موازنة و"+v.state.ops.length+" صف تشغيل و"+v.state.usages.length+" استهلاك و"+v.state.wastes.length+" هالك و"+v.state.transfers.length+" تحويل."))return;
     state=v.state;save();initFilters();render();alert("تمت الاستعادة بنجاح ✓");
   }).catch(()=>alert("تعذرت قراءة الملف."));});
 initFilters();

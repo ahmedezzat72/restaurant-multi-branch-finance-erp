@@ -52,12 +52,12 @@ for banned in ["Ampersand", "Dumbo", "City Garden", "ODAK", "Shebin",
     check(f"index.html does not claim/mention: {banned}", banned not in html)
 for tab in ["لوحة المؤشرات", "التسوية اليومية", "العمولات", "فروق النقدية",
             "المصروفات", "أرباح وخسائر الفروع", "مقارنة الفروع", "التقرير الشهري",
-            "فحص الفروق", "دليل الاستخدام", "الرقابة اليومية", "تسويات المنصات والموازنة", "بطاقة الفروع الأسبوعية"]:
+            "فحص الفروق", "دليل الاستخدام", "الرقابة اليومية", "تسويات المنصات والموازنة", "بطاقة الفروع الأسبوعية", "استهلاك وهالك وتحويلات"]:
     check(f"module present: {tab}", tab in html)
 for feat in ["localStorage", "btnExport", "btnExportExp", "fileImport", "fileImportExp",
              "btnLoadDemo", "btnClear", "btnBackup", "fileRestore", "btnMonthlyPrint",
              "إعادة تهيئة / مسح كل البيانات", "تحميل بيانات تجريبية SAMPLE",
-             "v5 2026-12-29", "blankState", "weeklyScorecard", "weeklyExportSheet", "weeklyZeroChecks",
+             "v6 2027-01-01", "blankState", "weeklyScorecard", "weeklyExportSheet", "weeklyZeroChecks", "v6Summary", "v6ZeroChecks", "usageCalc", "wasteValue", "transferCalc",
              "setWeeklyPrime", "setWeeklyDrop", "setWeeklyColl", "normalizeWeeklySettings", "creditSummary", "ingredientAlerts", "checklistProgress", "importPreview",
              "settlementSummary", "budgetVsActual", "branchScorecard", "parseV4CSV", "fileImportV4", "btnExportV4",
              "tabular-nums", "min-height:44px", "prefers-reduced-motion", "يقرأ داخل متصفحك فقط",
@@ -136,6 +136,13 @@ const weekly = C.weeklyScorecard(d, e, s, C.BRANCHES);
 const weeklyLoose = C.weeklyScorecard(d, e, {{...s, weeklyPrimeMaxPct:75, weeklySalesDropPct:20, weeklyCollectionsMinPct:98}}, C.BRANCHES);
 const weeklySheet = C.weeklyExportSheet(d, e, s, C.BRANCHES);
 const weeklyChecks = C.weeklyZeroChecks(d, e, s, C.BRANCHES);
+const v6 = C.v6Summary(C.SEED, "2026-12-06");
+const v6checks = C.v6ZeroChecks(C.SEED);
+const usageCsv = C.parseV4CSV("usages", C.toV4CSV("usages",C.SEED.usages), []);
+const wasteCsv = C.parseV4CSV("wastes", C.toV4CSV("wastes",C.SEED.wastes), []);
+const transferCsv = C.parseV4CSV("transfers", C.toV4CSV("transfers",C.SEED.transfers), []);
+const badTransfer = C.validateTransferRow({{dispatchDate:"2026-12-05",receiveDate:"2026-12-04",fromBranch:"فرع أ",toBranch:"فرع أ",item:"x",dispatchedQty:1,receivedQty:0,unitCost:1,status:"في الطريق"}});
+const v6sheets = C.v6ExportSheets(C.SEED);
 const zeroSales = C.weeklyScorecard([], [{{id:"Z",date:"2026-12-01",branch:"فرع أ",category:"تكلفة طعام ومشروبات",amount:100}}], s, C.BRANCHES);
 const gapWeek = C.weeklyScorecard([
   {{id:"G1",date:"2026-11-24",branch:"فرع أ",sales:1000,cash:1000,card:0,gateway:0,delivery:0}},
@@ -193,6 +200,14 @@ console.log(JSON.stringify({{daily:d.length, expenses:e.length, total, perBranch
   weekStartSunday:C.weekStartOf("2026-12-06"),weekStartMonday:C.weekStartOf("2026-11-23"),
   restoredThresholds:restoredV4.ok?[restoredV4.state.settings.weeklyPrimeMaxPct,
     restoredV4.state.settings.weeklySalesDropPct,restoredV4.state.settings.weeklyCollectionsMinPct]:null,
+  v6Over:v6.overUsageValue,v6Net:v6.usageVarianceValue,v6Waste:v6.wasteTotal,
+  v6Transit:v6.inTransitValue,v6TransitCount:v6.inTransitCount,v6Shortage:v6.shortageValue,
+  v6Age:v6.transfers[0].ageDays,v6checks:v6checks.map(c=>c.value),
+  v6CsvRows:[usageCsv.rows.length,wasteCsv.rows.length,transferCsv.rows.length],
+  v6CsvErrors:[usageCsv.errors.length,wasteCsv.errors.length,transferCsv.errors.length],
+  badTransferOk:badTransfer.ok,v6SheetNames:v6sheets.map(x=>x.name),
+  restoredV6:restoredV4.ok?[restoredV4.state.usages.length,restoredV4.state.wastes.length,restoredV4.state.transfers.length]:null,
+  oldV6:oldBackup.ok?[oldBackup.state.usages.length,oldBackup.state.wastes.length,oldBackup.state.transfers.length]:null,
   oldThresholds:oldBackup.ok?[oldBackup.state.settings.weeklyPrimeMaxPct,
     oldBackup.state.settings.weeklySalesDropPct,oldBackup.state.settings.weeklyCollectionsMinPct]:null}}));
 """, encoding="utf-8")
@@ -232,7 +247,7 @@ if results:
     check("CSV round-trip sales preserved", approx(results["reparsedSales"], 854000))
     check("live-entry: +10000 sale moves revenue", approx(results["editedRevenue"], 864000))
     check("live-entry: difference moves to 1860", approx(results["editedDiff"], 1860))
-    check("v5 version marker", results["version"] == "v5 2026-12-29")
+    check("v6 version marker", results["version"] == "v6 2027-01-01")
     check("branch ranking by margin A>B>C",
           [r[1] for r in results["ranking"]] == ["فرع أ", "فرع ب", "فرع ج"]
           and [r[0] for r in results["ranking"]] == [1, 2, 3], str(results["ranking"]))
@@ -332,6 +347,23 @@ if results:
           results["restoredThresholds"] == [65, 10, 99], str(results["restoredThresholds"]))
     check("old backup migrates with default weekly thresholds",
           results["oldThresholds"] == [65, 10, 99], str(results["oldThresholds"]))
+    check("v6 usage over/net variance = 4812/4020",
+          approx(results["v6Over"], 4812) and approx(results["v6Net"], 4020), str(results["v6Over"]))
+    check("v6 waste total = 730", approx(results["v6Waste"], 730))
+    check("v6 transfers in transit 3960 x1 shortage 72 age 1",
+          approx(results["v6Transit"], 3960) and results["v6TransitCount"] == 1
+          and approx(results["v6Shortage"], 72) and results["v6Age"] == 1)
+    check("v6 zero checks = 0", len(results["v6checks"]) == 3
+          and all(abs(v) < 0.005 for v in results["v6checks"]))
+    check("v6 CSV round-trip usages/wastes/transfers 3 each no errors",
+          results["v6CsvRows"] == [3, 3, 3] and results["v6CsvErrors"] == [0, 0, 0],
+          str(results["v6CsvErrors"]))
+    check("v6 transfer validation rejects same branch + receive before dispatch",
+          results["badTransferOk"] is False)
+    check("v6 export sheets 3", results["v6SheetNames"] == ["فرق الاستهلاك", "سجل الهالك", "تحويلات الفروع"])
+    check("v6 backup carries usages/wastes/transfers, old backup migrates empty",
+          results["restoredV6"] == [3, 3, 3] and results["oldV6"] == [0, 0, 0],
+          str(results["restoredV6"]) + str(results["oldV6"]))
     check("date validation leap years",
           results["validDate"] is False and results["validDate2"] is True)
 
@@ -351,8 +383,9 @@ wb = load_workbook(ROOT / "restaurant-multi-branch-finance-erp.xlsx")
 expected_sheets = ["الرئيسية", "إعدادات", "تسوية يومية", "مصروفات",
                    "أرباح وخسائر الفروع", "لوحة المؤشرات", "فحص الفروق", "تقرير شهري",
                    "مبالغ منتظرة من الموردين", "أسعار مكونات", "إغلاق يوم", "تسويات منصات التوصيل",
-                   "موازنة وتوقع", "تشغيل يومي", "بطاقة مقارنة الفروع", "بطاقة أسبوعية", "دليل الاستخدام"]
-check("workbook sheets (17, Home first, guide last, v5)", wb.sheetnames == expected_sheets,
+                   "موازنة وتوقع", "تشغيل يومي", "بطاقة مقارنة الفروع", "بطاقة أسبوعية",
+                   "فرق الاستهلاك", "سجل الهالك", "تحويلات الفروع", "دليل الاستخدام"]
+check("workbook sheets (20, Home first, guide last, v6)", wb.sheetnames == expected_sheets,
       str(wb.sheetnames))
 check("all sheets RTL", all(wb[s].sheet_view.rightToLeft for s in wb.sheetnames))
 daily_ws = wb["تسوية يومية"]
@@ -371,7 +404,7 @@ check("workbook live formulas > 150", formula_count > 150, str(formula_count))
 ext_links = [c.value for ws in wb.worksheets for row in ws.iter_rows() for c in row
              if isinstance(c.value, str) and ("http" in c.value or "[" in c.value)]
 check("workbook no external links", not ext_links, str(ext_links[:3]))
-check("workbook v5 title", "v5" in str(wb.properties.title))
+check("workbook v6 title", "v6" in str(wb.properties.title))
 check("workbook Home active", wb.active.title == "الرئيسية")
 check("workbook back-to-home links", all(wb[s]["A3"].hyperlink for s in wb.sheetnames[1:]))
 check("v4 settlement expected formula", "F5-G5-I5" in str(wb["تسويات منصات التوصيل"]["N5"].value))

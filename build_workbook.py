@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Restaurant Multi-Branch Finance ERP — v5 workbook builder (2026-12-29).
+"""Restaurant Multi-Branch Finance ERP — v6 workbook builder (2027-01-01).
 
 Original portfolio/learning sample designed by Ahmed Ezzat Ahmed (accountant).
 Seed data is fictional SAMPLE and clearly labelled; clear the yellow cells to start
@@ -748,8 +748,8 @@ def build(output: Path) -> Path:
     ws = wb.active; ws.title = "الرئيسية"
     setup_sheet(ws, "الرئيسية", landscape=False)
     widths(ws, {"A": 28, "B": 95})
-    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v5",
-                "أعدها المحاسب Ahmed Ezzat Ahmed — الإصدار v5 بتاريخ 29/12/2026. البيانات الموجودة خيالية SAMPLE وموضحة بوضوح؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية. ملف محلي عندك، لا يرسل بيانات إلى أي خادم.", 2)
+    title_block(ws, "نظام مالية المطاعم متعددة الفروع — v6",
+                "أعدها المحاسب Ahmed Ezzat Ahmed — الإصدار v6 بتاريخ 01/01/2027. البيانات الموجودة خيالية SAMPLE وموضحة بوضوح؛ امسح الخلايا الصفراء للبدء ببياناتك الفعلية. ملف محلي عندك، لا يرسل بيانات إلى أي خادم.", 2)
     rows = [
         ("الهدف", "تسوية المبيعات والتحصيل اليومية (نقدي/بطاقات/بوابة دفع/توصيل)، عمولات بافتراضات قابلة للتعديل، سجل فروق نقدية بمتابعة اليوم التالي، مصروفات، وأرباح وخسائر لكل فرع ومجمع مع تكلفة الطعام والأجور."),
         ("الأصفر = إدخال", "اكتب فقط في الخلايا الصفراء. الأزرق = معادلات حية، لا تكتب فوقه."),
@@ -768,6 +768,7 @@ def build(output: Path) -> Path:
         ("موازنة وتوقع v4", "هدف مبيعات من عملاء × متوسط فاتورة، طعام نسبة، أجور ساعات × اجر ساعة، مع فعلي وتوقع ومطلوب يومي ونقطة تعادل."),
         ("بطاقة مقارنة الفروع v4", "تشغيل يومي بطلبات وعملاء وساعات عمل، وبطاقة تقارن متوسط الفاتورة ومبيعات ساعة العمل والمتبقي بعد تكلفة الطعام والأجور والعمولات."),
         ("بطاقة أسبوعية v5", "أسبوع من الاثنين إلى الأحد لكل فرع: المبيعات ومتوسط مبيعات الأيام المدخلة ونسبة التحصيل وتكلفة الطعام والأجور وهامش المساهمة وصافي الربح، مع مقارنة بالأسبوع السابق وتنبيهات بحدود من ورقة الإعدادات وترتيب أحدث أسبوع بهامش المساهمة. أدخل تكلفة الطعام والأجور أسبوعيا أو بحصة الفترة."),
+        ("استهلاك وهالك وتحويلات v6", "فرق استهلاك نظري مقابل فعلي بالكمية والقيمة، سجل هالك بأسباب وإجراء تصحيحي، وتحويلات بين الفروع تبقى في الطريق حتى يؤكد المستلم الاستلام. اكتب في الأصفر فقط والمعادلات زرقاء."),
         ("النسخ الاحتياطي", "احتفظ بنسخة من الملف قبل مسح اي شهر. نسخة الويب توفر أيضا نسخة JSON احتياطية واستعادة متحققا منها، ورفع CSV أو JSON يقرأ داخل متصفحك فقط."),
     ]
     r = 4
@@ -1064,6 +1065,12 @@ def build(output: Path) -> Path:
          "='بطاقة أسبوعية'!K17"
          "-SUMIF('مصروفات'!C5:C44,\"تكلفة طعام ومشروبات\",'مصروفات'!D5:D44)"
          "-SUMIF('مصروفات'!C5:C44,\"أجور ورواتب\",'مصروفات'!D5:D44)"),
+        ("استهلاك v6: فعلي − نظري − فرق القيمة",
+         "=SUM('فرق الاستهلاك'!K5:K24)-SUM('فرق الاستهلاك'!J5:J24)-SUM('فرق الاستهلاك'!L5:L24)"),
+        ("هالك v6: قيمة الصفوف − كمية × تكلفة وحدة",
+         "=SUM('سجل الهالك'!G5:G24)-SUMPRODUCT('سجل الهالك'!E5:E24,'سجل الهالك'!F5:F24)"),
+        ("تحويلات v6: مرسل − مستلم − في الطريق ونقص",
+         "=SUM('تحويلات الفروع'!K5:K24)-SUM('تحويلات الفروع'!L5:L24)-SUM('تحويلات الفروع'!M5:M24)-SUM('تحويلات الفروع'!N5:N24)"),
     ]
     for i, (label, formula) in enumerate(checks):
         r = 5 + i
@@ -1539,6 +1546,75 @@ def build(output: Path) -> Path:
     ws.freeze_panes = "C5"; ws.auto_filter.ref = "A4:R16"; ws.print_area = "A1:R40"
 
 
+    # ---------------- v6: فرق الاستهلاك / الهالك / التحويلات ----------------
+    def v6_sheet(name, title, subtitle, heads, seed_rows, formulas, widths_spec, money_cols, pct_cols=()):
+        ws = wb.create_sheet(name)
+        setup_sheet(ws, title)
+        widths(ws, widths_spec)
+        title_block(ws, title + " — v6 SAMPLE", subtitle, len(heads))
+        for i, h in enumerate(heads, 1):
+            ws.cell(row=4, column=i, value=h)
+        style_header(ws, 4, len(heads))
+        for r in range(5, 25):
+            row = seed_rows[r - 5] if r - 5 < len(seed_rows) else [None] * len(heads)
+            for i in range(1, len(heads) + 1):
+                if i in formulas:
+                    c = ws.cell(row=r, column=i, value=formulas[i](r))
+                    c.fill = BLUE
+                else:
+                    c = ws.cell(row=r, column=i, value=row[i - 1] if i - 1 < len(row) else None)
+                    c.fill = YELLOW
+                c.font = NORMAL; c.border = BORDER
+                c.alignment = CENTER if i not in (3,) else RIGHT
+                if i in money_cols:
+                    c.number_format = MONEY
+                elif i in pct_cols:
+                    c.number_format = PCT
+                elif isinstance(c.value, date):
+                    c.number_format = "dd/mm/yyyy"
+        ws.freeze_panes = "A5"
+        ws.auto_filter.ref = f"A4:{get_column_letter(len(heads))}24"
+        ws.print_area = f"A1:{get_column_letter(len(heads))}24"
+        return ws
+
+    v6_sheet("فرق الاستهلاك", "فرق الاستهلاك النظري مقابل الفعلي",
+             "النظرية من مبيعات الأصناف × حصة الوصفة (يدوي، لا ربط بنقطة بيع) والفعلية من الجرد. الفرق الموجب فعلي أعلى من النظري.",
+             ["الشهر", "الفرع", "الصنف", "الوحدة", "كمية نظرية", "كمية فعلية", "فرق كمية", "فرق %",
+              "تكلفة الوحدة", "قيمة نظرية", "قيمة فعلية", "فرق قيمة", "المسؤول", "الإجراء", "الحالة"],
+             [["12/2026", "فرع أ", "لحم بقري", "كجم", 150, 162, None, None, 365, None, None, None, "الشيف", "مراجعة حصص التحضير والجرد", "قيد المتابعة"],
+              ["12/2026", "فرع ب", "زيت قلي", "لتر", 180, 186, None, None, 72, None, None, None, "مدير الفرع", "متابعة تغيير الزيت", "قيد المتابعة"],
+              ["12/2026", "فرع ج", "جبن موتزاريلا", "كجم", 70, 66, None, None, 198, None, None, None, "الشيف", "تثبيت الحصة الحالية", "تمت المراجعة"]],
+             {7: lambda r: f'=IF($C{r}="","",$F{r}-$E{r})',
+              8: lambda r: f'=IF(OR($C{r}="",$E{r}=0),"",$G{r}/$E{r})',
+              10: lambda r: f'=IF($C{r}="","",$E{r}*$I{r})',
+              11: lambda r: f'=IF($C{r}="","",$F{r}*$I{r})',
+              12: lambda r: f'=IF($C{r}="","",$K{r}-$J{r})'},
+             {c: 15 for c in "ABCDEFGHIJKLMNO"}, money_cols=(9, 10, 11, 12), pct_cols=(8,))
+    v6_sheet("سجل الهالك", "سجل الهالك بأسباب",
+             "يسجل يوم حدوثه بسبب وإجراء تصحيحي ومسؤول، ويراجع مجموع كل سبب أسبوعيا.",
+             ["التاريخ", "الفرع", "الصنف", "الوحدة", "الكمية", "تكلفة الوحدة", "القيمة", "سبب الهالك",
+              "المسؤول", "الإجراء", "الحالة"],
+             [[date(2026, 12, 4), "فرع أ", "خضار محضر", "كجم", 6, 55, None, "تحضير زائد", "الشيف", "خفض تحضير الفترة الهادئة", "قيد المتابعة"],
+              [date(2026, 12, 5), "فرع ب", "ألبان", "لتر", 4, 70, None, "انتهاء صلاحية", "مدير الفرع", "ترتيب الأقدم أولا", "قيد المتابعة"],
+              [date(2026, 12, 5), "فرع ج", "عجين", "كجم", 3, 40, None, "خطأ تحضير", "الشيف", "تدريب وردية المساء", "تمت المراجعة"]],
+             {7: lambda r: f'=IF($C{r}="","",$E{r}*$F{r})'},
+             {c: 16 for c in "ABCDEFGHIJK"}, money_cols=(6, 7))
+    v6_sheet("تحويلات الفروع", "تحويلات بين الفروع",
+             "التحويل يبقى في الطريق بقيمته حتى يؤكد المستلم الكمية وتاريخ الاستلام، والنقص يظهر منفصلا.",
+             ["تاريخ الإرسال", "تاريخ الاستلام", "الصنف", "من فرع", "إلى فرع", "الوحدة", "كمية مرسلة",
+              "كمية مستلمة", "نقص كمية", "تكلفة الوحدة", "قيمة مرسلة", "قيمة مستلمة", "في الطريق",
+              "قيمة النقص", "الحالة", "مسؤول الاستلام"],
+             [[date(2026, 12, 5), None, "جبن موتزاريلا", "فرع أ", "فرع ب", "كجم", 20, 0, None, 198, None, None, None, None, "في الطريق", "مدير فرع ب"],
+              [date(2026, 12, 4), date(2026, 12, 4), "زيت قلي", "فرع أ", "فرع ج", "لتر", 30, 29, None, 72, None, None, None, None, "تم الاستلام بنقص", "مدير فرع ج"],
+              [date(2026, 12, 3), date(2026, 12, 3), "خضار", "فرع ب", "فرع أ", "كجم", 15, 15, None, 55, None, None, None, None, "تم الاستلام كاملا", "مدير فرع أ"]],
+             {9: lambda r: f'=IF($C{r}="","",MAX(0,$G{r}-$H{r}))',
+              11: lambda r: f'=IF($C{r}="","",$G{r}*$J{r})',
+              12: lambda r: f'=IF($C{r}="","",$H{r}*$J{r})',
+              13: lambda r: f'=IF($C{r}="","",IF($O{r}="في الطريق",$K{r},0))',
+              14: lambda r: f'=IF($C{r}="","",IF($O{r}="في الطريق",0,$I{r}*$J{r}))'},
+             {c: 15 for c in "ABCDEFGHIJKLMNOP"}, money_cols=(10, 11, 12, 13, 14))
+
+
     # Home links + back-to-home + guide last
     home = wb["الرئيسية"]
     link_row = home.max_row + 2
@@ -1561,8 +1637,8 @@ def build(output: Path) -> Path:
     wb.move_sheet("دليل الاستخدام", offset=len(wb.sheetnames))
 
     wb.properties.creator = "Ahmed Ezzat Ahmed"
-    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v5"
-    wb.properties.description = ("v5 2026-12-29: weekly branch scorecard with variance alerts and ranking, platform settlement reconciliation, driver-based branch budget and forecast, operating scorecard and break-even, pending supplier credit, ingredient price alerts, branch day checklist, daily sales & collections "
+    wb.properties.title = "Restaurant Multi-Branch Finance ERP — v6"
+    wb.properties.description = ("v6 2027-01-01: theoretical vs actual usage variance, reason-coded waste log, inter-branch transfers in transit, weekly branch scorecard with variance alerts and ranking, platform settlement reconciliation, driver-based branch budget and forecast, operating scorecard and break-even, pending supplier credit, ingredient price alerts, branch day checklist, daily sales & collections "
                                  "reconciliation, commissions, cash differences, branch أرباح وخسائر, "
                                  "monthly report and usage guide. Seed data is fictional SAMPLE.")
     wb.active = wb["الرئيسية"]
